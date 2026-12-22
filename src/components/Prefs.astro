@@ -1,0 +1,16 @@
+---
+import T from './T.astro';
+import { LANGS } from '../data/schema';
+import { LANG_NAMES, UI } from '../data/ui';
+const groups = [
+  { k: 'view', t: UI.view, o: [['motion', UI.motion], ['still', UI.still], ['text', UI.textOnly]] },
+  { k: 'layout', t: UI.layout, o: [['steps', UI.steps], ['all', UI.all]] },
+  { k: 'speed', t: UI.speed, o: [['normal', UI.normal], ['slow', UI.slow]] },
+  { k: 'size', t: UI.size, o: [['normal', UI.normal], ['big', UI.big]] },
+] as const;
+---
+<div id="prefs" popover aria-label="Language and view">
+  <fieldset><legend><T t={UI.lang} /></legend><div class="seg" style="grid-template-columns:1fr 1fr">{LANGS.map((l, i) => <button type="button" data-pref="lang" data-v={l} lang={i % 3 ? 'hi' : 'en'}>{LANG_NAMES[i]}</button>)}</div></fieldset>
+  {groups.map((g) => <fieldset><legend><T t={g.t} /></legend><div class="seg">{g.o.map(([v, t]) => <button type="button" data-pref={g.k} data-v={v}><span><T t={t} /></span></button>)}</div></fieldset>)}
+  <button type="button" class="main" popovertarget="prefs" popovertargetaction="hide"><span><T t={UI.close} /></span></button>
+</div>

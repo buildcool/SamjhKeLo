@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+import Viz from '../components/Viz.astro';
+import Words from '../components/Words.astro';
+import { LANGS } from '../data/schema';
+import { LANG_NAMES, UI } from '../data/ui';
+import { TERMS } from '../data/terms';
+import { url } from '../lib/url';
+---
+<Base title="SamjhKeLo: understand health insurance before you buy" desc="Health insurance words explained in English, Hindi, everyday Hindi and Hinglish, with pictures you can move, real policy lines and questions.">
+  <section class="band wall hero"><div class="in g">
+    <div><h1><T t={UI.tagline} /></h1><p class="p1" style="margin-top:12px"><T t={UI.intro} /></p>
+      <div class="seg langs" role="group" aria-label="Language">{LANGS.map((l, i) => <button type="button" data-pref="lang" data-v={l} lang={i % 3 ? 'hi' : 'en'}>{LANG_NAMES[i]}</button>)}</div>
+      <div class="row"><a class="btn main" href={url(`learn/${TERMS[0]!.id}/`)} data-continue={JSON.stringify(TERMS.map((t) => t.id))} data-root={url('learn/')}><span data-first><T t={UI.start} /></span><span data-more hidden><T t={UI.goOn} /></span></a></div></div>
+    <div class="board hang"><svg class="nail" viewBox="0 0 150 34" aria-hidden="true"><path d="M6 34 75 7l69 27" fill="none" stroke="currentColor" stroke-width="2.5" /><circle cx="75" cy="7" r="6" fill="#33241a" /></svg>
+      <h2 style="font-size:1.35rem;margin-bottom:10px"><T t={UI.try1} /></h2><Viz k="room" /><p style="margin:12px 0 0"><a href={url('learn/room-rent/')}><T t={UI.whyThis} /></a></p></div>
+  </div></section>
+  <section class="band"><div class="in"><h2><T t={UI.must} /></h2><p><T t={UI.mustSub} /></p><Words /></div></section>
+</Base>

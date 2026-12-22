@@ -1,0 +1,10 @@
+---
+import T from './T.astro';
+import { TERMS } from '../data/terms';
+import { VISUALS } from '../visuals';
+import { UI } from '../data/ui';
+import { url } from '../lib/url';
+---
+<ol class="words">{TERMS.map((t) => <li><a href={url(`learn/${t.id}/`)}>
+  <span class="thumb"><svg class="scene" viewBox="0 0 520 270" aria-hidden="true" data-thumb={t.visual} data-mood="ok"><g set:html={VISUALS[t.visual]!.scene.replace(/(id="|url\(#)([a-z]+\d?)/g, '$1t-$2')} /></svg></span>
+  <h3><T t={t.name} /></h3><p><T t={t.line} /></p><span class="done" data-done={t.id} hidden><T t={UI.marks} />: <b data-m></b></span></a></li>)}</ol>

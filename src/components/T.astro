@@ -1,0 +1,6 @@
+---
+import type { T4 } from '../data/schema';
+import { spans } from '../visuals/kit';
+interface Props { t: T4 }
+---
+<Fragment set:html={spans(Astro.props.t)} />

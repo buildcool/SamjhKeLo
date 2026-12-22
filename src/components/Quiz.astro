@@ -1,0 +1,12 @@
+---
+import T from './T.astro';
+import type { Quiz } from '../data/schema';
+import { UI } from '../data/ui';
+interface Props { q: Quiz; term: string; n: number }
+const { q, term, n } = Astro.props;
+---
+<fieldset class="quiz" data-quiz data-term={term} data-n={n} data-right={q.right}>
+  <legend><T t={q.q} /></legend>
+  <div class="opts">{q.a.map((a, i) => <button type="button" data-a={i}><span><T t={a} /></span></button>)}</div>
+  <div class="why" aria-live="polite"><div class="say" data-why hidden><b data-ok hidden><T t={UI.right} /></b><b data-bad hidden><T t={UI.wrong} /></b><T t={q.why} /></div></div>
+</fieldset>

@@ -1,0 +1,29 @@
+---
+import T from './T.astro';
+import { VISUALS } from '../visuals';
+import { spans, same } from '../visuals/kit';
+import { UI } from '../data/ui';
+interface Props { k: string; id?: string }
+const { k, id = k } = Astro.props;
+const v = VISUALS[k]!;
+const o = v.out(v.state);
+---
+<div class="viz" data-visual={k}>
+  <svg class="scene" viewBox="0 0 520 270" role="img" aria-labelledby={`${id}-alt`} data-mood="ok"><g set:html={v.scene} /></svg>
+  <span id={`${id}-alt`} hidden><T t={v.alt} /></span>
+  {v.controls.map((c) => c.kind === 'slider' ? (
+    <div class="ctl"><label class="t" for={`${id}-${c.key}`}><span><T t={c.label} /></span><b data-show={c.key}><T t={c.show(v.state[c.key]!)} /></b></label>
+      <input type="range" id={`${id}-${c.key}`} data-key={c.key} min={c.min} max={c.max} step={c.step} value={v.state[c.key]} /></div>
+  ) : (
+    <div class="ctl" role="group" aria-labelledby={`${id}-${c.key}`}><div class="t" id={`${id}-${c.key}`}><span><T t={c.label} /></span></div>
+      <div class="seg">{c.kind === 'choice'
+        ? c.options.map((x) => <button type="button" data-key={c.key} data-v={x.v} aria-pressed={String(v.state[c.key] === x.v)}><span><T t={x.t} /></span></button>)
+        : c.options.map((x, i) => <button type="button" data-key={c.key} data-bit={i} aria-pressed={String(!!(v.state[c.key]! & (1 << i)))}><span><T t={x} /></span></button>)}</div></div>
+  ))}
+  <div aria-live="polite">
+    <div class="bignum" data-big hidden={!o.big} set:html={spans(o.big ?? same(''))} />
+    <div data-money hidden={!o.money}><div class="who"><div class="p"><span><T t={UI.company} /></span><b data-c></b></div><div class="y"><span><T t={UI.you} /></span><b data-y></b></div></div><div class="split"><span></span><span></span></div></div>
+    <p class="say" data-say set:html={spans(o.say)} />
+  </div>
+  <button type="button" class="play" data-play hidden><span data-off><T t={UI.play} /></span><span data-on hidden><T t={UI.stop} /></span></button>
+</div>

@@ -1,0 +1,48 @@
+---
+import '@fontsource/mukta/400.css';
+import '@fontsource/mukta/600.css';
+import '@fontsource/mukta/700.css';
+import '@fontsource/baloo-2/700.css';
+import '@fontsource/baloo-2/800.css';
+import '../styles/site.css';
+import T from '../components/T.astro';
+import Prefs from '../components/Prefs.astro';
+import { UI } from '../data/ui';
+import { url } from '../lib/url';
+interface Props { title: string; desc: string; tab?: string }
+const { title, desc, tab } = Astro.props;
+const tabs = [
+  { id: 'learn', href: url('learn/'), t: UI.learn, d: 'M12 6C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2v15' },
+  { id: 'bill', href: url('try/bill/'), t: UI.bill, d: 'M5 2h14v20l-3-2-4 2-4-2-3 2zM9 7h6M9 11h6M9 15h3' },
+  { id: 'time', href: url('try/timeline/'), t: UI.time, d: 'M2 12h20M6 8v8M12 5v14M18 8v8' },
+  { id: 'practice', href: url('practice/'), t: UI.practice, d: 'M4 13l5 5L20 6' },
+];
+---
+<!doctype html>
+<html lang="en-IN" data-lang="en" data-view="motion" data-speed="normal" data-size="normal" data-layout="steps">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>{title}</title><meta name="description" content={desc} />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} /><link rel="icon" href={url('icon.svg')} type="image/svg+xml" /><link rel="apple-touch-icon" href={url('icon-192.png')} /><link rel="manifest" href={url('manifest.webmanifest')} />
+  <meta name="theme-color" content="#ffd02e" media="(prefers-color-scheme: light)" /><meta name="theme-color" content="#1d4340" media="(prefers-color-scheme: dark)" />
+  <script is:inline>
+    (function (d) { var v = { lang: ['en', 'hi', 'bolchaal', 'hinglish'], view: ['motion', 'still', 'text'], speed: ['normal', 'slow'], size: ['normal', 'big'], layout: ['steps', 'all'] }, s = {};
+      try { s = JSON.parse(localStorage.getItem('skl-prefs')) || {}; } catch (e) {}
+      if (!s.lang && /^hi/.test(navigator.language || '')) s.lang = 'bolchaal';
+      for (var k in v) if (v[k].indexOf(s[k]) > -1) d.dataset[k] = s[k];
+      d.lang = { en: 'en-IN', hi: 'hi', bolchaal: 'hi', hinglish: 'hi-Latn' }[d.dataset.lang]; d.dataset.js = '1'; })(document.documentElement);
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main"><T t={UI.start} /></a>
+  <header class="top">
+    <a class="brand" href={url('')}>Samjh<i>Ke</i>Lo</a>
+    <nav class="tabs" aria-label="SamjhKeLo">{tabs.map((x) => <a href={x.href} aria-current={tab === x.id ? 'page' : undefined}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={x.d} /></svg><span><T t={x.t} /></span></a>)}</nav>
+    <button type="button" popovertarget="prefs"><span><T t={UI.settings} /></span></button>
+  </header>
+  <Prefs />
+  <main id="main"><slot /></main>
+  <footer class="foot small"><div class="in"><p><T t={UI.legal} /></p><p><T t={UI.privacy} /></p><p><a href="https://github.com/buildcool/SamjhKeLo/issues/new"><T t={UI.report} /></a></p></div></footer>
+  <script>import '../lib/app';</script>
+</body>
+</html>
