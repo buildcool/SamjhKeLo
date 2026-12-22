@@ -1,0 +1,26 @@
+{
+  "name": "samajhkelo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "check": "npm run test && npm run build && npm run e2e"
+  },
+  "dependencies": {
+    "@fontsource/baloo-2": "^5.3.1",
+    "@fontsource/mukta": "^5.3.1",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
