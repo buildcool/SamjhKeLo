@@ -1,0 +1,67 @@
+// Makes the short lesson videos from the moving pictures on the site.
+// 1) node tools/video/make.mjs lines <work>   2) python tools/video/voice.py <model> <work>   3) node tools/video/make.mjs film <work>
+// Needs: npm run build, node tools/serve.mjs 4392, ffmpeg.
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
+import { chromium } from '@playwright/test';
+const FILMS = { 'room-rent': [0, 1, 3], 'co-pay': [0, 2, 3], 'waiting-period': [0, 1, 2, 3] };
+const [, , mode, work] = process.argv;
+mkdirSync(work, { recursive: true });
+const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
+const open = async (id) => {
+  const p = await b.newPage({ viewport: { width: 720, height: 900 }, colorScheme: 'light' });
+  await p.addInitScript(() => localStorage.setItem('skl-prefs', '{"lang":"bolchaal"}'));
+  await p.goto(`http://localhost:4392/SamjhKeLo/learn/${id}/`);
+  await p.addStyleTag({ content: `body>*:not(main),.lesson section:not(.on),.bar,.film,.ctl,.viz>button,.lesson1>div:first-child p:not(.lead){display:none!important}
+    body{background:#ffd02e;padding:0}main{height:900px;display:flex;align-items:center}.lesson{width:720px;padding:0 24px!important}.lesson section{padding:0}.two{display:block!important}
+    h1{font-size:54px;color:#211800}.lead{font-size:27px!important;color:#211800;margin:8px 0 14px!important}.viz .say{font-size:29px;line-height:1.4;min-height:186px;margin-bottom:0}.who span{font-size:22px}.who b{font-size:44px}.split{height:34px}
+    .film-money{visibility:hidden}` });
+  await p.evaluate(() => document.fonts.ready);
+  return p;
+};
+const sayText = (p, l) => p.evaluate((x) => document.querySelector(`.viz [data-say] .${x}`).textContent, l);
+const step = (p, i) => p.evaluate((n) => document.querySelector('.viz').dispatchEvent(new CustomEvent('skl:step', { detail: n })), i);
+if (mode === 'lines') {
+  const out = {};
+  for (const [id, steps] of Object.entries(FILMS)) {
+    const p = await open(id); const t = (s) => p.evaluate((q) => document.querySelector(q).textContent, s);
+    out[id] = [`${await t('h1 .bolchaal')}. ${await t('.lead .bolchaal')}`];
+    for (const i of steps) { await step(p, i); out[id].push(await sayText(p, 'bolchaal')); }
+    out[id].push(`एजेंट से ये ज़रूर पूछिए। ${await t('.askit .q .bolchaal')}`);
+    await p.close();
+  }
+  writeFileSync(`${work}/lines.json`, JSON.stringify(out, null, 1)); console.log(JSON.stringify(out, null, 1));
+} else {
+  const lines = JSON.parse(readFileSync(`${work}/lines.json`, 'utf8'));
+  const len = (f) => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]));
+  await Promise.all(Object.entries(FILMS).map(async ([id, steps]) => {
+    const dir = `${work}/${id}`; rmSync(dir, { recursive: true, force: true }); mkdirSync(dir);
+    const p = await open(id); const list = []; let n = 0, clock = 0; const cues = { en: [], hinglish: [] };
+    const shot = async (sec) => { const f = `${dir}/${String(n++).padStart(4, '0')}.png`; await p.screenshot({ path: f }); list.push(`file '${f}'`, `duration ${sec.toFixed(4)}`); };
+    const time = (s) => new Date(s * 1000).toISOString().slice(11, 23);
+    const texts = async (q) => p.evaluate((x) => ['en', 'hinglish'].map((l) => x.map((s) => document.querySelector(`${s} .${l}`).textContent).join('. ')), q);
+    for (let i = 0; i < lines[id].length; i++) {
+      const dur = len(`${work}/${id}-${i}.wav`) + 0.45; const last = i === lines[id].length - 1; let used = 0;
+      if (i > 0 && !last) {
+        await step(p, steps[i - 1]); await p.evaluate(() => { document.body.offsetWidth; document.getAnimations().forEach((a) => a.pause()); });
+        for (let t = 0; t <= 800; t += 50) { await p.evaluate((x) => document.getAnimations().forEach((a) => { a.currentTime = x; }), t); await shot(0.05); used += 0.05; }
+        await p.evaluate(() => document.getAnimations().forEach((a) => { if (a.effect.getComputedTiming().iterations !== Infinity) a.finish(); }));
+      } else {
+        await p.evaluate((end) => { const q = document.querySelector('.viz [data-say]'); if (end) q.innerHTML = document.querySelector('.askit .q').innerHTML; else { q.style.visibility = 'hidden'; document.querySelector('.viz [data-money]').style.visibility = 'hidden'; } document.getAnimations().forEach((a) => { if (a.effect.getComputedTiming().iterations !== Infinity) a.finish(); else a.pause(); }); }, last);
+      }
+      await shot(dur - used);
+      if (i === 0) await p.evaluate(() => { document.querySelector('.viz [data-say]').style.visibility = ''; document.querySelector('.viz [data-money]').style.visibility = ''; });
+      const [en, hing] = await texts(i === 0 ? ['h1', '.lead'] : last ? ['.askit .q'] : ['.viz [data-say]']);
+      cues.en.push(`${time(clock)} --> ${time(clock + dur)}\n${en}`); cues.hinglish.push(`${time(clock)} --> ${time(clock + dur)}\n${hing}`); clock += dur;
+    }
+    writeFileSync(`${dir}/list.txt`, list.concat(list.at(-2)).join('\n'));
+    const wavs = lines[id].map((_, i) => `${work}/${id}-${i}.wav`);
+    execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', `${dir}/list.txt`, ...wavs.flatMap((w) => ['-i', w]), '-filter_complex', '[0:v]fps=20,tpad=stop=-1:stop_mode=clone[v];' + wavs.map((_, i) => `[${i + 1}:a]apad=pad_dur=0.45[a${i}]`).join(';') + ';' + wavs.map((_, i) => `[a${i}]`).join('') + `concat=n=${wavs.length}:v=0:a=1,loudnorm=I=-16[a]`, '-map', '[v]', '-map', '[a]', '-r', '20', '-c:v', 'libx264', '-preset', 'medium', '-crf', '25', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '80k', '-ar', '44100', '-movflags', '+faststart', '-t', String(clock), `public/video/${id}.mp4`]);
+    execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', `${dir}/0000.png`, '-q:v', '5', `public/video/${id}.jpg`]);
+    for (const l of ['en', 'hinglish']) writeFileSync(`public/video/${id}.${l}.vtt`, `WEBVTT\n\n${cues[l].join('\n\n')}\n`);
+    const v = Number(execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=duration', '-of', 'csv=p=0', `public/video/${id}.mp4`]));
+    if (Math.abs(v - clock) > 0.2) throw new Error(`${id}: picture ${v}s, voice ${clock}s`);
+    console.log(id, clock.toFixed(1) + 's'); await p.close();
+  }));
+}
+await b.close();

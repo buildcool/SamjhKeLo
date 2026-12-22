@@ -16,10 +16,11 @@ const cuts = [{ k: 'nonPayable', t: UI.cNon, to: 'not-covered' }, { k: 'room', t
       <button type="button" data-set='{"rent":8000,"limit":0,"coPay":0,"deductible":0,"nonPayable":10000,"sumInsured":1000000}'><span><T t={UI.p1} /></span></button>
       <button type="button" data-set='{"rent":8000,"limit":5000,"coPay":20,"deductible":25000,"nonPayable":10000,"sumInsured":500000}'><span><T t={UI.p2} /></span></button>
       <button type="button" data-set='{"rent":8000,"limit":0,"coPay":0,"deductible":0,"nonPayable":10000,"sumInsured":200000}'><span><T t={UI.p3} /></span></button></div></div>
-    <div class="two" style="margin-top:14px"><div>{f.map((x) => <div class="ctl"><label class="t" for={x.k}><span><T t={x.t} /></span><b data-o={x.k}></b><span data-nolimit={x.k} hidden><b><T t={UI.noLimit} /></b></span></label><input type="range" id={x.k} min={x.min} max={x.max} step={x.step} value={x.v} /></div>)}</div>
+    <div class="stay" aria-live="polite"><div class="who"><div class="p"><span><T t={UI.company} /></span><b data-c></b></div><div class="y"><span><T t={UI.you} /></span><b data-y></b></div></div><div class="split"><span></span><span></span></div></div>
+    <div class="two"><div>{f.map((x) => <div class="ctl"><label class="t" for={x.k}><span><T t={x.t} /></span><b data-o={x.k}></b><span data-nolimit={x.k} hidden><b><T t={UI.noLimit} /></b></span></label><input type="range" id={x.k} min={x.min} max={x.max} step={x.step} value={x.v} /></div>)}</div>
       <div class="board" style="margin:0;align-self:start"><div class="bill-row" style="border:0"><span><T t={UI.total} /></span><b data-total></b><span class="track"><i style="width:100%"></i></span></div>
         {cuts.map((c) => <div class="bill-row" data-cut={c.k}><span><T t={c.t} />{c.to && <> · <a class="small" href={url(`learn/${c.to}/`)}><T t={UI.learnIt} /></a></>}</span><b class="cut" data-a></b><span class="track"><i></i><u></u></span></div>)}
-        <div aria-live="polite"><div class="who"><div class="p"><span><T t={UI.company} /></span><b data-c></b></div><div class="y"><span><T t={UI.you} /></span><b data-y></b></div></div><div class="split"><span></span><span></span></div></div></div></div>
+      </div></div>
   </div></section>
   <script>
     import { fullBill, rs } from '../../lib/engine';

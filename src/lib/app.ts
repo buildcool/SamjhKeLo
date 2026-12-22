@@ -44,6 +44,8 @@ all<HTMLElement>('.viz').forEach((box) => {
     let i = 0; s = { ...v.demo[0]! }; draw(); q('[data-on]').hidden = false; q('[data-off]').hidden = true;
     timer = window.setInterval(() => { if (++i >= v.demo.length) return stop(); s = { ...v.demo[i]! }; draw(); }, getPref('speed') === 'slow' ? 5200 : 3000);
   });
+  /* The video maker (tools/video) shows one Play step at a time. */
+  box.addEventListener('skl:step', (e) => { stop(); s = { ...v.demo[(e as CustomEvent<number>).detail]! }; draw(); });
   draw();
 });
 

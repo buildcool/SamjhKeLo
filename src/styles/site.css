@@ -44,7 +44,7 @@ button:disabled{opacity:.45;cursor:default}
 [data-view=motion] .scene [data-p]{transition:transform .7s cubic-bezier(.3,1.25,.5,1),opacity .4s}
 [data-view=motion] .split span{transition:width .5s}
 [data-view=motion] .drip{animation:drip 1.7s infinite ease-in}[data-view=motion] .air{animation:air 2s infinite alternate}[data-view=motion] .fall{animation:drip 1.1s infinite linear}
-[data-view=text] .scene,[data-view=text] .thumb,[data-view=text] .pic{display:none}
+[data-view=text] .scene,[data-view=text] .thumb,[data-view=text] .pic,[data-view=text] .film{display:none}
 @keyframes drip{to{transform:translateY(17px);opacity:0}}@keyframes air{from{opacity:.25}to{opacity:1;transform:translateY(4px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 .ctl{margin:12px 0 0}.ctl .t{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 14px;font-weight:600;line-height:1.3;margin-bottom:4px}.ctl .t b{font:800 1.35rem/1.2 var(--head)}
@@ -86,6 +86,9 @@ blockquote{margin:10px 0;padding:14px 16px;border:2px dashed var(--line);font:50
 
 .bill-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:9px 0;border-top:1px solid var(--line);line-height:1.3}.bill-row b{font-variant-numeric:tabular-nums}.bill-row .cut{color:var(--you)}.bill-row.zero{color:var(--mute)}.bill-row .track{grid-column:1/-1;height:14px;border-radius:4px;background:var(--line);overflow:hidden;display:flex}.bill-row .track i{background:var(--pay)}.bill-row .track u{background:var(--you)}
 [data-view=motion] .track i,[data-view=motion] .track u,[data-view=motion] .axis i,[data-view=motion] .cal{transition:width .5s,left .7s}
+.bill-row.zero .cut{color:inherit}
+.stay{position:sticky;top:62px;z-index:3;background:var(--bg);padding:4px 0 6px;margin-top:10px;border-bottom:1px solid var(--line)}
+.film{display:block;width:min(100%,300px);aspect-ratio:4/5;border:6px solid var(--frame);background:#fdf3dc;margin-top:16px}
 .axis{position:relative;height:108px;margin:14px 0 6px}.axis .lane{position:absolute;inset:60px 0 auto;height:42px;border-radius:6px;background:var(--line)}
 .axis i{position:absolute;top:60px;height:42px;background:var(--good);color:var(--bg);font:600 .82rem/1.1 Mukta,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:0 4px}.axis i.a{background:var(--pay);color:var(--payin)}
 .axis u{position:absolute;top:54px;width:5px;height:54px;background:var(--you)}
@@ -93,3 +96,5 @@ blockquote{margin:10px 0;padding:14px 16px;border:2px dashed var(--line);font:50
 .ev{list-style:none;margin:10px 0;padding:0}.ev li{display:grid;grid-template-columns:8.5em minmax(0,1.4fr) 5.5em minmax(0,1fr);gap:0 14px;padding:9px 10px;border-top:1px solid var(--line);line-height:1.35;border-radius:6px}.ev li.now{background:var(--sun)}.ev .m{text-align:end;font-weight:700}.ev .r{font-weight:700;color:var(--pay)}.ev .no .r{color:var(--you)}
 @media(max-width:680px){.ev li{grid-template-columns:minmax(0,1fr) auto}.ev .n,.ev .r{grid-column:1/-1}.ev .m{grid-row:1;grid-column:2}}
 .foot{border-top:1px solid var(--line);padding:24px max(5vw,16px) 30px}.foot p{margin-bottom:8px;max-width:80ch}
+@media(max-width:899px){.lesson1>div:first-child{display:contents}.lesson1>div:first-child>*{margin-block:0}.lesson1{gap:14px}.lesson1 .film{order:3}}
+@media(max-width:420px){.top button{white-space:nowrap;padding-inline:10px;font-size:.94rem}}

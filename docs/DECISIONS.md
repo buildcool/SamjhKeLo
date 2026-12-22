@@ -8,3 +8,5 @@
 - **D6 Look: Indian school wall chart** by day, blackboard at night. Blue always means "company pays", red always means "you pay".
 - **D7 One picture engine.** Each picture has controls, a drawing and a Play list. Lessons, home page and videos all use the same one.
 - **D8 `css-what` audit warning accepted.** It is inside a build tool (svgo, through Astro) that only reads our own files. The suggested fix would go back 2 Astro versions. Look again when Astro updates.
+- **D9 Videos are made from our own pictures.** `tools/video/make.mjs` films the lesson pictures and `voice.py` adds the free Kokoro voice (Kokoro-82M, Apache-2.0, voice hf_alpha). The model files are not in this repo: get `kokoro.onnx` and `voices.bin` from the kokoro-onnx project, and `pip install kokoro-onnx soundfile`.
+- **D10 Automatic work.** A daily scheduled task does the next open item, a Saturday task writes a short report, and a monthly task checks rules and links.
