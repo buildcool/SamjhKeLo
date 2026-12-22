@@ -103,11 +103,10 @@ test('phone: the bill result stays on screen while a lower slider moves', async 
   await expect(page.locator('#machine [data-y]')).toHaveText('₹2,10,000'); await expect(page.locator('#machine [data-y]')).toBeInViewport({ ratio: 1 });
 });
 
-test('videos load, with captions', async ({ page }) => {
-  for (const id of ['room-rent', 'co-pay', 'waiting-period']) {
+test('every must-know lesson has a video with captions', async ({ page }) => {
+  for (const id of IDS) {
     await page.goto(`learn/${id}/`);
-    const len = await page.locator('video').evaluate((v: HTMLVideoElement) => new Promise<number>((ok, no) => { v.onloadedmetadata = () => ok(v.duration); v.onerror = () => no(new Error('video')); v.querySelector('source')!.onerror = () => ok(-1); v.preload = 'metadata'; v.load(); }));
-    test.info().annotations.push({ type: 'length', description: `${id} ${len}` });
+    await expect(page.locator('video')).toHaveCount(1);
     for (const src of await page.locator('video track').evaluateAll((t) => t.map((x) => (x as HTMLTrackElement).src))) expect((await page.request.get(src)).status()).toBe(200);
     expect((await page.request.get(await page.locator('video source').evaluate((s) => (s as HTMLSourceElement).src))).status()).toBe(200);
   }

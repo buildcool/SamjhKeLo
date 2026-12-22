@@ -1,11 +1,18 @@
 // Makes the short lesson videos from the moving pictures on the site.
-// 1) node tools/video/make.mjs lines <work>   2) python tools/video/voice.py <model> <work>   3) node tools/video/make.mjs film <work>
+// 1) node tools/video/make.mjs lines <work> [lesson ids]  2) python tools/video/voice.py <model> <work>   3) node tools/video/make.mjs film <work> [lesson ids]
 // Needs: npm run build, node tools/serve.mjs 4392, ffmpeg.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
-const FILMS = { 'room-rent': [0, 1, 3], 'co-pay': [0, 2, 3], 'waiting-period': [0, 1, 2, 3] };
-const [, , mode, work] = process.argv;
+// Lesson id -> steps of its Play button to show (steps that would repeat the same sentence are left out).
+const ALL = {
+  'sum-insured': [0, 1, 2, 3], premium: [0, 2, 3], renewal: [0, 1, 2], floater: [0, 1, 2], cashless: [0, 1, 2, 3, 4], reimbursement: [2, 4], 'network-hospital': [0, 1],
+  'waiting-period': [0, 1, 2, 3], 'old-illness': [0, 2], disclosure: [0, 1, 2, 3], 'room-rent': [0, 1, 3], 'co-pay': [0, 2, 3], 'not-covered': [1, 4], 'before-after': [0, 1, 4, 5],
+};
+/** These pictures are only clear with the slider's day or month on screen. */
+const LABEL = ['before-after', 'waiting-period', 'premium', 'renewal'];
+const [, , mode, work, ...only] = process.argv;
+const FILMS = Object.fromEntries(Object.entries(ALL).filter(([id]) => !only.length || only.includes(id)));
 mkdirSync(work, { recursive: true });
 const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 const open = async (id) => {
@@ -15,7 +22,7 @@ const open = async (id) => {
   await p.addStyleTag({ content: `body>*:not(main),.lesson section:not(.on),.bar,.film,.ctl,.viz>button,.lesson1>div:first-child p:not(.lead){display:none!important}
     body{background:#ffd02e;padding:0}main{height:900px;display:flex;align-items:center}.lesson{width:720px;padding:0 24px!important}.lesson section{padding:0}.two{display:block!important}
     h1{font-size:54px;color:#211800}.lead{font-size:27px!important;color:#211800;margin:8px 0 14px!important}.viz .say{font-size:29px;line-height:1.4;min-height:186px;margin-bottom:0}.who span{font-size:22px}.who b{font-size:44px}.split{height:34px}
-    .film-money{visibility:hidden}` });
+    ${LABEL.includes(id) ? '.viz .ctl:first-of-type{display:block!important;font-size:25px}.viz .ctl:first-of-type .t b{font-size:32px}.viz .ctl input{display:none}.viz .bignum{font-size:42px}' : ''}` });
   await p.evaluate(() => document.fonts.ready);
   return p;
 };
@@ -43,7 +50,9 @@ if (mode === 'lines') {
     for (let i = 0; i < lines[id].length; i++) {
       const dur = len(`${work}/${id}-${i}.wav`) + 0.45; const last = i === lines[id].length - 1; let used = 0;
       if (i > 0 && !last) {
-        await step(p, steps[i - 1]); await p.evaluate(() => { document.body.offsetWidth; document.getAnimations().forEach((a) => a.pause()); });
+        await step(p, steps[i - 1]);
+        const high = await p.evaluate(() => document.querySelector('.lesson').getBoundingClientRect().height); if (high > 900) throw new Error(`${id}: step ${i} is ${high}px high, the frame is 900px`);
+        await p.evaluate(() => { document.body.offsetWidth; document.getAnimations().forEach((a) => a.pause()); });
         for (let t = 0; t <= 800; t += 50) { await p.evaluate((x) => document.getAnimations().forEach((a) => { a.currentTime = x; }), t); await shot(0.05); used += 0.05; }
         await p.evaluate(() => document.getAnimations().forEach((a) => { if (a.effect.getComputedTiming().iterations !== Infinity) a.finish(); }));
       } else {

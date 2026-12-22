@@ -1,5 +1,5 @@
 """Reads lines.json and writes one wav per line, with the free Kokoro voice (Apache-2.0).
-Usage: python voice.py <folder with kokoro.onnx and voices.bin> <work folder>"""
+Usage: python voice.py <folder with kokoro.onnx and voices.bin> <work folder> [lesson ids]"""
 import json, re, sys, os
 import soundfile as sf
 from kokoro_onnx import Kokoro
@@ -12,14 +12,19 @@ def num(n):
     if n or not out: out.append(N[n])
     return " ".join(out)
 def say(t):
+    t = re.sub(r"\s*\([^)]*\)", "", t).replace("ID", "आई डी").replace("Exclusions", "एक्सक्लूज़न्स")
+    t = re.sub(r"(\d+)-(\d+)", lambda m: num(int(m[1])) + " से " + num(int(m[2])), t)
+    t = re.sub(r"(\d+)\.(\d)", lambda m: num(int(m[1])) + " दशमलव " + num(int(m[2])), t)
     t = re.sub(r"₹([\d,]+)( लाख| करोड़)?", lambda m: num(int(m[1].replace(",", ""))) + (m[2] or "") + " रुपये", t)
     t = re.sub(r"(\d+)%", lambda m: num(int(m[1])) + " परसेंट", t)
     return re.sub(r"\d+", lambda m: num(int(m[0])), t)
 if __name__ == "__main__":
     assert num(156667) == "एक लाख छप्पन हज़ार छह सौ सड़सठ" and say("₹75,000") == "पचहत्तर हज़ार रुपये"
-    model, work = sys.argv[1:3]
+    assert say("18-35 का 3.7 गुना (SI)") == "अठारह से पैंतीस का तीन दशमलव सात गुना"
+    model, work, *only = sys.argv[1:]
     k = Kokoro(f"{model}/kokoro.onnx", f"{model}/voices.bin")
     for name, lines in json.load(open(f"{work}/lines.json", encoding="utf8")).items():
+        if only and name not in only: continue
         for i, line in enumerate(lines):
             s, r = k.create(say(line), voice="hf_alpha", speed=0.95, lang="hi")
             sf.write(f"{work}/{name}-{i}.wav", s, r)

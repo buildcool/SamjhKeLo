@@ -14,7 +14,7 @@ Take the first open item. Tick it when it is tested and pushed.
 - [x] Hospital timeline with 4 stories (delivery story comes with the maternity word in step 3)
 - [x] Practice test
 - [x] First 3 short videos with Hindi voice: room rent, co-pay, waiting period (a person must still listen to the voice)
-- [ ] Videos for the other 11 words (add them to FILMS in tools/video/make.mjs)
+- [x] Videos for the other 11 words (a person must still listen to the voice)
 
 ## Step 3: choose well
 - [ ] Deductible, top-up, super top-up (words 1-3) with one shared slider picture
