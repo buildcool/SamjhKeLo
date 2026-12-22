@@ -1,0 +1,98 @@
+import { readdirSync } from 'node:fs';
+import { expect, test, type Page } from '@playwright/test';
+
+const IDS = readdirSync('src/content/terms').map((f) => f.replace(/^\d+-|\.ts$/g, ''));
+const PAGES = ['', 'learn/', 'practice/', 'try/bill/', 'try/timeline/', ...IDS.map((i) => `learn/${i}/`)];
+const LANGS = ['en', 'hi', 'bolchaal', 'hinglish'];
+const errors = (p: Page) => { const e: string[] = []; p.on('pageerror', (x) => e.push(x.message)); p.on('response', (r) => { if (r.status() >= 400) e.push(`${r.status()} ${r.url()}`); }); return e; };
+const lang = (p: Page, l: string) => p.evaluate((x) => { document.querySelector<HTMLElement>(`[data-pref=lang][data-v=${x}]`)!.click(); }, l);
+
+for (const path of PAGES) test(`opens cleanly in all 4 styles: /${path}`, async ({ page }) => {
+  const e = errors(page);
+  await page.goto(path);
+  for (const l of LANGS) {
+    await lang(page, l);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${l}: page is wider than the screen`).toBeLessThanOrEqual(0);
+    const h = (await page.locator('h1').innerText()).trim();
+    expect(h.length).toBeGreaterThan(1);
+    if (l === 'en' || l === 'hinglish') expect(/[\u0900-\u097F]/.test(await page.locator('main').innerText().then((t) => t.replace(/हिंदी|बोलचाल/g, ''))), l).toBe(false);
+  }
+  const cut = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('button,.btn')].filter((b) => b.offsetParent && b.scrollWidth > b.clientWidth + 1).map((b) => b.innerText));
+  expect(cut).toEqual([]);
+  expect(e).toEqual([]);
+});
+
+test('every link works', async ({ page, request }) => {
+  const seen = new Set<string>();
+  for (const p of ['', 'learn/', 'try/bill/', 'try/timeline/', 'practice/']) { await page.goto(p); for (const h of await page.locator('a[href^="/"]').evaluateAll((a) => a.map((x) => (x as HTMLAnchorElement).href))) seen.add(h); }
+  for (const h of seen) expect((await request.get(h)).status(), h).toBe(200);
+  expect(seen.size).toBeGreaterThan(17);
+});
+
+test('settings are kept after a reload, and text view hides pictures', async ({ page }) => {
+  await page.goto('learn/room-rent/');
+  await page.click('[popovertarget=prefs]:visible');
+  await page.click('#prefs [data-pref=lang][data-v=bolchaal]');
+  await page.click('#prefs [data-pref=view][data-v=text]');
+  await page.click('#prefs .main');
+  await expect(page.locator('#prefs')).toBeHidden();
+  await page.reload();
+  await expect(page.locator('h1')).toHaveText(/रूम रेंट लिमिट/, { useInnerText: true });
+  await expect(page.locator('.scene').first()).toBeHidden();
+});
+
+test('broken saved data does not break the page', async ({ page }) => {
+  const e = errors(page);
+  await page.addInitScript(() => { localStorage.setItem('skl-prefs', '{"lang":"xx","view":5'); localStorage.setItem('skl-marks', '"zzz"'); });
+  await page.goto(''); await page.goto('learn/co-pay/');
+  await expect(page.locator('h1')).toBeVisible(); expect(e).toEqual([]);
+});
+
+test('room picture: slider gives the hand-checked sums', async ({ page }) => {
+  await page.goto('learn/room-rent/');
+  for (const [r, you] of [['5000', '₹0'], ['8000', '₹75,000'], ['15000', '₹1,56,667']] as const) { await page.locator('.viz input').fill(r); await expect(page.locator('.viz [data-y]')).toHaveText(you); }
+});
+
+test('Play runs to the last step and stops', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('learn/co-pay/');
+  await page.click('[data-play]'); await expect(page.locator('.viz [data-y]')).toHaveText('₹0');
+  await page.clock.runFor(13000);
+  await expect(page.locator('.viz [data-y]')).toHaveText('₹1,50,000'); await expect(page.locator('[data-off]')).toBeVisible();
+});
+
+test('a whole lesson: steps, 2 questions, marks saved on the home page', async ({ page }) => {
+  await page.goto('learn/sum-insured/');
+  const next = page.locator('.bar button').last();
+  for (let i = 0; i < 3; i++) await next.click();
+  await page.locator('section.on [data-a="1"]').click(); await expect(page.locator('section.on [data-ok]')).toBeVisible();
+  await next.click(); await page.locator('section.on [data-a="0"]').click(); await expect(page.locator('section.on [data-bad]')).toBeVisible();
+  await page.locator('section.on [data-a="1"]').click({ force: true });
+  await next.click(); await expect(page.locator('[data-score]')).toHaveText('1/2'); await expect(next).toBeDisabled();
+  await page.goto(''); await expect(page.locator('[data-done=sum-insured] [data-m]')).toHaveText('1/2');
+  await page.click('[data-continue]'); await expect(page).toHaveURL(/learn\/premium\//);
+});
+
+test('bill machine: hand-checked example', async ({ page }) => {
+  await page.goto('try/bill/');
+  await expect(page.locator('#machine [data-c]')).toHaveText('₹1,60,000'); await expect(page.locator('#machine [data-y]')).toHaveText('₹1,50,000');
+  await page.locator('[data-set]').first().click(); await expect(page.locator('#machine [data-y]')).toHaveText('₹10,000');
+});
+
+test('timeline: hand-checked totals for both policies', async ({ page }) => {
+  await page.goto('try/timeline/');
+  await expect(page.locator('[data-can]')).toHaveText('₹1,09,100'); await expect(page.locator('[data-pocket]')).toHaveText('₹4,600');
+  await page.click('[data-after="90"]'); await expect(page.locator('[data-can]')).toHaveText('₹1,05,900'); await expect(page.locator('[data-pocket]')).toHaveText('₹7,800');
+  await page.click('[data-story=heart]'); await expect(page.locator('[data-can]')).toHaveText('₹2,66,000');
+});
+
+test('practice: 10 questions, marks, and what to learn again', async ({ page }) => {
+  await page.goto('practice/');
+  for (let i = 0; i < 10; i++) { const f = page.locator('[data-item]:visible fieldset'); const right = await f.getAttribute('data-right'); await f.locator(`[data-a="${i === 0 ? (right === '0' ? 1 : 0) : right}"]`).click(); await page.click('[data-next]'); }
+  await expect(page.locator('[data-total]')).toHaveText('9/10'); await expect(page.locator('[data-link]:visible')).toHaveCount(1);
+  await page.click('[data-new]'); await expect(page.locator('[data-item]:visible')).toHaveCount(1);
+});
+
+test('works without a mouse: buttons are at least 44 px high', async ({ page }) => {
+  for (const p of ['', 'learn/not-covered/', 'try/timeline/']) { await page.goto(p); const small = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('button,.btn,input[type=range]')].filter((b) => b.offsetParent && b.getBoundingClientRect().height < 44).map((b) => b.outerHTML.slice(0, 80))); expect(small).toEqual([]); }
+});

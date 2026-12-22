@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import T from '../../components/T.astro';
+import { STORIES } from '../../data/stories';
+import { UI } from '../../data/ui';
+import { rs } from '../../lib/engine';
+import { url } from '../../lib/url';
+---
+<Base title="Hospital timeline: bills before and after | SamjhKeLo" desc="Four stories that show which bills a health policy pays before, during and after a hospital stay." tab="time">
+  <section class="band"><div class="in" id="tl"><h1><T t={UI.timeT} /></h1><p style="margin-top:10px"><T t={UI.timeSub} /></p>
+    <div class="ctl" role="group" aria-labelledby="st"><div class="t" id="st"><span><T t={UI.story} /></span></div><div class="seg">{STORIES.map((s, i) => <button type="button" data-story={s.id} aria-pressed={String(!i)}><span><T t={s.name} /></span></button>)}</div></div>
+    <div class="ctl" role="group" aria-labelledby="po"><div class="t" id="po"><span><T t={UI.pol} /></span></div><div class="seg">{[180, 90].map((a, i) => <button type="button" data-after={a} aria-pressed={String(!i)}><span>60 <T t={UI.before} />, {a} <T t={UI.after} /></span></button>)}</div></div>
+    <div class="axis pic" aria-hidden="true"><div class="lane"></div><i style="left:10%;width:20%">60</i><i class="a" style="left:30%;width:60%" data-aft>180</i><u style="left:calc(30% - 2px)"></u><div class="cal"><b data-cd></b><span data-cw="before"><T t={UI.before} /></span><span data-cw="after"><T t={UI.after} /></span><span data-cw="in"><T t={UI.inH} /></span></div></div>
+    <button type="button" data-tplay style="width:100%"><span data-off><T t={UI.play} /></span><span data-on hidden><T t={UI.stop} /></span></button>
+    {STORIES.map((s, i) => <div data-panel={s.id} hidden={i > 0}><p class="say" style="min-height:0"><T t={s.intro} /></p>
+      <ol class="ev">{s.bills.map((b) => <li data-d={b.d} data-a={b.a} data-same={String(!b.other)}><b>{b.d === 0 ? <T t={UI.inH} /> : <>{Math.abs(b.d)} <T t={b.d < 0 ? UI.before : UI.after} /></>}</b><span class="n"><T t={b.n} />{b.keep && <small data-keep style="display:block"><T t={UI.keep} />: <T t={b.keep} /></small>}</span><span class="m">{rs(b.a)}</span>
+        <span class="r"><span data-r="yes"><T t={UI.rYes} /></span><span data-r="early" hidden><T t={UI.rEarly} /></span><span data-r="late" hidden><T t={UI.rLate} /></span><span data-r="other" hidden><T t={UI.rOther} /></span></span></li>)}</ol>
+      <p><T t={s.note} /></p></div>)}
+    <div class="who" aria-live="polite"><div class="p"><span><T t={UI.canClaim} /></span><b data-can></b></div><div class="y"><span><T t={UI.pocket} /></span><b data-pocket></b></div></div>
+    <p class="small" style="margin-top:14px"><T t={UI.example} /> <a href={url('learn/before-after/')}><T t={UI.learnIt} /></a></p>
+  </div></section>
+  <script>
+    import { beforeAfter, rs } from '../../lib/engine';
+    import { getPref } from '../../lib/prefs';
+    const box = document.getElementById('tl')!; const q = (s: string) => box.querySelector<HTMLElement>(s)!; const qa = (s: string) => [...box.querySelectorAll<HTMLElement>(s)];
+    let story = 'planned', after = 180, i = 0, timer = 0;
+    const rows = () => qa(`[data-panel="${story}"] li`);
+    const draw = () => {
+      qa('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== story; }); qa('[data-story]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.story === story))); qa('[data-after]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.after! === after)));
+      let can = 0, all = 0;
+      rows().forEach((r, j) => { const why = beforeAfter(+r.dataset.d!, r.dataset.same === 'true', 60, after); const a = +r.dataset.a!; all += a; if (why === 'yes') can += a; r.classList.toggle('no', why !== 'yes'); r.classList.toggle('now', j === i); r.querySelectorAll<HTMLElement>('[data-r]').forEach((x) => { x.hidden = x.dataset.r !== why; }); const k = r.querySelector<HTMLElement>('[data-keep]'); if (k) k.style.display = why === 'yes' ? 'block' : 'none'; });
+      q('[data-can]').textContent = rs(can); q('[data-pocket]').textContent = rs(all - can); q('[data-aft]').style.width = after / 3 + '%'; q('[data-aft]').textContent = String(after);
+      const d = +rows()[i]!.dataset.d!; q('[data-cd]').textContent = d ? String(Math.abs(d)) : '+'; qa('[data-cw]').forEach((x) => { x.hidden = x.dataset.cw !== (d < 0 ? 'before' : d ? 'after' : 'in'); }); q('.cal').style.left = `clamp(39px,${(d + 90) / 3}%,calc(100% - 39px))`;
+    };
+    const stop = () => { clearInterval(timer); timer = 0; q('[data-on]').hidden = true; q('[data-off]').hidden = false; };
+    qa('[data-story]').forEach((b) => b.addEventListener('click', () => { stop(); story = b.dataset.story!; i = 0; draw(); })); qa('[data-after]').forEach((b) => b.addEventListener('click', () => { stop(); after = +b.dataset.after!; draw(); }));
+    q('[data-tplay]').addEventListener('click', () => { if (timer) return stop(); i = 0; draw(); q('[data-on]').hidden = false; q('[data-off]').hidden = true; timer = window.setInterval(() => { if (i >= rows().length - 1) return stop(); i++; draw(); }, getPref('speed') === 'slow' ? 3200 : 1800); });
+    draw();
+  </script>
+</Base>

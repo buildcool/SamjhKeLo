@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import T from '../../components/T.astro';
+import { UI } from '../../data/ui';
+import { url } from '../../lib/url';
+const f = [
+  { k: 'rent', t: UI.fRent, min: 3000, max: 15000, step: 1000, v: 8000 }, { k: 'limit', t: UI.fLimit, min: 0, max: 10000, step: 1000, v: 5000 },
+  { k: 'coPay', t: UI.fCo, min: 0, max: 30, step: 5, v: 20 }, { k: 'deductible', t: UI.fDed, min: 0, max: 100000, step: 5000, v: 25000 },
+  { k: 'nonPayable', t: UI.fNon, min: 0, max: 30000, step: 1000, v: 10000 }, { k: 'sumInsured', t: UI.fSi, min: 100000, max: 1000000, step: 100000, v: 500000 },
+];
+const cuts = [{ k: 'nonPayable', t: UI.cNon, to: 'not-covered' }, { k: 'room', t: UI.cRoom, to: 'room-rent' }, { k: 'deductible', t: UI.cDed }, { k: 'coPay', t: UI.fCo, to: 'co-pay' }, { k: 'overCover', t: UI.cOver, to: 'sum-insured' }];
+---
+<Base title="Hospital bill machine: who pays? | SamjhKeLo" desc="Change the room, co-pay and deductible and see how much of a hospital bill comes from your pocket." tab="bill">
+  <section class="band"><div class="in" id="machine"><h1><T t={UI.bill} /></h1><p style="margin-top:10px"><T t={UI.billSub} /></p>
+    <div class="ctl" role="group" aria-labelledby="ex"><div class="t" id="ex"><span><T t={UI.try3} /></span></div><div class="seg">
+      <button type="button" data-set='{"rent":8000,"limit":0,"coPay":0,"deductible":0,"nonPayable":10000,"sumInsured":1000000}'><span><T t={UI.p1} /></span></button>
+      <button type="button" data-set='{"rent":8000,"limit":5000,"coPay":20,"deductible":25000,"nonPayable":10000,"sumInsured":500000}'><span><T t={UI.p2} /></span></button>
+      <button type="button" data-set='{"rent":8000,"limit":0,"coPay":0,"deductible":0,"nonPayable":10000,"sumInsured":200000}'><span><T t={UI.p3} /></span></button></div></div>
+    <div class="two" style="margin-top:14px"><div>{f.map((x) => <div class="ctl"><label class="t" for={x.k}><span><T t={x.t} /></span><b data-o={x.k}></b><span data-nolimit={x.k} hidden><b><T t={UI.noLimit} /></b></span></label><input type="range" id={x.k} min={x.min} max={x.max} step={x.step} value={x.v} /></div>)}</div>
+      <div class="board" style="margin:0;align-self:start"><div class="bill-row" style="border:0"><span><T t={UI.total} /></span><b data-total></b><span class="track"><i style="width:100%"></i></span></div>
+        {cuts.map((c) => <div class="bill-row" data-cut={c.k}><span><T t={c.t} />{c.to && <> · <a class="small" href={url(`learn/${c.to}/`)}><T t={UI.learnIt} /></a></>}</span><b class="cut" data-a></b><span class="track"><i></i><u></u></span></div>)}
+        <div aria-live="polite"><div class="who"><div class="p"><span><T t={UI.company} /></span><b data-c></b></div><div class="y"><span><T t={UI.you} /></span><b data-y></b></div></div><div class="split"><span></span><span></span></div></div></div></div>
+  </div></section>
+  <script>
+    import { fullBill, rs } from '../../lib/engine';
+    const box = document.getElementById('machine')!; const ins = [...box.querySelectorAll<HTMLInputElement>('input')]; const q = (s: string) => box.querySelector<HTMLElement>(s)!;
+    const draw = () => {
+      const v = Object.fromEntries(ins.map((i) => [i.id, +i.value])) as Record<'rent' | 'limit' | 'coPay' | 'deductible' | 'nonPayable' | 'sumInsured', number>;
+      ins.forEach((i) => { const none = i.id === 'limit' && v.limit === 0; const o = q(`[data-o="${i.id}"]`); o.hidden = none; o.textContent = i.id === 'coPay' ? i.value + '%' : rs(+i.value); q(`[data-nolimit="${i.id}"]`).hidden = !none; });
+      const b = fullBill({ ...v, days: 5, linked: 160000, other: 100000 }); let left = b.total; q('[data-total]').textContent = rs(b.total);
+      box.querySelectorAll<HTMLElement>('[data-cut]').forEach((r) => { const c = b.cuts[r.dataset.cut as keyof typeof b.cuts]; left -= c; r.classList.toggle('zero', !c); r.querySelector('[data-a]')!.textContent = c ? '-' + rs(c) : rs(0); (r.querySelector('i') as HTMLElement).style.width = (left / b.total) * 100 + '%'; (r.querySelector('u') as HTMLElement).style.width = (c / b.total) * 100 + '%'; });
+      q('[data-c]').textContent = rs(b.company); q('[data-y]').textContent = rs(b.you); const [x, y] = box.querySelectorAll<HTMLElement>('.split span'); x!.style.width = (b.company / b.total) * 100 + '%'; y!.style.width = (b.you / b.total) * 100 + '%';
+      box.querySelectorAll<HTMLElement>('[data-set]').forEach((p) => p.setAttribute('aria-pressed', String(Object.entries(JSON.parse(p.dataset.set!)).every(([k, n]) => v[k as keyof typeof v] === n))));
+    };
+    box.addEventListener('input', draw);
+    box.querySelectorAll<HTMLElement>('[data-set]').forEach((p) => p.addEventListener('click', () => { for (const [k, n] of Object.entries(JSON.parse(p.dataset.set!))) (document.getElementById(k) as HTMLInputElement).value = String(n); draw(); }));
+    draw();
+  </script>
+</Base>

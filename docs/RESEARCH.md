@@ -1,0 +1,23 @@
+# Facts and sources
+
+"Read" means the original page was opened. "Recheck" means only a search summary was seen: do not use it in the app yet.
+
+## The problem (read)
+- 2024-25: ₹1,32,488 crore claimed. 87.5% of claims were paid by number, 71.14% by value. [Outlook Money](https://www.outlookmoney.com/personal-finance/health-insurance-makes-up-645-per-cent-of-insurance-samadhan-complaints-court-cases-take-nearly-three-years)
+- 9 in 10 know about health insurance, 2 in 10 own it. 82% would be more ready to buy if someone explained it. 8 in 10 prefer a person. [Outlook Money](https://www.outlookmoney.com/personal-finance/nine-in-10-know-about-health-insurance-but-only-two-in-10-have-cover-policybazaar-report)
+- 1.35 crore claims were refused from 2021-22 to 2025-26. [Deccan Chronicle](https://www.deccanchronicle.com/nation/health-insurers-rejected-135-cr-claims-between-fy22-26-2016221)
+- Official reasons for refusal: terms not met, cover used up, facts not told or wrong, not medically necessary. For part payment: sub-limits, co-pay, deductible, room rent, non-medical items. [Cafemutual](https://cafemutual.com/news/insurance/38460-insurance-industry-disposed-off-287-lakh-complaints-in-fy26-through-bima-bharosa)
+- Survey: 32% had the claim fully approved; 26% left hospital within 3 hours of discharge; 7 in 10 saw premiums rise 50 to 200% in 3 years. [NewsMeter](https://newsmeter.in/data-stories/health-insurance-costs-jump-50200-in-3-years-claims-still-a-hassle-localcircles-survey-764342)
+
+## Rules (read)
+- [IRDAI health circular, 29 May 2024](https://irdai.gov.in/document-detail?documentId=4942918): summary sheet with every policy, in a local language on request; 30-day free look; cancel with 7 days' notice; grace period 15 days (monthly) or 30 days; renewal cannot be refused because of claims; 60-month rule; bonus as more cover or a discount; cashless answer within 1 hour, discharge within 3 hours; refusal only after a review committee, with the exact policy term; credits move with you to a new company.
+- [2025 insurance law](https://prsindia.org/files/bills_acts/bills_parliament/2025/Sabka_Bima_Sabki_Raksha_(Amendment_of_Insurance_Laws)_Act_2025.pdf): fines for unregistered intermediaries, and limits on using the word "insurance".
+- Bima Sugam opened in beta on 15 December 2026 for motor only. [MediaNama](https://www.medianama.com/2026/12/223-bima-sugam-operations-motor-insurance/)
+
+## Policy lines used in lessons (read, names kept private: D4)
+Paper A: room rent formula, 60/180 days, waiting periods, not-paid list, disclosure, definitions. Paper B: floater, premium change, 15-day claim decision. Paper C: 60/90 days, 20% share outside the listed hospitals, 20% share when first buying at 61 or older, bonus does not raise the room limit. Paper C facts are used in lesson text without a quote.
+
+Price example (one real price list, zone 1, one person, before tax, ₹5 lakh): age 18-35 ₹12,814; 36-40 ₹16,002; 46-50 ₹25,473; 61-65 ₹46,987.
+
+## Recheck before use
+2023 term-awareness survey; 36-month limit on the old-illness wait as a rule; senior premium rise above 10%; GST nil on individual health policies since 22 September 2025; portability timing; CGHS city tiers; PM-JAY for age 70+; data protection law dates.

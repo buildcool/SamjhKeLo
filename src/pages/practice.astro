@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+import Quiz from '../components/Quiz.astro';
+import { TERMS } from '../data/terms';
+import { UI } from '../data/ui';
+import { url } from '../lib/url';
+---
+<Base title="Practice test: health insurance words | SamjhKeLo" desc="10 questions on health insurance words, with marks and reasons." tab="practice">
+  <section class="band"><div class="in" id="test"><h1><T t={UI.practice} /></h1><p style="margin-top:10px"><T t={UI.practiceSub} /></p>
+    <p class="small"><T t={UI.question} /> <b data-at>1</b>/10</p>
+    {TERMS.flatMap((t) => t.quiz.map((q, n) => <div data-item hidden data-name={t.id}><Quiz q={q} term={t.id} n={n} /></div>))}
+    <div class="row"><button type="button" class="main" data-next hidden><span><T t={UI.next} /></span></button></div>
+    <div data-result hidden tabindex="-1"><h2><T t={UI.marks} /></h2><div class="score" data-total></div><p class="lead" data-perfect><T t={UI.perfect} /></p><div data-redo><h3><T t={UI.relearn} /></h3><ul class="soon">{TERMS.map((t) => <li data-link={t.id} hidden><a href={url(`learn/${t.id}/`)}><T t={t.name} /></a></li>)}</ul></div>
+      <div class="row"><button type="button" class="main" data-new><span><T t={UI.newTest} /></span></button></div></div>
+  </div></section>
+  <script>
+    import { resetQuiz } from '../lib/app';
+    const box = document.getElementById('test')!; const q = (s: string) => box.querySelector<HTMLElement>(s)!; const items = [...box.querySelectorAll<HTMLElement>('[data-item]')];
+    let set: HTMLElement[] = [], i = 0, good = 0; let miss = new Set<string>();
+    const show = () => { items.forEach((x) => { x.hidden = x !== set[i]; }); q('[data-at]').textContent = String(i + 1); q('[data-next]').hidden = true; };
+    const start = () => { const a = [...items]; for (let k = a.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [a[k], a[r]] = [a[r]!, a[k]!]; } set = a.slice(0, 10); i = 0; good = 0; miss = new Set(); items.forEach((x) => resetQuiz(x.querySelector('[data-quiz]')!)); q('[data-result]').hidden = true; q('[data-at]').parentElement!.hidden = false; show(); };
+    box.addEventListener('skl:answer', (e) => { const f = e.target as HTMLElement; if (f.dataset.answered === '1') good++; else miss.add(f.dataset.term!); q('[data-next]').hidden = false; });
+    q('[data-next]').addEventListener('click', () => { if (++i < 10) { show(); scrollTo(0, 0); return; } items.forEach((x) => { x.hidden = true; }); q('[data-next]').hidden = true; q('[data-at]').parentElement!.hidden = true; q('[data-result]').hidden = false; q('[data-total]').textContent = `${good}/10`; q('[data-perfect]').hidden = good < 10; q('[data-redo]').hidden = !miss.size; box.querySelectorAll<HTMLElement>('[data-link]').forEach((x) => { x.hidden = !miss.has(x.dataset.link!); }); q('[data-result]').focus(); });
+    q('[data-new]').addEventListener('click', start); start();
+  </script>
+</Base>
