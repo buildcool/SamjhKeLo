@@ -1,0 +1,35 @@
+import { describe, expect, it } from 'vitest';
+import { TERMS } from '../src/data/terms';
+import { SOURCES, type T4 } from '../src/data/schema';
+
+const texts = (v: unknown, path = ''): [string, T4][] =>
+  Array.isArray(v) && v.length === 4 && v.every((x) => typeof x === 'string') ? [[path, v as unknown as T4]]
+    : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => texts(x, `${path}.${k}`)) : [];
+const deva = /[\u0900-\u097F]/;
+
+describe('every lesson', () => {
+  it('level 1 has its 14 terms', () => expect(TERMS.filter((t) => t.level === 1)).toHaveLength(14));
+  it('ids and order are unique', () => {
+    expect(new Set(TERMS.map((t) => t.id)).size).toBe(TERMS.length);
+    expect(new Set(TERMS.map((t) => `${t.level}-${t.order}`)).size).toBe(TERMS.length);
+  });
+  it.each(TERMS.map((t) => [t.id, t] as const))('%s: 4 styles, right script, same numbers, source, date', (_id, t) => {
+    const all = texts(t);
+    expect(all.length).toBeGreaterThanOrEqual(8 + 2 * 4);
+    for (const [path, x] of all) {
+      expect(x.every((s) => s.trim().length > 0), path).toBe(true);
+      expect(deva.test(x[0]) || deva.test(x[3]), `${path}: Hindi letters in English or Hinglish`).toBe(false);
+      const nums = x.map((s) => (s.match(/₹[\d,]*\d/g) ?? []).sort().join(' '));
+      expect(new Set(nums).size, `${path}: rupee amounts differ: ${nums.join(' | ')}`).toBe(1);
+    }
+    for (const k of ['line', 'story', 'number', 'trap', 'ask'] as const) expect(deva.test(t[k][1]) && deva.test(t[k][2]), k).toBe(true);
+    expect(SOURCES[t.clause.source]).toBeTruthy();
+    expect(t.checked).toMatch(/^20\d\d-\d\d-\d\d$/);
+    expect(t.quiz.length).toBeGreaterThanOrEqual(2);
+    for (const q of t.quiz) { expect(q.right).toBeGreaterThanOrEqual(0); expect(q.right).toBeLessThan(q.a.length); }
+  });
+  it('does not name a company in public (decision D4)', () => {
+    const s = JSON.stringify(TERMS);
+    expect(s).not.toMatch(/niva|bupa|\bcare (classic|health)|hdfc|star health|icici|tata aig|bajaj|acko|HLIP\d/i);
+  });
+});

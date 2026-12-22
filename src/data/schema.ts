@@ -1,0 +1,30 @@
+/** One text in the 4 styles, always in this order: English, Hindi, everyday Hindi, Hinglish. */
+export type T4 = readonly [string, string, string, string];
+export const LANGS = ['en', 'hi', 'bolchaal', 'hinglish'] as const;
+export type Lang = (typeof LANGS)[number];
+export const li = (l: Lang) => LANGS.indexOf(l);
+
+export interface Quiz { q: T4; a: readonly T4[]; right: number; why: T4 }
+export interface Term {
+  id: string; level: 1 | 2 | 3; order: number;
+  /** key of the moving picture in src/lib/visuals.ts */
+  visual: string;
+  name: T4; line: T4; story: T4; number: T4;
+  clause: { text: string; source: keyof typeof SOURCES; plain: T4 };
+  trap: T4; ask: T4; quiz: readonly Quiz[];
+  /** other official places used for the facts in this lesson */
+  sources?: readonly (keyof typeof SOURCES)[];
+  /** the day a person or a script last compared the facts with the source */
+  checked: string;
+}
+
+/**
+ * Real papers stay unnamed in public until a lawyer agrees (docs/DECISIONS.md, D4).
+ * The names and policy codes are in the owner's private plan page.
+ */
+export const SOURCES = {
+  irdai2024: { label: ['Official IRDAI rules for health insurance, May 2024', 'स्वास्थ्य बीमा के लिए IRDAI के आधिकारिक नियम, मई 2024', 'हेल्थ इंश्योरेंस के लिए IRDAI के सरकारी नियम, मई 2024', 'Health insurance ke liye IRDAI ke official rules, May 2024'], url: 'https://irdai.gov.in/document-detail?documentId=4942918' },
+  paperA: { label: ['A real policy paper, 2025-26 (paper A)', 'एक वास्तविक पॉलिसी दस्तावेज़, 2025-26 (दस्तावेज़ A)', 'एक असली पॉलिसी का पेपर, 2025-26 (पेपर A)', 'Ek asli policy ka paper, 2025-26 (paper A)'], url: '' },
+  paperB: { label: ['A real policy paper (paper B)', 'एक वास्तविक पॉलिसी दस्तावेज़ (दस्तावेज़ B)', 'एक असली पॉलिसी का पेपर (पेपर B)', 'Ek asli policy ka paper (paper B)'], url: '' },
+  paperC: { label: ['A real policy paper, 2025 (paper C)', 'एक वास्तविक पॉलिसी दस्तावेज़, 2025 (दस्तावेज़ C)', 'एक असली पॉलिसी का पेपर, 2025 (पेपर C)', 'Ek asli policy ka paper, 2025 (paper C)'], url: '' },
+} satisfies Record<string, { label: T4; url: string }>;
