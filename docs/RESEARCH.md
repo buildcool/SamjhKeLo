@@ -35,8 +35,8 @@ Saving page prices (read 23 December 2026 from two companies' own price lists, o
 - Paper C: tell the company 48 hours before a planned stay or within 48 hours of an emergency; papers within 30 days of going home; decision within 15 days. These days are one company's, and the page says so.
 - Paper B: robot surgery ₹1 lakh with 4 exceptions; loading at most 100% per illness and 150% per person. Paper C: robot surgery 25% of cover.
 - GST: nil on individual, family and senior policies since 22 September 2025 (PIB answers, question 57). Group policies at 18% was seen only in search results.
-- Tax: section 126 of the 2025 Act from 1 April 2026. Seen only as search text because the page refuses automated reading. Recheck by hand.
+- Tax: section 126 of the 2025 Act from 1 April 2026. The section's text was read on a law site (ai.jamku.app): ₹25,000 for family and ₹25,000 for parents, ₹50,000 for a senior citizen, check-up ₹5,000 inside the limit, cash only for the check-up, a multi-year premium is spread over the years. The Income Tax Department page refuses automated reading.
 - Senior price brake: circular IRDAI/HLT/CIR/MISC/27/1/2025, 30 January 2025, read on TaxGuru.
 - New insurance law: started 5 February 2026 except section 25 (Gazette S.O. 490(E)); the Gazette file itself did not open here, read through law-firm notes.
-- No age bar at 65 and shorter waits from 1 April 2024: news reports, not the regulation itself.
+- Products regulation 2024 (read in the original, IRDAI document 4590475, Schedule III): old illness means 36 months before the policy (1.6), named-illness wait up to 36 months (1.7), plans for all age groups (6.1), 60-month rule with a new count for added cover (8), 36 months for a new health check on migration. In force from 1 April 2024.
 - Study groups on claims: announced 24 November 2026, report due 26 December 2026. Not a rule. Check in January.
