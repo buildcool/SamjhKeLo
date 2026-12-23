@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import T from '../components/T.astro';
 import Viz from '../components/Viz.astro';
+import Hub from '../components/Hub.astro';
+import { CHOOSE, HUB, TRY } from '../data/pages/hub';
 import Words from '../components/Words.astro';
 import { LANGS } from '../data/schema';
 import { LANG_NAMES, UI } from '../data/ui';
@@ -17,4 +19,5 @@ import { url } from '../lib/url';
       <h2 style="font-size:1.35rem;margin-bottom:10px"><T t={UI.try1} /></h2><Viz k="room" /><p style="margin:12px 0 0"><a href={url('learn/room-rent/')}><T t={UI.whyThis} /></a></p></div>
   </div></section>
   <section class="band"><div class="in"><h2><T t={UI.must} /></h2><p><T t={UI.mustSub} /></p><Words /></div></section>
+  <section class="band" style="padding-top:0"><div class="in"><h2><T t={HUB.more} /></h2><Hub list={[...TRY, ...CHOOSE]} h="h3" /></div></section>
 </Base>

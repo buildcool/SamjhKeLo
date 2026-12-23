@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import T from '../../components/T.astro';
+import { GROUPS, SHEET as S } from '../../data/pages/questions';
+import { TERMS } from '../../data/terms';
+import { UI } from '../../data/ui';
+const ids = [...new Set(GROUPS.flatMap((g) => g.ids))];
+const items = ids.map((id) => TERMS.find((t) => t.id === id)!);
+---
+<Base title="Question sheet for your insurance agent | SamjhKeLo" desc="Pick who the policy is for, then print the right questions or send them on WhatsApp." tab="choose">
+  <section class="band"><div class="in" id="sheet"><h1><T t={S.h} /></h1><p style="margin-top:10px"><T t={S.sub} /></p>
+    <div class="ctl noprint" role="group" aria-labelledby="gw"><div class="t" id="gw"><span><T t={S.who} /></span></div><div class="seg">{GROUPS.slice(1).map((g) => <button type="button" data-g={g.k} aria-pressed="false"><span><T t={g.n} /></span></button>)}</div></div>
+    <div class="row noprint act"><button type="button" class="main" data-print><T t={S.print} /></button><a class="btn" data-send href="https://wa.me/" target="_blank" rel="noopener"><T t={UI.share} /></a><button type="button" data-copy><span data-c0><T t={S.copy} /></span><span data-c1 hidden><T t={S.copied} /></span></button><span class="cnt" aria-live="polite"><b data-n></b> <T t={S.count} /></span></div>
+    <p class="noprint small"><T t={S.pick} /></p>
+    <p class="onlyprint"><T t={S.meta} /> ______________________________</p>
+    <ol class="asks">{items.map((x) => <li data-id={x.id} data-in={GROUPS.filter((g) => g.ids.includes(x.id)).map((g) => g.k).join(' ')}><label><input type="checkbox" checked /><span><b><T t={x.name} /></b><span class="qq"><T t={x.ask} /></span></span></label><p class="onlyprint"><T t={S.answer} /></p></li>)}</ol>
+  </div></section>
+  <script>
+    import { getPref } from '../../lib/prefs';
+    const box = document.getElementById('sheet')!; const on = new Set(['all']); const items = [...box.querySelectorAll<HTMLElement>('.asks li')];
+    const picked = () => items.filter((l) => !l.hidden && l.querySelector('input')!.checked);
+    const draw = () => { items.forEach((l) => { l.hidden = !l.dataset.in!.split(' ').some((k) => on.has(k)); l.classList.toggle('off', !l.querySelector('input')!.checked); }); box.querySelector('[data-n]')!.textContent = String(picked().length); };
+    const text = () => { const l = getPref('lang'); const s = (e: Element, c: string) => e.querySelector(`${c} .${l}`)!.textContent!.trim(); return [`${s(box, 'h1')}`, ...picked().map((x, i) => `${i + 1}. *${s(x, 'b')}*\n${s(x, '.qq')}`), location.href.split('?')[0]].join('\n\n'); };
+    box.querySelectorAll<HTMLElement>('[data-g]').forEach((b) => b.addEventListener('click', () => { const k = b.dataset.g!; if (on.has(k)) on.delete(k); else on.add(k); b.setAttribute('aria-pressed', String(on.has(k))); draw(); }));
+    box.addEventListener('change', draw);
+    box.querySelector('[data-print]')!.addEventListener('click', () => print());
+    box.querySelector<HTMLAnchorElement>('[data-send]')!.addEventListener('click', (e) => { (e.currentTarget as HTMLAnchorElement).href = 'https://wa.me/?text=' + encodeURIComponent(text()); });
+    box.querySelector('[data-copy]')!.addEventListener('click', async () => { try { await navigator.clipboard.writeText(text()); } catch { return; } const a = box.querySelector<HTMLElement>('[data-c0]')!, c = box.querySelector<HTMLElement>('[data-c1]')!; a.hidden = true; c.hidden = false; setTimeout(() => { a.hidden = false; c.hidden = true; }, 2000); });
+    draw();
+  </script>
+</Base>

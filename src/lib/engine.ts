@@ -68,6 +68,14 @@ export const grace = (mode: 'monthly' | 'part' | 'year', day: number) => {
   return { days, years, bill: years && mode !== 'year' };
 };
 
+/** Same total cover in two ways: one policy of 25 lakh, or 5 lakh plus a super top-up of 20 lakh above 5 lakh. */
+export const twoWays = (p: { big: number; base: number; top: number }, bill: number) => {
+  const one = split(bill, 2500000); const two = split(bill, Math.min(bill, 500000) + Math.min(Math.max(0, bill - 500000), 2000000));
+  return { one: { ...one, price: p.big }, two: { ...two, price: p.base + p.top }, less: p.big - p.base - p.top };
+};
+/** How many years of a small yearly saving one loss takes away. */
+export const yearsLost = (loss: number, saving: number): number => Math.ceil(loss / saving);
+
 export interface RoomBill { limit: number; rent: number; days: number; linked: number; other: number }
 /** (eligible rent / actual rent) x (room + doctor + nurse + theatre). Medicines and tests are not cut. */
 export const roomRent = (b: RoomBill) => {

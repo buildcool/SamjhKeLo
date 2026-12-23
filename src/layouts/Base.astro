@@ -8,13 +8,14 @@ import '../styles/site.css';
 import T from '../components/T.astro';
 import Prefs from '../components/Prefs.astro';
 import { UI } from '../data/ui';
+import { TAB } from '../data/pages/hub';
 import { url } from '../lib/url';
 interface Props { title: string; desc: string; tab?: string }
 const { title, desc, tab } = Astro.props;
 const tabs = [
   { id: 'learn', href: url('learn/'), t: UI.learn, d: 'M12 6C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2v15' },
-  { id: 'bill', href: url('try/bill/'), t: UI.bill, d: 'M5 2h14v20l-3-2-4 2-4-2-3 2zM9 7h6M9 11h6M9 15h3' },
-  { id: 'time', href: url('try/timeline/'), t: UI.time, d: 'M2 12h20M6 8v8M12 5v14M18 8v8' },
+  { id: 'try', href: url('try/'), t: TAB.try, d: 'M5 2h14v20l-3-2-4 2-4-2-3 2zM9 7h6M9 11h6M9 15h3' },
+  { id: 'choose', href: url('choose/'), t: TAB.choose, d: 'M12 3v18M5 21h14M12 6L5 8l-3 7h6L5 8M12 6l7 2 3 7h-6l3-7' },
   { id: 'practice', href: url('practice/'), t: UI.practice, d: 'M4 13l5 5L20 6' },
 ];
 ---

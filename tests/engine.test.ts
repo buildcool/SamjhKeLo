@@ -1,5 +1,6 @@
+import { PRICES, HURT } from '../src/data/pages/save';
 import { describe, expect, it } from 'vitest';
-import { beforeAfter, coPay, familyCover, fullBill, isOpen, isPreExisting, renewal, roomRent, rs, yearlyCover, deductibleEach, deductibleYear, refill, bonus, capped, maternity, addOns, freeLook, waitLeft, grace } from '../src/lib/engine';
+import { beforeAfter, coPay, familyCover, fullBill, isOpen, isPreExisting, renewal, roomRent, rs, yearlyCover, deductibleEach, deductibleYear, refill, bonus, capped, maternity, addOns, freeLook, waitLeft, grace, twoWays, yearsLost } from '../src/lib/engine';
 
 const room = { limit: 5000, rent: 8000, days: 5, linked: 160000, other: 100000 };
 
@@ -120,5 +121,17 @@ describe('birth, add-ons, return, moving, grace (worked by hand)', () => {
   it('grace days', () => {
     expect(grace('monthly', 15)).toEqual({ days: 15, years: true, bill: true }); expect(grace('monthly', 16).years).toBe(false);
     expect(grace('part', 30)).toEqual({ days: 30, years: true, bill: true }); expect(grace('year', 16)).toEqual({ days: 30, years: true, bill: false }); expect(grace('year', 31).years).toBe(false);
+  });
+});
+
+describe('saving page (worked by hand)', () => {
+  it('two policies cost less and pay the same', () => {
+    expect(PRICES.map((p) => twoWays(p, 0).less)).toEqual([4824, 4169, 10870, 20630]);
+    for (const b of [0, 300000, 500000, 800000, 2500000, 3000000]) { const r = twoWays(PRICES[1], b); expect(r.one.company).toBe(r.two.company); }
+    expect(twoWays(PRICES[1], 3000000).two).toMatchObject({ company: 2500000, you: 500000, price: 19861 });
+  });
+  it('losses match the lessons', () => {
+    expect(HURT.map((h) => h.loss)).toEqual([coPay(500000, 20).you, 75000, capped(150000, 100000).you]);
+    expect(yearsLost(100000, 2000)).toBe(50); expect(yearsLost(75000, 10000)).toBe(8);
   });
 });

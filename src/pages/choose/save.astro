@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import T from '../../components/T.astro';
+import { GOOD, HURT, PRICES, SAVE as S } from '../../data/pages/save';
+import { UI } from '../../data/ui';
+import { VISUALS } from '../../visuals';
+import { person, words } from '../../visuals/kit';
+import { url } from '../../lib/url';
+const big = words.replace(/font-size="\d+"/, 'font-size="21"');
+---
+<Base title="Same cover, less money: health insurance | SamjhKeLo" desc="Real prices for one big health policy and for a basic policy with a super top-up. Good ways to save, and savings that hurt later." tab="choose">
+  <section class="band"><div class="in" id="save"><h1><T t={S.h} /></h1><p style="margin-top:10px"><T t={S.sub} /></p>
+    <div class="two">
+      <div><div class="ctl" role="group" aria-labelledby="ag"><div class="t" id="ag"><span><T t={S.age} /></span></div><div class="seg four">{PRICES.map((p, i) => <button type="button" data-age={i} aria-pressed={String(i === 1)}>{p.age}</button>)}</div></div>
+        <div class="ctl"><label class="t" for="bill"><span><T t={S.bill} /></span><b data-bill></b></label><input type="range" id="bill" min="0" max="3000000" step="100000" value="800000" /></div>
+        <p class="bignum good" aria-live="polite"><span data-less></span></p><p><T t={S.less} /></p></div>
+      <div class="board" style="margin:0">
+        <svg class="scene" viewBox="0 0 520 290" aria-hidden="true"><rect width="520" height="290" fill="#fdf3dc"/><rect y="252" width="520" height="38" fill="#e6cda8"/>
+          <g stroke="#1e1a33" stroke-width="3"><rect x="120" y="52" width="110" height="200" fill="#8bd3f7"/><rect x="330" y="52" width="110" height="160" fill="#8bd3f7"/><rect x="330" y="212" width="110" height="40" fill="#0a4fb5"/></g>
+          <g data-water><rect x="122" width="106" fill="#0a4fb5" opacity=".28" data-w1 /><rect x="332" width="106" fill="#0a4fb5" opacity=".28" data-w2 /></g>
+          <g set:html={person(46, 276, { top: '#ff7a1a', long: true, s: 1 })} />
+          <g set:html={S.a.map((x, i) => `<text class="l ${['en', 'hi', 'bolchaal', 'hinglish'][i]}" x="175" y="40" ${big}>${x}</text>`).join('') + S.c.map((x, i) => `<text class="l ${['en', 'hi', 'bolchaal', 'hinglish'][i]}" x="385" y="40" ${big}>${x}</text>`).join('') + S.b.map((x, i) => `<text class="l ${['en', 'hi', 'bolchaal', 'hinglish'][i]}" x="385" y="277" ${big}>${x}</text>`).join('')} />
+          <path data-line d="M100 0h360" stroke="#d01f2e" stroke-width="6" stroke-dasharray="14 9" /></svg>
+        <div class="cmp" aria-live="polite">{[S.one, S.two].map((n, i) => <div><h3><T t={n} /></h3><p><small><T t={S.price} /></small><b data-price={i}></b></p><p class="p"><small><T t={S.pays} /></small><b data-c={i}></b></p><p class="y"><small><T t={UI.you} /></small><b data-y={i}></b></p></div>)}</div>
+      </div></div>
+    <p class="say"><T t={S.warn} /></p>
+    <p><a href={url('learn/super-top-up/')}><T t={S.lesson} /></a></p>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="in"><h2><T t={S.goodT} /></h2>
+    <ol class="words">{GOOD.map((g) => <li><a href={url(`learn/${g.id}/`)}><span class="thumb"><svg class="scene" viewBox="0 0 520 270" aria-hidden="true" data-thumb={g.visual} data-mood="ok"><g set:html={VISUALS[g.visual]!.scene.replace(/(id="|url\(#)([a-z]+\d?)/g, '$1g-$2')} /></svg></span><h3><T t={g.n} /></h3><p><T t={g.d} /></p></a></li>)}</ol>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="in" id="hurt"><h2><T t={S.hurtT} /></h2><p style="margin-top:8px"><T t={S.hurtSub} /></p>
+    <div class="two"><div><div class="ctl" role="group" aria-labelledby="co"><div class="t" id="co"><span><T t={S.cond} /></span></div><div class="seg">{HURT.map((h, i) => <button type="button" data-loss={h.loss} aria-pressed={String(!i)}><span><T t={h.n} /></span></button>)}</div></div>
+      <div class="ctl"><label class="t" for="sv"><span><T t={S.saved} /></span><b data-sv></b></label><input type="range" id="sv" min="500" max="10000" step="500" value="2000" /></div></div>
+      <div aria-live="polite"><div class="coins" data-coins aria-hidden="true"></div><p class="bignum you"><span data-yrs></span></p><p><T t={S.years} /></p><p class="small"><T t={S.loss} />: <b data-lossv></b></p></div></div>
+  </div></section>
+  <script>
+    import { rs, twoWays, yearsLost } from '../../lib/engine';
+    import { PRICES } from '../../data/pages/save';
+    const box = document.getElementById('save')!; const q = (s: string, r: ParentNode = box) => r.querySelector<HTMLElement>(s)!;
+    let age = 1;
+    const draw = () => {
+      const bill = +(document.getElementById('bill') as HTMLInputElement).value; const r = twoWays(PRICES[age]!, bill);
+      q('[data-bill]').textContent = rs(bill); q('[data-less]').textContent = rs(r.less);
+      [r.one, r.two].forEach((x, i) => { q(`[data-price="${i}"]`).textContent = rs(x.price); q(`[data-c="${i}"]`).textContent = rs(x.company); q(`[data-y="${i}"]`).textContent = rs(x.you); });
+      const h = Math.min(bill, 2500000) / 12500; for (const w of ['[data-w1]', '[data-w2]']) { const e = q(w); e.setAttribute('y', String(252 - h)); e.setAttribute('height', String(h)); }
+      q('[data-line]').setAttribute('d', `M100 ${252 - bill / 12500}h360`);
+      box.querySelectorAll('[data-age]').forEach((b) => b.setAttribute('aria-pressed', String(+(b as HTMLElement).dataset.age! === age)));
+    };
+    box.addEventListener('input', draw); box.querySelectorAll<HTMLElement>('[data-age]').forEach((b) => b.addEventListener('click', () => { age = +b.dataset.age!; draw(); }));
+    const hurt = document.getElementById('hurt')!; let loss = 100000;
+    const drawH = () => {
+      const s = +(document.getElementById('sv') as HTMLInputElement).value; const y = yearsLost(loss, s);
+      q('[data-sv]', hurt).textContent = rs(s); q('[data-lossv]', hurt).textContent = rs(loss); q('[data-yrs]', hurt).textContent = String(y);
+      q('[data-coins]', hurt).innerHTML = '<i></i>'.repeat(Math.min(y, 100));
+      hurt.querySelectorAll<HTMLElement>('[data-loss]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.loss! === loss)));
+    };
+    hurt.addEventListener('input', drawH); hurt.querySelectorAll<HTMLElement>('[data-loss]').forEach((b) => b.addEventListener('click', () => { loss = +b.dataset.loss!; drawH(); }));
+    draw(); drawH();
+  </script>
+</Base>

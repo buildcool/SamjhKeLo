@@ -2,7 +2,7 @@ import { readdirSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 
 const IDS = readdirSync('src/content/terms').map((f) => f.replace(/^\d+-|\.ts$/g, ''));
-const PAGES = ['', 'learn/', 'practice/', 'try/bill/', 'try/timeline/', ...IDS.map((i) => `learn/${i}/`)];
+const PAGES = ['', 'learn/', 'practice/', 'try/', 'try/bill/', 'try/timeline/', 'choose/', 'choose/save/', 'choose/questions/', ...IDS.map((i) => `learn/${i}/`)];
 const LANGS = ['en', 'hi', 'bolchaal', 'hinglish'];
 const errors = (p: Page) => { const e: string[] = []; p.on('pageerror', (x) => e.push(x.message)); p.on('response', (r) => { if (r.status() >= 400) e.push(`${r.status()} ${r.url()}`); }); return e; };
 const lang = (p: Page, l: string) => p.evaluate((x) => { document.querySelector<HTMLElement>(`[data-pref=lang][data-v=${x}]`)!.click(); }, l);
@@ -130,4 +130,31 @@ test('every lesson has a video with captions', async ({ page }) => {
     for (const src of await page.locator('video track').evaluateAll((t) => t.map((x) => (x as HTMLTrackElement).src))) expect((await page.request.get(src)).status()).toBe(200);
     expect((await page.request.get(await page.locator('video source').evaluate((s) => (s as HTMLSourceElement).src))).status()).toBe(200);
   }
+});
+
+test('saving page: prices and years match the hand-worked sums', async ({ page }) => {
+  await page.goto('choose/save/');
+  await expect(page.locator('[data-less]')).toHaveText('₹4,169');
+  await page.locator('[data-age="3"]').click();
+  await expect(page.locator('[data-less]')).toHaveText('₹20,630');
+  await page.locator('#bill').fill('3000000');
+  for (const i of [0, 1]) { await expect(page.locator(`[data-c="${i}"]`)).toHaveText('₹25,00,000'); await expect(page.locator(`[data-y="${i}"]`)).toHaveText('₹5,00,000'); }
+  await expect(page.locator('[data-yrs]')).toHaveText('50');
+  await page.locator('[data-loss="50000"]').click();
+  await expect(page.locator('[data-yrs]')).toHaveText('25');
+});
+
+test('question sheet: choices, WhatsApp text and print', async ({ page }) => {
+  await page.goto('choose/questions/'); await lang(page, 'hi');
+  await expect(page.locator('[data-n]')).toHaveText('8');
+  await page.locator('[data-g=baby]').click();
+  await expect(page.locator('[data-n]')).toHaveText('10');
+  await page.locator('.asks li[data-id="co-pay"] input').uncheck();
+  await expect(page.locator('[data-n]')).toHaveText('9');
+  const send = page.locator('[data-send]');
+  await send.evaluate((a) => { a.addEventListener('click', (e) => e.preventDefault()); (a as HTMLElement).click(); });
+  const text = decodeURIComponent((await send.getAttribute('href'))!);
+  expect(text).toContain('9. *'); expect(text).not.toContain('10. *'); expect(text).toContain('प्रसूति'); expect(text).not.toContain('को-पे)');
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('.top')).toBeHidden(); await expect(page.locator('.asks li[data-id="co-pay"]')).toBeHidden(); await expect(page.locator('.asks li[data-id="maternity"] .onlyprint')).toBeVisible();
 });

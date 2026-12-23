@@ -6,7 +6,7 @@ import { UI } from '../../data/ui';
 import { rs } from '../../lib/engine';
 import { url } from '../../lib/url';
 ---
-<Base title="Hospital timeline: bills before and after | SamjhKeLo" desc="Four stories that show which bills a health policy pays before, during and after a hospital stay." tab="time">
+<Base title="Hospital timeline: bills before and after | SamjhKeLo" desc="Four stories that show which bills a health policy pays before, during and after a hospital stay." tab="try">
   <section class="band"><div class="in" id="tl"><h1><T t={UI.timeT} /></h1><p style="margin-top:10px"><T t={UI.timeSub} /></p>
     <div class="ctl" role="group" aria-labelledby="st"><div class="t" id="st"><span><T t={UI.story} /></span></div><div class="seg">{STORIES.map((s, i) => <button type="button" data-story={s.id} aria-pressed={String(!i)}><span><T t={s.name} /></span></button>)}</div></div>
     <div class="ctl" role="group" aria-labelledby="po"><div class="t" id="po"><span><T t={UI.pol} /></span></div><div class="seg">{[180, 90].map((a, i) => <button type="button" data-after={a} aria-pressed={String(!i)}><span>60 <T t={UI.before} />, {a} <T t={UI.after} /></span></button>)}</div></div>

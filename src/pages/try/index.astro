@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import T from '../../components/T.astro';
+import Hub from '../../components/Hub.astro';
+import { HUB, TRY } from '../../data/pages/hub';
+---
+<Base title="Try it: hospital bill and timeline | SamjhKeLo" desc="Change a hospital bill and see who pays, or follow 4 hospital stories day by day." tab="try">
+  <section class="band"><div class="in"><h1><T t={HUB.tryT} /></h1><p style="margin-top:10px"><T t={HUB.trySub} /></p><Hub list={TRY} /></div></section>
+</Base>

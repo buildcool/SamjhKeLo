@@ -1,6 +1,7 @@
 # Changelog
 
 ## 23 December 2026
+- New Choose section: "Same cover, less money" with real prices, and a question sheet to print or send on WhatsApp. The bill machine and timeline moved under Try.
 - Level 2 is complete: 14 new lessons (refill, yearly bonus, smaller limits, day care, treatment at home, OPD, maternity, AYUSH, add-ons, city zone, office cover, free look, moving company, grace period), each with a moving picture, a real line, 2 questions and a Hindi video.
 - Level 2 has started: deductible, top-up and super top-up, with a "start line" picture, real policy lines, questions and Hindi videos.
 - The real policy line now shows in the chosen language, complete, with the original English one tap away (reported by the owner). A test checks that every line has it.

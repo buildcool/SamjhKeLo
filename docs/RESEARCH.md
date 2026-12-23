@@ -23,5 +23,7 @@ Level 2 facts (all read on 23 December 2026). Refill: A starts after the first p
 
 Price example (one real price list, zone 1, one person, before tax, ₹5 lakh): age 18-35 ₹12,814; 36-40 ₹16,002; 46-50 ₹25,473; 61-65 ₹46,987.
 
+Saving page prices (read 23 December 2026 from two companies' own price lists, one person, one year, before tax). ₹25 lakh policy / ₹5 lakh policy (zone 1): 18-35 ₹20,777 / ₹12,814; 36-45 ₹24,030 / ₹16,002; 46-50 ₹41,679 / ₹25,473; 61-65 ₹78,238 / ₹46,987. Super top-up ₹20 lakh above ₹5 lakh: ₹3,139; ₹3,859; ₹5,336; ₹10,621. Discounts for paying 2 / 3 years: 7.5% / 10% (paper D), 5% / 10% (the super top-up price list). Walking discount up to 30% (paper A). Read them again before changing the page.
+
 ## Recheck before use
 2023 term-awareness survey; 36-month limit on the old-illness wait as a rule; senior premium rise above 10%; GST nil on individual health policies since 22 September 2025; portability timing; CGHS city tiers; PM-JAY for age 70+; data protection law dates.

@@ -23,8 +23,8 @@ Take the first open item. Tick it when it is tested and pushed.
 - [x] Maternity and newborn (the birth story is a month slider inside the lesson, because the 60/180-day bill rule does not work the same way for a birth)
 - [x] AYUSH, riders and add-ons, city zone
 - [x] Office or own cover, free look, moving company, grace period
-- [ ] "Same cover, less money" section
-- [ ] Question sheet for the agent, to print or send on WhatsApp
+- [x] "Same cover, less money" page (real prices for 4 ages, 6 good ways, savings that hurt)
+- [x] Question sheet for the agent, to print or send on WhatsApp
 
 ## Step 4: expert and help
 - [ ] 15 expert words (see `COMING` in src/data/ui.ts)

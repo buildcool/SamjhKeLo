@@ -10,7 +10,7 @@ const f = [
 ];
 const cuts = [{ k: 'nonPayable', t: UI.cNon, to: 'not-covered' }, { k: 'room', t: UI.cRoom, to: 'room-rent' }, { k: 'deductible', t: UI.cDed }, { k: 'coPay', t: UI.fCo, to: 'co-pay' }, { k: 'overCover', t: UI.cOver, to: 'sum-insured' }];
 ---
-<Base title="Hospital bill machine: who pays? | SamjhKeLo" desc="Change the room, co-pay and deductible and see how much of a hospital bill comes from your pocket." tab="bill">
+<Base title="Hospital bill machine: who pays? | SamjhKeLo" desc="Change the room, co-pay and deductible and see how much of a hospital bill comes from your pocket." tab="try">
   <section class="band"><div class="in" id="machine"><h1><T t={UI.bill} /></h1><p style="margin-top:10px"><T t={UI.billSub} /></p>
     <div class="ctl" role="group" aria-labelledby="ex"><div class="t" id="ex"><span><T t={UI.try3} /></span></div><div class="seg">
       <button type="button" data-set='{"rent":8000,"limit":0,"coPay":0,"deductible":0,"nonPayable":10000,"sumInsured":1000000}'><span><T t={UI.p1} /></span></button>

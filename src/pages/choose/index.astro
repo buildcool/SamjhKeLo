@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import T from '../../components/T.astro';
+import Hub from '../../components/Hub.astro';
+import { CHOOSE, HUB } from '../../data/pages/hub';
+---
+<Base title="Choose well: save money and ask the right questions | SamjhKeLo" desc="Ways to get the same health cover for less money, and a question sheet for your agent." tab="choose">
+  <section class="band"><div class="in"><h1><T t={HUB.chooseT} /></h1><p style="margin-top:10px"><T t={HUB.chooseSub} /></p><Hub list={CHOOSE} /></div></section>
+</Base>
