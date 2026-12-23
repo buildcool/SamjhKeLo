@@ -6,11 +6,13 @@ export interface Content { html: string; data: { runs: string; places: string[];
 
 /** "start.place" pairs in hex: each PIN belongs to the last start at or below it. */
 export const readRuns = (s: string): [number, number][] => { let at = 0; return s.split(' ').map((x) => { const [a, b] = x.split('.'); at += parseInt(a!, 16); return [at, parseInt(b!, 16)]; }); };
+/* The first 3 digits that exist in India. Without this list a wrong number would still find a district. */
+const FIRST3 = '110,121-127,131-136,140-148,151-152,160,171-177,180-182,184-185,190-194,201-212,221-233,241-251,261-263,271-277,281-285,301-307,311-314,321-328,331-335,341-345,360-365,370,380,382-385,387-396,400-403,410-416,421-425,431,440-445,450-458,460-466,470-477,480-488,490-497,500-509,515-518,520-524,530-535,560-563,570-577,580-587,590-591,600-614,620-632,635-639,641-643,670-671,673,676,678-680,682-683,685-686,688-691,695,700,711-713,721-723,731-737,741-744,751-770,781-788,790-805,811-816,821-829,831-835,841-848,851-855'
+  .split(',').flatMap((x) => { const [a, b = a] = x.split('-').map(Number); return Array.from({ length: b! - a! + 1 }, (_, i) => a! + i); });
 export const placeOfPin = (runs: readonly [number, number][], pin: string): number | null => {
-  const p = pin.replace(/\D/g, ''); if (!/^[1-9]\d{5}$/.test(p)) return null;
-  const n = +p; let hit = -1, near = false;
-  for (const [a, i] of runs) { if (Math.floor(a / 1000) === Math.floor(n / 1000)) near = true; if (a <= n) hit = i; }
-  return near && hit >= 0 ? hit : null;
+  const p = pin.replace(/\D/g, ''); if (!/^[1-9]\d{5}$/.test(p) || !FIRST3.includes(+p.slice(0, 3))) return null;
+  let hit: number | null = null; for (const [a, i] of runs) { if (a > +p) break; hit = i; }
+  return hit;
 };
 /** Percent you pay because of the city. null = not clear, ask. */
 export const cut = (copay: Record<string, number> | null, home: string, there: string): number | null => {
