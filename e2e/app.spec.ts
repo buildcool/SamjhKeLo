@@ -64,6 +64,15 @@ test('room picture: slider gives the hand-checked sums', async ({ page }) => {
   for (const [r, you] of [['5000', '₹0'], ['8000', '₹75,000'], ['15000', '₹1,56,667']] as const) { await page.locator('.viz input').fill(r); await expect(page.locator('.viz [data-y]')).toHaveText(you); }
 });
 
+test('top-up looks at each bill alone, super top-up adds them', async ({ page }) => {
+  await page.goto('learn/top-up/');
+  await expect(page.locator('.viz [data-c]')).toHaveText('₹0');
+  await page.click('.viz [data-key=k][data-v="1"]'); await expect(page.locator('.viz [data-c]')).toHaveText('₹3,00,000'); await expect(page.locator('.viz [data-y]')).toHaveText('₹5,00,000');
+  await page.locator('.viz input').fill('7'); await expect(page.locator('.viz [data-c]')).toHaveText('₹9,00,000');
+  await page.click('.viz [data-key=k][data-v="0"]'); await expect(page.locator('.viz [data-c]')).toHaveText('₹4,00,000');
+  await page.goto('learn/deductible/'); await expect(page.locator('.viz [data-y]')).toHaveText('₹3,00,000'); await page.locator('.viz input').fill('0'); await expect(page.locator('.viz [data-y]')).toHaveText('₹0');
+});
+
 test('Play runs to the last step and stops', async ({ page }) => {
   await page.clock.install();
   await page.goto('learn/co-pay/');
@@ -114,7 +123,7 @@ test('phone: the bill result stays on screen while a lower slider moves', async 
   await expect(page.locator('#machine [data-y]')).toHaveText('₹2,10,000'); await expect(page.locator('#machine [data-y]')).toBeInViewport({ ratio: 1 });
 });
 
-test('every must-know lesson has a video with captions', async ({ page }) => {
+test('every lesson has a video with captions', async ({ page }) => {
   for (const id of IDS) {
     await page.goto(`learn/${id}/`);
     await expect(page.locator('video')).toHaveCount(1);

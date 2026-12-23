@@ -3,10 +3,11 @@ import Base from '../../layouts/Base.astro';
 import T from '../../components/T.astro';
 import Words from '../../components/Words.astro';
 import { COMING, UI } from '../../data/ui';
+import { TERMS } from '../../data/terms';
 ---
 <Base title="Guide book: 46 health insurance words | SamjhKeLo" desc="46 health insurance words in 3 levels, in English, Hindi, everyday Hindi and Hinglish." tab="learn">
   <section class="band"><div class="in"><h1><T t={UI.guide} /></h1><p style="margin-top:10px"><T t={UI.guideSub} /></p>
     <h2 style="margin-top:28px"><T t={UI.l1} /></h2><Words />
-    {COMING.map((c) => <div style="margin-top:40px"><h2><T t={c.level === 2 ? UI.l2 : UI.l3} /></h2><p><T t={UI.soon} /></p><ul class="soon">{c.names.map((n) => <li><T t={n} /></li>)}</ul></div>)}
+    {COMING.map((c) => <div style="margin-top:40px"><h2><T t={c.level === 2 ? UI.l2 : UI.l3} /></h2>{TERMS.some((x) => x.level === c.level) && <Words level={c.level} />}<p style="margin-top:20px"><T t={UI.soon} /></p><ul class="soon">{c.names.map((n) => <li><T t={n} /></li>)}</ul></div>)}
   </div></section>
 </Base>

@@ -16,13 +16,13 @@ const o = v.out(v.state);
       <input type="range" id={`${id}-${c.key}`} data-key={c.key} min={c.min} max={c.max} step={c.step} value={v.state[c.key]} /></div>
   ) : (
     <div class="ctl" role="group" aria-labelledby={`${id}-${c.key}`}><div class="t" id={`${id}-${c.key}`}><span><T t={c.label} /></span></div>
-      <div class="seg">{c.kind === 'choice'
+      <div class="seg" style={c.kind === 'choice' && c.options.every((x) => x.t[0].length < 3) ? `grid-template-columns:repeat(${c.options.length},1fr)` : undefined}>{c.kind === 'choice'
         ? c.options.map((x) => <button type="button" data-key={c.key} data-v={x.v} aria-pressed={String(v.state[c.key] === x.v)}><span><T t={x.t} /></span></button>)
         : c.options.map((x, i) => <button type="button" data-key={c.key} data-bit={i} aria-pressed={String(!!(v.state[c.key]! & (1 << i)))}><span><T t={x} /></span></button>)}</div></div>
   ))}
   <div aria-live="polite">
     <div class="bignum" data-big hidden={!o.big} set:html={spans(o.big ?? same(''))} />
-    <div data-money hidden={!o.money}><div class="who"><div class="p"><span><T t={UI.company} /></span><b data-c></b></div><div class="y"><span><T t={UI.you} /></span><b data-y></b></div></div><div class="split"><span></span><span></span></div></div>
+    <div data-money hidden={!o.money}><div class="who"><div class="p"><span><T t={v.who?.[0] ?? UI.company} /></span><b data-c></b></div><div class="y"><span><T t={v.who?.[1] ?? UI.you} /></span><b data-y></b></div></div><div class="split"><span></span><span></span></div></div>
     <p class="say" data-say set:html={spans(o.say)} />
   </div>
   <button type="button" class="play" data-play hidden><span data-off><T t={UI.play} /></span><span data-on hidden><T t={UI.stop} /></span></button>

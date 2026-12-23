@@ -1,6 +1,7 @@
 # Changelog
 
 ## 23 December 2026
+- Level 2 has started: deductible, top-up and super top-up, with a "start line" picture, real policy lines, questions and Hindi videos.
 - The real policy line now shows in the chosen language, complete, with the original English one tap away (reported by the owner). A test checks that every line has it.
 - Lessons about days or steps no longer have the heading "In rupees".
 - The site is live at https://buildcool.github.io/SamjhKeLo/

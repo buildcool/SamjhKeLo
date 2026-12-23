@@ -17,6 +17,8 @@
 ## Policy lines used in lessons (read, names kept private: D4)
 Paper A: room rent formula, 60/180 days, waiting periods, not-paid list, disclosure, definitions. Paper B: floater, premium change, 15-day claim decision. Paper C: 60/90 days, 20% share outside the listed hospitals, 20% share when first buying at 61 or older, bonus does not raise the room limit. Paper C facts are used in lesson text without a quote.
 
+Paper D (one booklet with both kinds): top-up deductible is "for each and every Hospitalisation except claims made for Any One Illness"; super top-up deductible is "per Policy Year basis", added together. Any one illness includes a relapse within 45 days of the last consultation. Paper E has "Top Up" in its name but counts the deductible per policy year. Papers B and C count their deductible once a year over all claims, and paper C gives a premium discount for choosing one. All read on 23 December 2026.
+
 Price example (one real price list, zone 1, one person, before tax, ₹5 lakh): age 18-35 ₹12,814; 36-40 ₹16,002; 46-50 ₹25,473; 61-65 ₹46,987.
 
 ## Recheck before use

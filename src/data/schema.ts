@@ -28,4 +28,6 @@ export const SOURCES = {
   paperA: { label: ['A real policy paper, 2025-26 (paper A)', 'एक वास्तविक पॉलिसी दस्तावेज़, 2025-26 (दस्तावेज़ A)', 'एक असली पॉलिसी का पेपर, 2025-26 (पेपर A)', 'Ek asli policy ka paper, 2025-26 (paper A)'], url: '' },
   paperB: { label: ['A real policy paper (paper B)', 'एक वास्तविक पॉलिसी दस्तावेज़ (दस्तावेज़ B)', 'एक असली पॉलिसी का पेपर (पेपर B)', 'Ek asli policy ka paper (paper B)'], url: '' },
   paperC: { label: ['A real policy paper, 2025 (paper C)', 'एक वास्तविक पॉलिसी दस्तावेज़, 2025 (दस्तावेज़ C)', 'एक असली पॉलिसी का पेपर, 2025 (पेपर C)', 'Ek asli policy ka paper, 2025 (paper C)'], url: '' },
+  paperD: { label: ['A real top-up policy paper (paper D)', 'एक वास्तविक टॉप-अप पॉलिसी दस्तावेज़ (दस्तावेज़ D)', 'एक असली टॉप-अप पॉलिसी का पेपर (पेपर D)', 'Ek asli top-up policy ka paper (paper D)'], url: '' },
+  paperE: { label: ['Another real top-up policy paper (paper E)', 'एक अन्य वास्तविक टॉप-अप पॉलिसी दस्तावेज़ (दस्तावेज़ E)', 'एक और असली टॉप-अप पॉलिसी का पेपर (पेपर E)', 'Ek aur asli top-up policy ka paper (paper E)'], url: '' },
 } satisfies Record<string, { label: T4; url: string }>;

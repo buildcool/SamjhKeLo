@@ -1,6 +1,7 @@
 import type { T4 } from '../data/schema';
 import { beforeAfter, coPay, familyCover, isOpen, isPreExisting, renewal, roomRent, rs, yearlyCover } from '../lib/engine';
 import { ROOM_SCENE } from './room-scene';
+import { deductible, supertopup, topup } from './start-line';
 import { C, hospital, label, move, office, person, same, show, text, words, wrap, type Visual } from './kit';
 
 const t = (...x: [string, string, string, string]): T4 => x;
@@ -242,4 +243,4 @@ ${label(X(-60) + 34, 238, t('60 before', '60 पहले', '60 पहले', '
   demo: [{ d: -75, a: 180, o: 0 }, { d: -40, a: 180, o: 0 }, { d: 0, a: 180, o: 0 }, { d: 120, a: 180, o: 0 }, { d: 120, a: 90, o: 0 }, { d: 20, a: 180, o: 1 }],
 };
 
-export const VISUALS: Record<string, Visual> = { tank, premium, renewal: renewalV, family, cashless, papers, network, waiting, lookback, disclosure, room, copay, items, timeline };
+export const VISUALS: Record<string, Visual> = { deductible, topup, supertopup, tank, premium, renewal: renewalV, family, cashless, papers, network, waiting, lookback, disclosure, room, copay, items, timeline };

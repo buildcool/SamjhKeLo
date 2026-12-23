@@ -24,6 +24,15 @@ export const yearlyCover = (sumInsured: number, bills: number[]) => {
 
 export const coPay = (bill: number, percent: number): Split => split(bill, bill * (1 - percent / 100));
 
+/** The first `line` rupees of the year are yours. Bills are added together (yearly deductible, super top-up). */
+export const deductibleYear = (bills: number[], line: number): Split => {
+  const total = bills.reduce((a, b) => a + b, 0);
+  return split(total, total - line);
+};
+/** Every bill must go above `line` by itself (plain top-up). */
+export const deductibleEach = (bills: number[], line: number): Split =>
+  split(bills.reduce((a, b) => a + b, 0), bills.reduce((a, b) => a + Math.max(0, b - line), 0));
+
 export interface RoomBill { limit: number; rent: number; days: number; linked: number; other: number }
 /** (eligible rent / actual rent) x (room + doctor + nurse + theatre). Medicines and tests are not cut. */
 export const roomRent = (b: RoomBill) => {

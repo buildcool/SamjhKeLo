@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { beforeAfter, coPay, familyCover, fullBill, isOpen, isPreExisting, renewal, roomRent, rs, yearlyCover } from '../src/lib/engine';
+import { beforeAfter, coPay, familyCover, fullBill, isOpen, isPreExisting, renewal, roomRent, rs, yearlyCover, deductibleEach, deductibleYear } from '../src/lib/engine';
 
 const room = { limit: 5000, rent: 8000, days: 5, linked: 160000, other: 100000 };
 
@@ -59,5 +59,31 @@ describe('whole bill, checked by hand', () => {
       expect(Object.values(f.cuts).reduce((x, y) => x + y, 0)).toBe(f.you);
       expect(f.company + f.you).toBe(f.total);
     }
+  });
+});
+
+describe('start line: yearly deductible, top-up, super top-up (worked by hand)', () => {
+  const L = 100000;
+  it('yearly: 2 + 2 lakh, line 3 lakh: company 1 lakh; a third bill is paid in full', () => {
+    expect(deductibleYear([2 * L, 2 * L], 3 * L)).toMatchObject({ company: 100000, you: 300000 });
+    expect(deductibleYear([2 * L, 2 * L, 2 * L], 3 * L)).toMatchObject({ company: 300000, you: 300000 });
+  });
+  it('two bills of 4 lakh, line 5 lakh: top-up 0, super top-up 3 lakh', () => {
+    expect(deductibleEach([4 * L, 4 * L], 5 * L).company).toBe(0);
+    expect(deductibleYear([4 * L, 4 * L], 5 * L).company).toBe(300000);
+  });
+  it('two bills of 7 lakh: top-up 4 lakh, super top-up 9 lakh', () => {
+    expect(deductibleEach([7 * L, 7 * L], 5 * L).company).toBe(400000);
+    expect(deductibleYear([7 * L, 7 * L], 5 * L).company).toBe(900000);
+  });
+  it('lesson questions: 1.5 lakh under a 2 lakh line; one 8 lakh bill; three 3 lakh bills', () => {
+    expect(deductibleYear([150000], 2 * L)).toMatchObject({ company: 0, you: 150000 });
+    expect(deductibleEach([8 * L], 5 * L).company).toBe(300000);
+    expect(deductibleEach([3 * L, 3 * L, 3 * L], 5 * L).company).toBe(0);
+    expect(deductibleYear([3 * L, 3 * L, 3 * L], 5 * L).company).toBe(400000);
+  });
+  it('a bill exactly on the line pays nothing, and an even bigger line never gives a negative amount', () => {
+    expect(deductibleEach([5 * L], 5 * L).company).toBe(0);
+    expect(deductibleYear([L], 5 * L)).toMatchObject({ company: 0, you: L });
   });
 });

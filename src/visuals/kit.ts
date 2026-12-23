@@ -10,6 +10,8 @@ export type Control =
 export interface Out { money?: Split; big?: T4; say: T4; bad?: boolean }
 export interface Visual {
   alt: T4; state: State; controls: readonly Control[]; scene: string;
+  /** names of the two money sides, if not "Company pays" and "You pay" */
+  who?: readonly [T4, T4];
   /** Moves parts of the drawing. Runs only in the browser. */
   paint: (part: (name: string) => SVGElement, s: State) => void;
   out: (s: State) => Out;

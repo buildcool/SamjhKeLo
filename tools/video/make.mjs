@@ -8,6 +8,7 @@ import { chromium } from '@playwright/test';
 const ALL = {
   'sum-insured': [0, 1, 2, 3], premium: [0, 2, 3], renewal: [0, 1, 2], floater: [0, 1, 2], cashless: [0, 1, 2, 3, 4], reimbursement: [2, 4], 'network-hospital': [0, 1],
   'waiting-period': [0, 1, 2, 3], 'old-illness': [0, 2], disclosure: [0, 1, 2, 3], 'room-rent': [0, 1, 3], 'co-pay': [0, 2, 3], 'not-covered': [1, 4], 'before-after': [0, 1, 4, 5],
+  deductible: [0, 1, 2], 'top-up': [0, 1], 'super-top-up': [0, 1, 3],
 };
 /** These pictures are only clear with the slider's day or month on screen. */
 const LABEL = ['before-after', 'waiting-period', 'premium', 'renewal'];

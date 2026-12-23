@@ -17,7 +17,7 @@ Take the first open item. Tick it when it is tested and pushed.
 - [x] Videos for the other 11 words (a person must still listen to the voice)
 
 ## Step 3: choose well
-- [ ] Deductible, top-up, super top-up (words 1-3) with one shared slider picture
+- [x] Deductible, top-up, super top-up (words 1-3) with one shared picture, questions and Hindi videos
 - [ ] Refill of cover, yearly bonus with 10x/50x/100x slider and its cap
 - [ ] Smaller limits, day care, treatment at home, OPD
 - [ ] Maternity and newborn, with the delivery story in the timeline
