@@ -1,5 +1,12 @@
 # Changelog
 
+## 24 December 2026: the locked part has grown
+- 25 real policies of 12 companies in place of 10, with logos and official prices by PIN code, yearly and monthly.
+- "If someone falls ill": choose a story, a policy, a room and a year, and see who pays each bill and why.
+- "Your money": extra covers with prices, ways to pay less and what they can cost later, prices by area and by age, parents together or separate.
+- Compare now also plays the same hospital story in 2 or 3 policies.
+- "My policy": check the policy you already have, and see what moves with you if you change the company.
+
 ## 23 December 2026: real policies, locked
 - New page under Choose: 10 real policies with weak points, claim records, a compare tool and help for your city. It opens only with a username and password until a lawyer has checked it.
 
