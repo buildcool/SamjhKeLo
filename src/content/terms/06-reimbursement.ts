@@ -14,6 +14,10 @@ export default {
     '5 चीज़ें संभालकर रखिए: डिस्चार्ज समरी, डिटेल वाला फाइनल बिल, पेमेंट की रसीद, पर्चे और रिपोर्ट, और ID के साथ बैंक डिटेल। एक असली पॉलिसी में क्लेम जमा होने के 15 दिन के अंदर कंपनी को फैसला देना होता है।',
     '5 cheezein sambhalkar rakhiye: discharge summary, detail wala final bill, payment ki raseed, parche aur report, aur ID ke saath bank detail. Ek asli policy mein claim jama hone ke 15 din ke andar company ko faisla dena hota hai.'],
   clause: { text: 'The Company shall settle or reject a claim, as the case may be, within 15 days from the claim submission date.', source: 'paperB',
+    said: [
+      'कंपनी दावा जमा होने की तारीख़ से 15 दिनों के भीतर, जैसी स्थिति हो, दावे का भुगतान करेगी या उसे अस्वीकार करेगी।',
+      'क्लेम जमा होने की तारीख से 15 दिन के अंदर कंपनी या तो क्लेम का पैसा देगी या क्लेम रिजेक्ट करेगी, जैसा भी केस हो।',
+      'Claim jama hone ki tareekh se 15 din ke andar company ya toh claim ka paisa degi ya claim reject karegi, jaisa bhi case ho.'],
     plain: ['Once all papers are in, the clock runs for the company.', 'सभी काग़ज़ जमा होते ही कंपनी की समय सीमा शुरू हो जाती है।', 'सारे पेपर जमा होते ही कंपनी की घड़ी चालू हो जाती है।', 'Saare paper jama hote hi company ki ghadi chaalu ho jaati hai.'] },
   trap: [
     'Every policy has a last day to inform the company and to send the papers. A late or missing original paper is a common way to lose time and money.',

@@ -14,6 +14,10 @@ export default {
     'साल में एक बार पैसे भरते हैं, तो रिन्यू के लिए 30 दिन एक्स्ट्रा मिलते हैं। हर महीने भरते हैं, तो 15 दिन। इतने दिन में रिन्यू कर लिया, तो काटी हुई वेटिंग और बोनस दोनों बचे रहेंगे।',
     'Saal mein ek baar paise bharte hain, toh renew ke liye 30 din extra milte hain. Har mahine bharte hain, toh 15 din. Itne din mein renew kar liya, toh kaati hui waiting aur bonus dono bache rahenge.'],
   clause: { text: 'If the policy is renewed during grace period, all the credits (sum insured, No Claim Bonus, Specific Waiting periods, waiting periods for pre-existing diseases, Moratorium period etc.) accrued under the policy shall be protected.', source: 'irdai2024',
+    said: [
+      'यदि पॉलिसी का नवीनीकरण अनुग्रह अवधि में हो जाए, तो पॉलिसी में जमा सभी लाभ सुरक्षित रहेंगे: बीमा राशि, नो क्लेम बोनस, विशेष बीमारियों की प्रतीक्षा अवधि, पहले से मौजूद बीमारियों की प्रतीक्षा अवधि, मोरेटोरियम अवधि आदि।',
+      'अगर पॉलिसी ग्रेस पीरियड (एक्स्ट्रा दिनों) के अंदर रिन्यू हो गई, तो पॉलिसी में जमा सब कुछ सेफ रहेगा: सम इंश्योर्ड, नो क्लेम बोनस, लिस्ट वाली बीमारियों की वेटिंग, पुरानी बीमारी की वेटिंग, मोरेटोरियम का टाइम वगैरह।',
+      'Agar policy grace period (extra dino) ke andar renew ho gayi, toh policy mein jama sab kuch safe rahega: sum insured, no claim bonus, list wali bimariyon ki waiting, purani bimari ki waiting, moratorium ka time vagairah.'],
     plain: ['Renew inside the extra days and nothing you earned is lost.', 'अतिरिक्त दिनों में नवीनीकरण करने पर कोई संचित लाभ नहीं खोता।', 'एक्स्ट्रा दिनों के अंदर रिन्यू किया, तो आपका जमा किया हुआ कुछ भी नहीं जाएगा।', 'Extra dino ke andar renew kiya, toh aapka jama kiya hua kuch bhi nahi jayega.'] },
   trap: [
     'The extra days save your credits, but they may not cover a hospital bill. If you pay yearly and fall ill after the end date and before you renew, the claim can be refused.',

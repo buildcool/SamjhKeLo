@@ -10,7 +10,8 @@ export interface Term {
   /** key of the moving picture in src/lib/visuals.ts */
   visual: string;
   name: T4; line: T4; story: T4; number: T4;
-  clause: { text: string; source: keyof typeof SOURCES; plain: T4 };
+  /** text: the exact English line. said: the same full line in Hindi, everyday Hindi and Hinglish (nothing left out). plain: what it means. */
+  clause: { text: string; said: readonly [string, string, string]; source: keyof typeof SOURCES; plain: T4 };
   trap: T4; ask: T4; quiz: readonly Quiz[];
   /** other official places used for the facts in this lesson */
   sources?: readonly (keyof typeof SOURCES)[];

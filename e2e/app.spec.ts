@@ -41,6 +41,17 @@ test('settings are kept after a reload, and text view hides pictures', async ({ 
   await expect(page.locator('.scene').first()).toBeHidden();
 });
 
+test('the policy line changes with the language, and the English original is one tap away', async ({ page }) => {
+  await page.goto('learn/renewal/'); await page.locator('.bar button').last().click();
+  const line = page.locator('blockquote').first(); const orig = page.locator('.orig');
+  await lang(page, 'en'); await expect(line).toHaveText(/renewed during grace period/, { useInnerText: true }); await expect(orig).toBeHidden();
+  for (const [l, t] of [['hi', /नवीनीकरण अनुग्रह अवधि/], ['bolchaal', /ग्रेस पीरियड/], ['hinglish', /grace period \(extra dino\)/]] as const) {
+    await lang(page, l); await expect(line).toHaveText(t, { useInnerText: true });
+    expect(await line.innerText()).not.toContain('all the credits');
+  }
+  await page.locator('.orig summary').click(); await expect(page.locator('.orig blockquote')).toHaveText(/all the credits/); await expect(page.locator('.orig blockquote')).toBeVisible();
+});
+
 test('broken saved data does not break the page', async ({ page }) => {
   const e = errors(page);
   await page.addInitScript(() => { localStorage.setItem('skl-prefs', '{"lang":"xx","view":5'); localStorage.setItem('skl-marks', '"zzz"'); });

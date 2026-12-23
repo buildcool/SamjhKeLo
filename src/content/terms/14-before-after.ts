@@ -14,6 +14,10 @@ export default {
     'एक असली पॉलिसी 60 दिन पहले और 180 दिन बाद तक देती है। 40 दिन पहले का टेस्ट अंदर है। 200 दिन बाद का चेकअप बाहर। एक दूसरी असली पॉलिसी 90 दिन पर ही रुक जाती है।',
     'Ek asli policy 60 din pehle aur 180 din baad tak deti hai. 40 din pehle ka test andar hai. 200 din baad ka checkup bahar. Ek doosri asli policy 90 din par hi ruk jaati hai.'],
   clause: { text: 'We will pay expenses incurred on consultations, medicines, physiotherapy, diagnostic tests for 60 days before the date of admission and 180 days after date of discharge IF these are related to the condition for which hospitalization claim is paid.', source: 'paperA',
+    said: [
+      'हम भर्ती की तारीख़ से 60 दिन पहले तक और छुट्टी की तारीख़ के 180 दिन बाद तक डॉक्टर के परामर्श, दवाओं, फ़िज़ियोथेरेपी और जाँचों का ख़र्च देंगे, यदि ये उसी बीमारी से जुड़े हों जिसके लिए अस्पताल में भर्ती होने का दावा चुकाया गया है।',
+      'एडमिट होने की तारीख से 60 दिन पहले तक और छुट्टी की तारीख के 180 दिन बाद तक, हम डॉक्टर की फीस, दवाई, फिज़ियोथेरेपी और टेस्ट का खर्चा देंगे, अगर ये उसी बीमारी के हैं जिसका हॉस्पिटल वाला क्लेम दिया गया है।',
+      'Admit hone ki tareekh se 60 din pehle tak aur chhutti ki tareekh ke 180 din baad tak, hum doctor ki fees, dawai, physiotherapy aur test ka kharcha denge, agar ye usi bimari ke hain jiska hospital wala claim diya gaya hai.'],
     plain: ['Same illness only, and only if the hospital claim itself was paid.', 'केवल वही बीमारी, और केवल तब जब अस्पताल का दावा स्वयं स्वीकृत हुआ हो।', 'सिर्फ़ वही बीमारी, और तभी जब हॉस्पिटल वाला क्लेम पास हुआ हो।', 'Sirf wahi bimari, aur tabhi jab hospital wala claim pass hua ho.'] },
   trap: [
     'Read the big "IF". If the hospital claim is refused, the bills before and after are refused too. And a tooth bill during those days is not part of a heart claim.',

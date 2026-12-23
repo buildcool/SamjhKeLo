@@ -8,6 +8,7 @@
 - Every visible text has 4 styles, in this order: English, Hindi, bolchaal, Hinglish. Write each one fresh, not word for word. Bolchaal is how people really talk ("पॉलिसी लेते टाइम"), written in Hindi letters.
 - Short sentences. One idea at a time. Explain a hard word when it first appears. No scary or pushy wording.
 - Every fact needs a source that was opened and read, and the date it was checked. Items marked "recheck" in `docs/RESEARCH.md` may not be used until read in the original.
+- A real policy line (`clause.text`) is quoted exactly in English and also given in full in the other 3 styles (`clause.said`). Nothing left out, nothing softened.
 - Every rupee sum comes from `src/lib/engine.ts` and has a hand-worked test.
 - Every picture must show the idea. No decoration-only animation.
 

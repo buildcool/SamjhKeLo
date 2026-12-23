@@ -14,6 +14,10 @@ export default {
     'एक असली पॉलिसी में: एक्सीडेंट पहले दिन से कवर, नई बीमारी 30 दिन बाद, मोतियाबिंद या हर्निया जैसे लिस्ट वाले ऑपरेशन 24 महीने बाद, और पुरानी बीमारी 12, 24 या 36 महीने बाद, जो आपने चुना हो।',
     'Ek asli policy mein: accident pehle din se cover, nayi bimari 30 din baad, motiyabind ya hernia jaise list wale operation 24 mahine baad, aur purani bimari 12, 24 ya 36 mahine baad, jo aapne chuna ho.'],
   clause: { text: 'Expenses related to the treatment of any Illness within 30 days from the first Policy commencement date shall be excluded except claims arising due to an Accident, provided the same are covered.', source: 'paperA',
+    said: [
+      'पहली पॉलिसी शुरू होने की तारीख़ से 30 दिनों के भीतर किसी भी बीमारी के इलाज का ख़र्च शामिल नहीं होगा। दुर्घटना से हुए दावे इसका अपवाद हैं, यदि वे पॉलिसी में शामिल हों।',
+      'पहली पॉलिसी शुरू होने की तारीख से 30 दिन के अंदर किसी भी बीमारी के इलाज का खर्चा कवर नहीं होगा। एक्सीडेंट वाले क्लेम पर ये रोक नहीं है, बशर्ते वो पॉलिसी में कवर हों।',
+      'Pehli policy shuru hone ki tareekh se 30 din ke andar kisi bhi bimari ke ilaaj ka kharcha cover nahi hoga. Accident wale claim par ye rok nahi hai, basharte woh policy mein cover hon.'],
     plain: ['In the first 30 days only accidents are paid.', 'पहले 30 दिनों में केवल दुर्घटना का भुगतान होता है।', 'पहले 30 दिन में सिर्फ़ एक्सीडेंट का पैसा मिलता है।', 'Pehle 30 din mein sirf accident ka paisa milta hai.'] },
   trap: [
     'If you increase your cover later, the wait starts again for the added part. And if you buy only after the doctor says "operation", it is usually too late.',

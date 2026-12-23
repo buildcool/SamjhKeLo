@@ -14,6 +14,10 @@ export default {
     'एक फैमिली का शेयरिंग वाला कवर ₹10 लाख है। दूसरी में हर एक का ₹3 लाख। किसी एक का बिल ₹4 लाख आया। शेयरिंग वाला पूरा दे देगा। अलग वाला ₹3 लाख देगा, और ₹1 लाख जेब से जाएगा।',
     'Ek family ka sharing wala cover ₹10 lakh hai. Doosri mein har ek ka ₹3 lakh. Kisi ek ka bill ₹4 lakh aaya. Sharing wala poora de dega. Alag wala ₹3 lakh dega, aur ₹1 lakh jeb se jayega.'],
   clause: { text: 'Our maximum, total and cumulative liability for all claims during the Policy Year in respect of all Insured Persons taken together will be Sum Insured', source: 'paperB',
+    said: [
+      'पॉलिसी वर्ष के दौरान सभी बीमित व्यक्तियों के सभी दावों को मिलाकर हमारी अधिकतम, कुल और संयुक्त ज़िम्मेदारी बीमा राशि जितनी होगी।',
+      'पॉलिसी के एक साल में, पॉलिसी के सब लोगों के सारे क्लेम मिलाकर, हम ज़्यादा से ज़्यादा टोटल सम इंश्योर्ड जितना ही देंगे।',
+      'Policy ke ek saal mein, policy ke sab logon ke saare claim milakar, hum zyada se zyada total sum insured jitna hi denge.'],
     plain: ['In a floater, everybody together gets one cover for the year.', 'फ़्लोटर में सभी सदस्यों को मिलाकर वर्ष में एक ही बीमा राशि मिलती है।', 'फ्लोटर में सब लोग मिलाकर साल का एक ही कवर मिलता है।', 'Floater mein sab log milakar saal ka ek hi cover milta hai.'] },
   trap: [
     'Adding parents over 60 to your floater can change the rules for everyone. In one real policy, if the oldest member is 61 or more when you first buy, the whole family pays 20% of every claim.',

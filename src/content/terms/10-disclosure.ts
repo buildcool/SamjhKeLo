@@ -14,6 +14,10 @@ export default {
     'मान लो बीमारी छुपाकर साल के ₹3,000 बचाए। 3 साल में ₹9,000। एक बिल रिजेक्ट हुआ ₹4,00,000 का, मतलब बचत का 44 गुना से भी ज़्यादा।',
     'Maan lo bimari chhupakar saal ke ₹3,000 bachaye. 3 saal mein ₹9,000. Ek bill reject hua ₹4,00,000 ka, matlab bachat ka 44 guna se bhi zyada.'],
   clause: { text: 'The Policy shall be void and all premium paid thereon shall be forfeited to the Company in the event of misrepresentation, mis-description or nondisclosure of any material fact by the policyholder.', source: 'paperA',
+    said: [
+      'यदि पॉलिसीधारक किसी महत्वपूर्ण तथ्य को ग़लत बताए, उसका ग़लत वर्णन करे या उसे न बताए, तो पॉलिसी अमान्य हो जाएगी और दिया गया पूरा प्रीमियम कंपनी ज़ब्त कर लेगी।',
+      'अगर पॉलिसी लेने वाले ने कोई ज़रूरी बात गलत बताई, घुमाकर बताई या बताई ही नहीं, तो पॉलिसी कैंसल मानी जाएगी और भरा हुआ पूरा प्रीमियम कंपनी रख लेगी।',
+      'Agar policy lene wale ne koi zaroori baat galat batayi, ghumakar batayi ya batayi hi nahi, toh policy cancel maani jayegi aur bhara hua poora premium company rakh legi.'],
     plain: ['If you hide an important fact, the policy can be cancelled and the money you paid is not returned.', 'महत्वपूर्ण तथ्य छिपाने पर पॉलिसी रद्द हो सकती है और दिया हुआ प्रीमियम वापस नहीं मिलता।', 'ज़रूरी बात छुपाई, तो पॉलिसी कैंसल हो सकती है और भरा हुआ पैसा भी वापस नहीं मिलेगा।', 'Zaroori baat chhupayi, toh policy cancel ho sakti hai aur bhara hua paisa bhi wapas nahi milega.'] },
   trap: [
     'Sometimes another person fills the form and writes "no" everywhere. You sign it, so it becomes your answer. Read the filled form before you say yes.',

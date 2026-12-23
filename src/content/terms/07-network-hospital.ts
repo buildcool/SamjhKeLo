@@ -14,6 +14,10 @@ export default {
     'एक असली पॉलिसी डिस्काउंट देती है, अगर आप सिर्फ़ उसकी लिस्ट वाले हॉस्पिटल में जाएँ। कहीं और गए, तो हर बिल का 20% आप देंगे। ₹5,00,000 के बिल पर ये ₹1,00,000 हुआ।',
     'Ek asli policy discount deti hai, agar aap sirf uski list wale hospital mein jaayein. Kahin aur gaye, toh har bill ka 20% aap denge. ₹5,00,000 ke bill par ye ₹1,00,000 hua.'],
   clause: { text: 'Network Provider means Hospital enlisted by an insurer, TPA or jointly by an insurer and TPA to provide medical services to an insured by a Cashless Facility.', source: 'paperA',
+    said: [
+      'नेटवर्क प्रदाता का अर्थ वह अस्पताल है जिसे बीमा कंपनी, TPA या दोनों ने मिलकर सूची में रखा है, ताकि बीमित व्यक्ति को कैशलेस सुविधा से चिकित्सा सेवाएँ मिलें।',
+      'नेटवर्क प्रोवाइडर मतलब वो हॉस्पिटल जिसे बीमा कंपनी ने, TPA ने, या दोनों ने मिलकर लिस्ट में रखा है, ताकि पॉलिसी वाले को कैशलेस से इलाज मिल सके।',
+      'Network provider matlab woh hospital jise insurance company ne, TPA ne, ya dono ne milkar list mein rakha hai, taaki policy wale ko cashless se ilaaj mil sake.'],
     plain: ['A hospital on the company\'s list, where cashless is possible.', 'कंपनी की सूची का अस्पताल, जहाँ कैशलेस संभव है।', 'कंपनी की लिस्ट वाला हॉस्पिटल, जहाँ कैशलेस हो सकता है।', 'Company ki list wala hospital, jahan cashless ho sakta hai.'] },
   trap: [
     'The list changes. A hospital that was on the list when you bought the policy may not be there today. Check again before a planned operation.',

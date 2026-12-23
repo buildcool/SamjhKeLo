@@ -14,6 +14,10 @@ export default {
     'लिमिट ₹5,000 रोज़, रूम लिया ₹8,000 वाला, 5 दिन, टोटल बिल ₹3,00,000। रूम का एक्स्ट्रा बस ₹15,000, पर जेब से जाएँगे ₹75,000।',
     'Limit ₹5,000 roz, room liya ₹8,000 wala, 5 din, total bill ₹3,00,000. Room ka extra bas ₹15,000, par jeb se jayenge ₹75,000.'],
   clause: { text: 'We will pay only a pro-rated portion of the total Associated Medical Expenses … (Eligible Room Rent limit / Room Rent actually incurred) * total Associated Medical Expenses', source: 'paperA',
+    said: [
+      'हम कुल संबद्ध चिकित्सा ख़र्च का केवल अनुपात वाला भाग देंगे … (कमरे के किराए की मान्य सीमा / कमरे का वास्तविक किराया) * कुल संबद्ध चिकित्सा ख़र्च',
+      'रूम से जुड़े जितने भी मेडिकल खर्चे हैं, उनका हम बस एक हिस्सा देंगे … (रूम रेंट की लिमिट / रूम का असली किराया) * रूम से जुड़े टोटल मेडिकल खर्चे',
+      'Room se jude jitne bhi medical kharche hain, unka hum bas ek hissa denge … (room rent ki limit / room ka asli kiraya) * room se jude total medical kharche'],
     plain: ['Allowed rent divided by your rent. The company pays only that share of the room, nurse, doctor and operation charges.', 'मान्य किराया भाग आपका किराया। कमरे, नर्स, डॉक्टर और ऑपरेशन के शुल्क का कंपनी केवल उतना ही अंश देती है।', 'जितना किराया अलाउड है, भाग जितने का रूम लिया। रूम, नर्स, डॉक्टर और ऑपरेशन के चार्ज का कंपनी बस उतना ही हिस्सा देगी।', 'Jitna kiraya allowed hai, divide jitne ka room liya. Room, nurse, doctor aur operation ke charge ka company bas utna hi hissa degi.'] },
   trap: [
     'Some limits are written as "1% of sum insured". With a cover of ₹5 lakh that is ₹5,000 a day. In one real policy, even your earned bonus does not raise this limit.',

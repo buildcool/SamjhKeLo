@@ -14,6 +14,10 @@ export default {
     'शुगर पॉलिसी से 20 महीने पहले पता चली। ये 36 महीने के अंदर है, तो पुरानी बीमारी मानी जाएगी। 50 महीने पहले ठीक हो चुका बुखार नहीं माना जाएगा।',
     'Sugar policy se 20 mahine pehle pata chali. Ye 36 mahine ke andar hai, toh purani bimari maani jayegi. 50 mahine pehle theek ho chuka bukhaar nahi maana jayega.'],
   clause: { text: 'Pre-existing Disease means any condition, ailment, injury or disease that is/are diagnosed by a physician not more than 36 months prior to the date of commencement of the policy issued by the insurer, or for which medical advice or treatment was recommended by, or received from, a physician, not more than 36 months prior to the date of commencement of the policy.', source: 'paperA',
+    said: [
+      'पहले से मौजूद बीमारी का अर्थ ऐसी कोई भी स्थिति, रोग, चोट या बीमारी है जिसका पता डॉक्टर ने बीमा कंपनी की पॉलिसी शुरू होने से पहले के 36 महीनों के भीतर लगाया हो, या जिसके लिए उन्हीं 36 महीनों के भीतर डॉक्टर ने सलाह या इलाज बताया हो या दिया हो।',
+      'पुरानी बीमारी मतलब ऐसी कोई भी तकलीफ, बीमारी या चोट, जो पॉलिसी शुरू होने से पहले के 36 महीनों के अंदर डॉक्टर ने पकड़ी हो, या जिसके लिए उन्हीं 36 महीनों के अंदर डॉक्टर ने सलाह या इलाज बताया हो या किया हो।',
+      'Purani bimari matlab aisi koi bhi takleef, bimari ya chot, jo policy shuru hone se pehle ke 36 mahino ke andar doctor ne pakdi ho, ya jiske liye unhi 36 mahino ke andar doctor ne salah ya ilaaj bataya ho ya kiya ho.'],
     plain: ['The company looks back 36 months. Found, advised or treated in that time counts as old.', 'कंपनी 36 महीने पीछे देखती है। उस समय में पता चली, सलाह मिली या इलाज हुआ, तो वह पुरानी मानी जाती है।', 'कंपनी 36 महीने पीछे तक देखती है। उस टाइम में पता चली, सलाह मिली या इलाज हुआ, तो पुरानी बीमारी है।', 'Company 36 mahine peeche tak dekhti hai. Us time mein pata chali, salah mili ya ilaaj hua, toh purani bimari hai.'] },
   trap: [
     'After the wait, the old illness is covered only if you told the company about it when buying and it was accepted. If you hid it, the wait does not help you.',

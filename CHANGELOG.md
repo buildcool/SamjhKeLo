@@ -1,6 +1,8 @@
 # Changelog
 
 ## 23 December 2026
+- The real policy line now shows in the chosen language, complete, with the original English one tap away (reported by the owner). A test checks that every line has it.
+- Lessons about days or steps no longer have the heading "In rupees".
 - The site is live at https://buildcool.github.io/SamjhKeLo/
 - Short Hindi videos for the other 11 must-know words. All 14 lessons now have one, with English and Hinglish captions.
 - Premium lesson: "2.0 times" now reads "2 times".

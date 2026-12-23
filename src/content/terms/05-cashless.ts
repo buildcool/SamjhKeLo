@@ -14,6 +14,10 @@ export default {
     'नियम ये है कि कंपनी पहली रिक्वेस्ट का जवाब 1 घंटे में दे। छुट्टी के टाइम फाइनल हाँ 3 घंटे में दे। लेट किया, तो हॉस्पिटल का एक्स्ट्रा चार्ज कंपनी भरेगी।',
     'Niyam ye hai ki company pehli request ka jawab 1 ghante mein de. Chhutti ke time final haan 3 ghante mein de. Late kiya, toh hospital ka extra charge company bharegi.'],
   clause: { text: 'Insurer shall decide on the request for cashless authorization immediately but not more than one hour of receipt of request.', source: 'irdai2024',
+    said: [
+      'बीमा कंपनी कैशलेस की अनुमति के अनुरोध पर तुरंत निर्णय लेगी, और अनुरोध मिलने के एक घंटे से अधिक नहीं लेगी।',
+      'कैशलेस की रिक्वेस्ट पर बीमा कंपनी तुरंत फैसला करेगी, और रिक्वेस्ट मिलने के बाद एक घंटे से ज़्यादा नहीं लेगी।',
+      'Cashless ki request par insurance company turant faisla karegi, aur request milne ke baad ek ghante se zyada nahi legi.'],
     plain: ['The company has at most one hour to answer.', 'कंपनी के पास उत्तर देने के लिए अधिकतम एक घंटा है।', 'जवाब देने के लिए कंपनी के पास ज़्यादा से ज़्यादा एक घंटा है।', 'Jawab dene ke liye company ke paas zyada se zyada ek ghanta hai.'] },
   trap: [
     'Cashless does not mean zero bill. Items such as gloves, food for visitors and phone charges can still come to you. The first approval can also be smaller than the final bill.',

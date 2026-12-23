@@ -14,6 +14,10 @@ export default {
     'आपका कवर ₹5,00,000 का है। एक साल में ₹80,000, ₹2,50,000 और ₹3,00,000 के बिल आ गए। टोटल ₹6,30,000। कंपनी ₹5,00,000 देगी, बाकी ₹1,30,000 आपकी जेब से।',
     'Aapka cover ₹5,00,000 ka hai. Ek saal mein ₹80,000, ₹2,50,000 aur ₹3,00,000 ke bill aa gaye. Total ₹6,30,000. Company ₹5,00,000 degi, baaki ₹1,30,000 aapki jeb se.'],
   clause: { text: 'Base Sum Insured means the coverage amount for which the premium is computed and charged for this policy.', source: 'paperA',
+    said: [
+      'मूल बीमा राशि का अर्थ वह बीमा राशि है जिसके आधार पर इस पॉलिसी का प्रीमियम गिना और लिया जाता है।',
+      'बेस सम इंश्योर्ड मतलब कवर का वो अमाउंट, जिसके हिसाब से इस पॉलिसी का प्रीमियम निकाला और लिया जाता है।',
+      'Base sum insured matlab cover ka woh amount, jiske hisaab se is policy ka premium nikala aur liya jaata hai.'],
     plain: ['The amount of cover you chose, and for which you pay.', 'वह बीमा राशि जिसे आपने चुना और जिसके लिए आप भुगतान करते हैं।', 'जितने कवर के आप पैसे भर रहे हैं, वही आपका सम इंश्योर्ड है।', 'Jitne cover ke aap paise bhar rahe hain, wahi aapka sum insured hai.'] },
   trap: [
     'Some policies have smaller limits inside, for example for one eye operation or for the room. Then you may not get the full amount even when the tank is full.',

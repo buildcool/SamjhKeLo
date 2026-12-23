@@ -24,6 +24,10 @@ describe('every lesson', () => {
     }
     for (const k of ['line', 'story', 'number', 'trap', 'ask'] as const) expect(deva.test(t[k][1]) && deva.test(t[k][2]), k).toBe(true);
     expect(SOURCES[t.clause.source]).toBeTruthy();
+    const digits = (s: string) => (s.match(/\d+/g) ?? []).sort().join(' ');
+    const [hi, bol, hing] = t.clause.said;
+    expect(deva.test(hi) && deva.test(bol) && !deva.test(hing), 'policy line: script').toBe(true);
+    for (const s of t.clause.said) for (const n of digits(t.clause.text).split(' ').filter(Boolean)) expect(digits(s).split(' '), `policy line: ${n} is missing`).toContain(n);
     expect(t.checked).toMatch(/^20\d\d-\d\d-\d\d$/);
     expect(t.quiz.length).toBeGreaterThanOrEqual(2);
     for (const q of t.quiz) { expect(q.right).toBeGreaterThanOrEqual(0); expect(q.right).toBeLessThan(q.a.length); }

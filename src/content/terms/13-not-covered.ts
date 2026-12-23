@@ -14,6 +14,10 @@ export default {
     'मान लो ₹2,00,000 के बिल में ₹12,000 के ग्लव्स, मास्क, घरवालों का खाना और फोन चार्ज हैं। पॉलिसी ₹1,88,000 ही देखेगी। ₹12,000 आपके, कैशलेस में भी।',
     'Maan lo ₹2,00,000 ke bill mein ₹12,000 ke gloves, mask, gharwalon ka khaana aur phone charge hain. Policy ₹1,88,000 hi dekhegi. ₹12,000 aapke, cashless mein bhi.'],
   clause: { text: 'List I – Expenses not covered: BABY FOOD … LAUNDRY CHARGES … MINERAL WATER … TELEPHONE CHARGES … GLOVES … MASK', source: 'paperA',
+    said: [
+      'सूची I – जो ख़र्च शामिल नहीं हैं: शिशु आहार … कपड़ों की धुलाई … मिनरल वाटर … टेलीफ़ोन शुल्क … दस्ताने … मास्क',
+      'लिस्ट I – जो खर्चे कवर नहीं हैं: बेबी फूड … कपड़े धुलाई … मिनरल वॉटर … टेलीफोन का चार्ज … ग्लव्स … मास्क',
+      'List I – jo kharche cover nahi hain: baby food … kapde dhulai … mineral water … telephone ka charge … gloves … mask'],
     plain: ['The policy has a printed list of items it does not pay for. This is a small part of it.', 'पॉलिसी में उन वस्तुओं की छपी सूची होती है जिनका भुगतान नहीं होता। यह उसका छोटा भाग है।', 'पॉलिसी में एक छपी हुई लिस्ट होती है कि किन चीज़ों का पैसा नहीं मिलेगा। ये उसका छोटा सा हिस्सा है।', 'Policy mein ek chhapi hui list hoti hai ki kin cheezon ka paisa nahi milega. Ye uska chhota sa hissa hai.'] },
   trap: [
     'Many people read only "what is covered". The page with "what is not covered" decides if a claim is refused. If a claim is refused, the company must tell you the exact line in the policy.',

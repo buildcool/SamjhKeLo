@@ -14,6 +14,10 @@ export default {
     'को-पे 20%। बिल ₹5,00,000। कंपनी देगी ₹4,00,000, आप देंगे ₹1,00,000।',
     'Co-pay 20%. Bill ₹5,00,000. Company degi ₹4,00,000, aap denge ₹1,00,000.'],
   clause: { text: 'Co-payment means a cost sharing requirement under a health insurance policy that provides that the policyholder/insured will bear a specified percentage of the admissible claims amount. A co-payment does not reduce the Sum Insured.', source: 'paperA',
+    said: [
+      'सह-भुगतान का अर्थ स्वास्थ्य बीमा पॉलिसी में ख़र्च बाँटने की वह शर्त है जिसमें पॉलिसीधारक या बीमित व्यक्ति मान्य दावा राशि का एक निश्चित प्रतिशत स्वयं देगा। सह-भुगतान से बीमा राशि कम नहीं होती।',
+      'को-पे मतलब हेल्थ पॉलिसी में खर्चा बांटने की वो शर्त, जिसमें पास हुए क्लेम का एक फिक्स परसेंट पॉलिसी वाला खुद देगा। को-पे से सम इंश्योर्ड कम नहीं होता।',
+      'Co-pay matlab health policy mein kharcha baantne ki woh shart, jisme paas hue claim ka ek fixed percent policy wala khud dega. Co-pay se sum insured kam nahi hota.'],
     plain: ['You carry a fixed percent of every claim. Your total cover stays the same.', 'हर दावे का निश्चित प्रतिशत आप देते हैं। कुल बीमा राशि वही रहती है।', 'हर क्लेम का फिक्स परसेंट आप देते हैं। आपका टोटल कवर उतना ही रहता है।', 'Har claim ka fixed percent aap dete hain. Aapka total cover utna hi rehta hai.'] },
   trap: [
     'Co-pay can be hidden behind a condition: only for older members, only in some cities, or only outside a hospital list. In one real policy it is 20% for people who first buy at 61 or older.',

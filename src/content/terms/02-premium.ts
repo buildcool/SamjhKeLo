@@ -14,6 +14,10 @@ export default {
     'एक असली प्राइस लिस्ट में ₹5 लाख की पॉलिसी 30 की उम्र में करीब ₹12,800 साल की है और 62 की उम्र में करीब ₹47,000 साल की। कवर वही, बस उम्र ज़्यादा।',
     'Ek asli price list mein ₹5 lakh ki policy 30 ki umar mein kareeb ₹12,800 saal ki hai aur 62 ki umar mein kareeb ₹47,000 saal ki. Cover wahi, bas umar zyada.'],
   clause: { text: 'The Company, with prior approval of IRDAI, may revise or modify the terms of the Policy including the premium rates.', source: 'paperB',
+    said: [
+      'कंपनी IRDAI की पूर्व स्वीकृति लेकर पॉलिसी की शर्तें बदल सकती है, जिनमें प्रीमियम की दरें भी शामिल हैं।',
+      'कंपनी पहले IRDAI से मंज़ूरी लेकर पॉलिसी की शर्तें बदल सकती है। प्रीमियम के रेट भी इसमें आते हैं।',
+      'Company pehle IRDAI se manzoori lekar policy ki shartein badal sakti hai. Premium ke rate bhi isme aate hain.'],
     plain: ['The price can go up later. The company can change it after official approval.', 'मूल्य बाद में बढ़ सकता है। आधिकारिक स्वीकृति के बाद कंपनी इसे बदल सकती है।', 'दाम आगे चलकर बढ़ सकता है। मंज़ूरी लेकर कंपनी इसे बदल सकती है।', 'Daam aage chalkar badh sakta hai. Manzoori lekar company ise badal sakti hai.'] },
   trap: [
     'The cheapest policy often has a cost-sharing condition, for example "you pay 20% of every bill". You save a little every year and may lose a lot in one hospital stay.',
