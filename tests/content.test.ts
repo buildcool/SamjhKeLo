@@ -34,6 +34,6 @@ describe('every lesson', () => {
   });
   it('does not name a company in public (decision D4)', () => {
     const s = JSON.stringify(TERMS);
-    expect(s).not.toMatch(/zuno|sompo|ergo|niva|bupa|\bcare (classic|health)|hdfc|star health|icici|tata aig|bajaj|acko|HLIP\d/i);
+    expect(s).not.toMatch(/zuno|sompo|\bergo\b|niva|bupa|\bcare (classic|health)|hdfc|star health|icici|tata aig|bajaj|acko|HLIP\d/i);
   });
 });

@@ -33,6 +33,41 @@ export const deductibleYear = (bills: number[], line: number): Split => {
 export const deductibleEach = (bills: number[], line: number): Split =>
   split(bills.reduce((a, b) => a + b, 0), bills.reduce((a, b) => a + Math.max(0, b - line), 0));
 
+/**
+ * Refill of cover, as in papers A and B: it starts after the first paid claim,
+ * is used when the normal cover is over, and gives at most the normal cover for one claim.
+ */
+export const refill = (cover: number, bills: number[], on: boolean) => {
+  let left = cover; let company = 0;
+  bills.forEach((b, i) => { const own = Math.min(b, left); left -= own; company += own + (on && i > 0 ? Math.min(b - own, cover) : 0); });
+  return { ...split(bills.reduce((a, b) => a + b, 0), company), left };
+};
+
+/** Yearly bonus in percent of the cover, with its top limit. */
+export interface BonusRule { perYear: number; max: number }
+export const bonus = (cover: number, r: BonusRule, years: number): number => Math.round((cover * Math.min(r.max, r.perYear * years)) / 100);
+
+/** One bill with a smaller limit for that treatment. */
+export const capped = (bill: number, limit: number): Split => split(bill, limit);
+
+/** Birth cover: its own waiting time in months (null = never covered) and its own small limit. */
+export const maternity = (bill: number, limit: number, wait: number | null, month: number): Split => split(bill, wait !== null && month >= wait ? limit : 0);
+
+/** Basic premium plus the add-ons picked in the bit mask. */
+export const addOns = (base: number, prices: number[], mask: number): number => prices.reduce((sum, p, i) => sum + (mask & (1 << i) ? p : 0), base);
+
+/** Returning a policy in the first 30 days: the days used and the medical test are cut. */
+export const freeLook = (premium: number, day: number, test: number): Split => split(premium, day <= 30 ? premium - Math.round((premium * day) / 365) - test : 0);
+
+/** Years still to wait in the new policy. The finished years count only when you port. */
+export const waitLeft = (wait: number, done: number, ported: boolean): number => Math.max(0, wait - (ported ? done : 0));
+
+/** Grace days: 15 for monthly payment, 30 for the rest. Cover stays on only when the premium is paid in parts. */
+export const grace = (mode: 'monthly' | 'part' | 'year', day: number) => {
+  const days = mode === 'monthly' ? 15 : 30; const years = day <= days;
+  return { days, years, bill: years && mode !== 'year' };
+};
+
 export interface RoomBill { limit: number; rent: number; days: number; linked: number; other: number }
 /** (eligible rent / actual rent) x (room + doctor + nurse + theatre). Medicines and tests are not cut. */
 export const roomRent = (b: RoomBill) => {

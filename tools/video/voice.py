@@ -11,8 +11,13 @@ def num(n):
         if n >= size: out += [num(n // size), name]; n %= size
     if n or not out: out.append(N[n])
     return " ".join(out)
+LETTERS = {"OPD": "ओ पी डी", "MRI": "एम आर आई", "AYUSH": "आयुष", "A": "ए", "B": "बी", "C": "सी", "D": "डी", "E": "ई"}
+
 def say(t):
     t = re.sub(r"\s*\([^)]*\)", "", t).replace("ID", "आई डी").replace("Exclusions", "एक्सक्लूज़न्स")
+    for a, b in LETTERS.items():
+        t = re.sub(rf"(?<![A-Za-z]){a}(?![A-Za-z])", b, t)
+    t = re.sub(r"(\d+)x", lambda m: num(int(m[1])) + " एक्स", t)
     t = re.sub(r"(\d+)-(\d+)", lambda m: num(int(m[1])) + " से " + num(int(m[2])), t)
     t = re.sub(r"(\d+)\.(\d)", lambda m: num(int(m[1])) + " दशमलव " + num(int(m[2])), t)
     t = re.sub(r"₹([\d,]+)( लाख| करोड़)?", lambda m: num(int(m[1].replace(",", ""))) + (m[2] or "") + " रुपये", t)

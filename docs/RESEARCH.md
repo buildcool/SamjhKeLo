@@ -19,6 +19,8 @@ Paper A: room rent formula, 60/180 days, waiting periods, not-paid list, disclos
 
 Paper D (one booklet with both kinds): top-up deductible is "for each and every Hospitalisation except claims made for Any One Illness"; super top-up deductible is "per Policy Year basis", added together. Any one illness includes a relapse within 45 days of the last consultation. Paper E has "Top Up" in its name but counts the deductible per policy year. Papers B and C count their deductible once a year over all claims, and paper C gives a premium discount for choosing one. All read on 23 December 2026.
 
+Level 2 facts (all read on 23 December 2026). Refill: A starts after the first paid claim and stays for life, B per policy year, C after cover and bonus are used up; all give at most the base cover for one claim. Bonus: A unused cover carried forward up to 10 times by entry age and plan; B 50% a year up to 100%; C 25% a year up to 150%, falls after a claim. Small limits: C at ₹5 lakh: cataract ₹40,000 an eye, with an optional discount ₹1 lakh a knee and ₹65,000 for hernia. Day care: A and B from 2 hours; A does not pay for tests alone. Home: A needs advice, daily checks and a signed chart; B needs 3 days and a patient who could not be moved or no bed. Birth: A 9 to 48 months by plan and ₹12,000 a year at ₹10 lakh; B never; C 24 months as an add-on. AYUSH: A 24 hours, India only; B no Yoga. Zones: A has 4, B has 3. Free look: A only if no claim was made.
+
 Price example (one real price list, zone 1, one person, before tax, ₹5 lakh): age 18-35 ₹12,814; 36-40 ₹16,002; 46-50 ₹25,473; 61-65 ₹46,987.
 
 ## Recheck before use

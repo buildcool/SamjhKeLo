@@ -9,6 +9,8 @@ const ALL = {
   'sum-insured': [0, 1, 2, 3], premium: [0, 2, 3], renewal: [0, 1, 2], floater: [0, 1, 2], cashless: [0, 1, 2, 3, 4], reimbursement: [2, 4], 'network-hospital': [0, 1],
   'waiting-period': [0, 1, 2, 3], 'old-illness': [0, 2], disclosure: [0, 1, 2, 3], 'room-rent': [0, 1, 3], 'co-pay': [0, 2, 3], 'not-covered': [1, 4], 'before-after': [0, 1, 4, 5],
   deductible: [0, 1, 2], 'top-up': [0, 1], 'super-top-up': [0, 1, 3],
+  refill: [0, 1, 2, 3], bonus: [0, 2, 3], 'small-limits': [0, 1, 3], 'day-care': [0, 1, 2, 3], 'home-treatment': [0, 1, 2], opd: [0, 1, 2],
+  maternity: [0, 1, 3], ayush: [0, 1, 2, 3], riders: [0, 1, 2], 'city-zone': [0, 1, 2], 'office-or-own': [0, 1, 2, 3], 'free-look': [0, 2], 'moving-company': [0, 1], 'grace-period': [0, 1, 2],
 };
 /** These pictures are only clear with the slider's day or month on screen. */
 const LABEL = ['before-after', 'waiting-period', 'premium', 'renewal'];

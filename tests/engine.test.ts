@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { beforeAfter, coPay, familyCover, fullBill, isOpen, isPreExisting, renewal, roomRent, rs, yearlyCover, deductibleEach, deductibleYear } from '../src/lib/engine';
+import { beforeAfter, coPay, familyCover, fullBill, isOpen, isPreExisting, renewal, roomRent, rs, yearlyCover, deductibleEach, deductibleYear, refill, bonus, capped, maternity, addOns, freeLook, waitLeft, grace } from '../src/lib/engine';
 
 const room = { limit: 5000, rent: 8000, days: 5, linked: 160000, other: 100000 };
 
@@ -85,5 +85,40 @@ describe('start line: yearly deductible, top-up, super top-up (worked by hand)',
   it('a bill exactly on the line pays nothing, and an even bigger line never gives a negative amount', () => {
     expect(deductibleEach([5 * L], 5 * L).company).toBe(0);
     expect(deductibleYear([L], 5 * L)).toMatchObject({ company: 0, you: L });
+  });
+});
+
+describe('refill, bonus, small limits (worked by hand)', () => {
+  const B = [400000, 400000, 800000];
+  it('refill on a 5 lakh cover: 4 + 4 + 5 lakh paid, 3 lakh yours', () => {
+    expect(refill(500000, B.slice(0, 1), true)).toMatchObject({ company: 400000, you: 0, left: 100000 });
+    expect(refill(500000, B.slice(0, 2), true)).toMatchObject({ company: 800000, you: 0, left: 0 });
+    expect(refill(500000, B, true)).toMatchObject({ company: 1300000, you: 300000 });
+  });
+  it('no refill: only 5 lakh in the year', () => expect(refill(500000, B, false)).toMatchObject({ company: 500000, you: 1100000 }));
+  it('a very big first bill is not helped by the refill', () => expect(refill(500000, [800000], true).you).toBe(300000));
+  it('bonus on 10 lakh: 1 crore after 10 years at 10 times; stops at 100% and 150%', () => {
+    expect(bonus(1000000, { perYear: 100, max: 1000 }, 10)).toBe(10000000);
+    expect(bonus(1000000, { perYear: 50, max: 100 }, 1)).toBe(500000);
+    expect(bonus(1000000, { perYear: 50, max: 100 }, 10)).toBe(1000000);
+    expect(bonus(1000000, { perYear: 25, max: 150 }, 3)).toBe(750000);
+    expect(bonus(1000000, { perYear: 25, max: 150 }, 10)).toBe(1500000);
+  });
+  it('cataract limit 40,000, bill 70,000: 30,000 yours', () => expect(capped(70000, 40000)).toMatchObject({ company: 40000, you: 30000 }));
+});
+
+describe('birth, add-ons, return, moving, grace (worked by hand)', () => {
+  it('birth: own wait and own limit', () => {
+    expect(maternity(80000, 50000, 9, 6)).toMatchObject({ company: 0, you: 80000 });
+    expect(maternity(80000, 50000, 9, 12)).toMatchObject({ company: 50000, you: 30000 });
+    expect(maternity(80000, 50000, 24, 24)).toMatchObject({ company: 50000, you: 30000 });
+    expect(maternity(80000, 50000, null, 60)).toMatchObject({ company: 0, you: 80000 });
+  });
+  it('add-ons: 14,000 + 900 + 5,500', () => { expect(addOns(14000, [900, 5500, 700, 2400], 0)).toBe(14000); expect(addOns(14000, [900, 5500, 700, 2400], 3)).toBe(20400); });
+  it('return on day 10: 15,000 - 411 - 500', () => { expect(freeLook(15000, 10, 500)).toMatchObject({ company: 14089, you: 911 }); expect(freeLook(15000, 30, 500).company).toBe(13267); expect(freeLook(15000, 31, 500).company).toBe(0); });
+  it('porting keeps the finished years', () => { expect(waitLeft(3, 2, true)).toBe(1); expect(waitLeft(3, 2, false)).toBe(3); expect(waitLeft(3, 4, true)).toBe(0); });
+  it('grace days', () => {
+    expect(grace('monthly', 15)).toEqual({ days: 15, years: true, bill: true }); expect(grace('monthly', 16).years).toBe(false);
+    expect(grace('part', 30)).toEqual({ days: 30, years: true, bill: true }); expect(grace('year', 16)).toEqual({ days: 30, years: true, bill: false }); expect(grace('year', 31).years).toBe(false);
   });
 });

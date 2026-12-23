@@ -11,18 +11,18 @@ Take the first open item. Tick it when it is tested and pushed.
 ## Step 2: must-know words
 - [x] 14 lessons with moving pictures, real lines, traps, questions, marks
 - [x] Hospital bill machine
-- [x] Hospital timeline with 4 stories (delivery story comes with the maternity word in step 3)
+- [x] Hospital timeline with 4 stories
 - [x] Practice test
 - [x] First 3 short videos with Hindi voice: room rent, co-pay, waiting period (a person must still listen to the voice)
 - [x] Videos for the other 11 words (a person must still listen to the voice)
 
 ## Step 3: choose well
 - [x] Deductible, top-up, super top-up (words 1-3) with one shared picture, questions and Hindi videos
-- [ ] Refill of cover, yearly bonus with 10x/50x/100x slider and its cap
-- [ ] Smaller limits, day care, treatment at home, OPD
-- [ ] Maternity and newborn, with the delivery story in the timeline
-- [ ] AYUSH, riders and add-ons, city zone
-- [ ] Office or own cover, free look, moving company, grace period
+- [x] Refill of cover, yearly bonus with 10x/50x/100x slider and its cap
+- [x] Smaller limits, day care, treatment at home, OPD
+- [x] Maternity and newborn (the birth story is a month slider inside the lesson, because the 60/180-day bill rule does not work the same way for a birth)
+- [x] AYUSH, riders and add-ons, city zone
+- [x] Office or own cover, free look, moving company, grace period
 - [ ] "Same cover, less money" section
 - [ ] Question sheet for the agent, to print or send on WhatsApp
 
