@@ -1,4 +1,5 @@
 import type { T4 } from '../schema';
+import { LOCKED } from './locked';
 const t = (...x: [string, string, string, string]): T4 => x;
 /** Pages outside the lessons. visual = the picture on the card. */
 export interface Tool { href: string; visual: string; n: T4; d: T4 }
@@ -12,6 +13,7 @@ export const TRY: Tool[] = [
 export const CHOOSE: Tool[] = [
   { href: 'choose/save/', visual: 'supertopup', n: t('Same cover, less money', 'वही कवर, कम पैसे', 'कवर वही, पैसे कम', 'Cover wahi, paise kam'), d: t('Real prices for 4 ages. Good ways to save, and savings that hurt later.', '4 आयु वर्गों के वास्तविक मूल्य। बचत के अच्छे तरीक़े, और वे बचतें जो बाद में भारी पड़ती हैं।', '4 उम्र के असली दाम। बचत के अच्छे तरीके, और वो बचत जो बाद में भारी पड़ती है।', '4 umar ke asli daam. Bachat ke achhe tareeke, aur woh bachat jo baad mein bhaari padti hai.') },
   { href: 'choose/questions/', visual: 'cashless', n: t('Question sheet for your agent', 'एजेंट के लिए प्रश्न पत्र', 'एजेंट के लिए सवालों की लिस्ट', 'Agent ke liye sawaalon ki list'), d: t('Tell us who the policy is for. Print the right questions or send them on WhatsApp.', 'बताइए पॉलिसी किसके लिए है। सही प्रश्न छापिए या व्हाट्सऐप पर भेजिए।', 'बताओ पॉलिसी किसके लिए है। सही सवाल प्रिंट करो या व्हाट्सऐप पर भेजो।', 'Batao policy kiske liye hai. Sahi sawaal print karo ya WhatsApp par bhejo.') },
+  { href: 'policies/', visual: 'papers', n: LOCKED.h, d: LOCKED.why },
 ];
 export const HUB = {
   tryT: t('Try it yourself', 'स्वयं आज़माकर देखिए', 'खुद करके देखो', 'Khud karke dekho'), trySub: t('Nothing here is real money. Change things and watch what happens.', 'यहाँ असली पैसा नहीं लगता। चीज़ें बदलिए और देखिए क्या होता है।', 'यहाँ असली पैसा नहीं लग रहा। चीज़ें बदलो और देखो क्या होता है।', 'Yahan asli paisa nahi lag raha. Cheezein badlo aur dekho kya hota hai.'),

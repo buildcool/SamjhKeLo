@@ -32,7 +32,12 @@ Take the first open item. Tick it when it is tested and pushed.
 - [x] Claim help: steps for a planned stay and an emergency, last dates, where to complain, a letter made on the device
 - [x] What changed: dated list with a clear mark for "started" and "only being discussed"
 
-## Step 5: policies near you (needs the owner's yes and a private repo)
+## Step 5: policies near you (owner said yes on 23 December 2026)
+- [x] Real policies are built in the private repo `samjhkelo-policies` next to this one. Its own `docs/PROGRESS.md` says how to publish a change
+- [x] `/policies/`: opens the locked file with a username and password, on the device only
+- [x] List by question, one part per policy, compare 2 or 3, help by PIN code or district
+- [ ] Take off the lock (waits for the owner, after a lawyer agrees)
+
 ## Step 6: personal
 - [x] Policy X-ray: reads your own PDF on the device only, 16 things, page number, line and question. Checked on 8 real papers
 - [x] Works without internet after the first visit (about 2 MB, videos stay online)
@@ -41,4 +46,4 @@ Take the first open item. Tick it when it is tested and pushed.
 
 ## Waiting for the owner
 - A real person should read the Hindi and bolchaal texts.
-- A lawyer should check the site before it names any policy.
+- A lawyer should check the site, and the locked policies, before anything is unlocked or shared widely.

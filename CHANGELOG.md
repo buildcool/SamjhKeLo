@@ -1,5 +1,8 @@
 # Changelog
 
+## 23 December 2026: real policies, locked
+- New page under Choose: 10 real policies with weak points, claim records, a compare tool and help for your city. It opens only with a username and password until a lawyer has checked it.
+
 ## 23 December 2026: all 46 words, and Stay safe
 - 15 expert lessons with pictures, questions and Hindi videos.
 - New Stay safe part: trap finder, claim help with last dates and a complaint letter, and a dated list of rule changes.

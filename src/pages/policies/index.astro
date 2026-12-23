@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import T from '../../components/T.astro';
+import { LOCKED as S } from '../../data/pages/locked';
+import { TERMS } from '../../data/terms';
+import { url } from '../../lib/url';
+const lessons = JSON.stringify(Object.fromEntries(TERMS.map((x) => [x.id, x.visual])));
+---
+<Base title="Real policies (locked) | SamjhKeLo" desc="Real health policies in plain words. Locked for now, only for invited people." tab="choose" noindex>
+  <section class="band"><div class="in"><div id="locked" data-file={url('locked/policies.json')} data-learn={url('learn/')} data-lessons={lessons}>
+    <h1><T t={S.h} /></h1><p style="margin-top:10px"><T t={S.sub} /></p>
+    <div class="two" data-door><form data-form><p class="say" style="min-height:0"><b><T t={S.why} /></b></p>
+        <label class="fld"><span><T t={S.user} /></span><input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required data-user /></label>
+        <label class="fld"><span><T t={S.pass} /></span><input name="password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required data-pass /></label>
+        <label class="tick" style="margin-top:12px"><input type="checkbox" data-show /><span><T t={S.show} /></span></label> <label class="tick"><input type="checkbox" data-keep /><span><T t={S.keep} /></span></label>
+        <p class="you" role="alert" data-bad hidden><b><T t={S.bad} /></b></p><p class="you" role="alert" data-net hidden><b><T t={S.net} /></b></p><p class="you" role="alert" data-old hidden><b><T t={S.old} /></b></p>
+        <div class="row"><button type="submit" class="main" data-open-btn><span><T t={S.open} /></span></button></div><p aria-live="polite" data-busy hidden><b><T t={S.busy} /></b></p><p class="small"><T t={S.phone} /></p></form>
+      <svg class="pic doorpic" viewBox="0 0 260 260" aria-hidden="true"><g stroke="#1e1a33" stroke-width="5" stroke-linejoin="round"><rect x="38" y="16" width="150" height="206" fill="#fff"/><path d="M62 52h100M62 78h76M62 104h100M62 130h60" stroke="#0a4fb5" stroke-width="9" stroke-linecap="round"/><path d="M142 158v-26a34 34 0 0168 0v26" fill="none" stroke-width="13"/><rect x="118" y="154" width="116" height="90" rx="10" fill="#ffd02e"/><circle cx="176" cy="192" r="11" fill="#1e1a33"/><path d="M176 196v24" stroke-width="9" stroke-linecap="round"/></g></svg></div>
+    <div data-in hidden><p class="small noprint"><span><T t={S.made} />: <span data-made></span></span> <button type="button" data-shut><span><T t={S.shut} /></span></button></p><div class="pol" data-room></div></div>
+  </div></div></section>
+  <script>
+    import { open, person, type Locked, type Person } from '../../lib/lock';
+    import { start, type Content } from '../../lib/policies';
+    const box = document.getElementById('locked')!; const $ = <E extends HTMLElement = HTMLElement>(s: string) => box.querySelector<E>(s)!;
+    const KEY = 'skl-door', stores = () => { try { return [sessionStorage, localStorage]; } catch { return []; } };
+    const forget = () => stores().forEach((s) => s.removeItem(KEY));
+    const only = (s: string | null) => ['[data-bad]', '[data-net]', '[data-old]', '[data-busy]'].forEach((k) => { $(k).hidden = k !== s; });
+    const load = async (): Promise<Locked> => { const r = await fetch(box.dataset.file!, { cache: 'no-cache' }); if (!r.ok) throw new Error('file'); return r.json(); };
+    const enter = (c: unknown, made: string) => { $('[data-door]').hidden = true; $('[data-in]').hidden = false; $('[data-made]').textContent = made.split('-').reverse().join('-'); start($('[data-room]'), c as Content, JSON.parse(box.dataset.lessons!), (id) => `${box.dataset.learn}${id}/`); };
+    const can = !!globalThis.crypto?.subtle && 'DecompressionStream' in globalThis; if (!can) { only('[data-old]'); $<HTMLButtonElement>('[data-open-btn]').disabled = true; }
+    $('[data-show]').addEventListener('change', (e) => { $<HTMLInputElement>('[data-pass]').type = (e.target as HTMLInputElement).checked ? 'text' : 'password'; });
+    $('[data-form]').addEventListener('submit', async (e) => {
+      e.preventDefault(); const b = $<HTMLButtonElement>('[data-open-btn]'); if (b.disabled) return; b.disabled = true; only('[data-busy]');
+      try {
+        const f = await load(); const p = await person($<HTMLInputElement>('[data-user]').value, $<HTMLInputElement>('[data-pass]').value, f.salt, f.iter); const c = await open(f, p);
+        if (!c) only('[data-bad]'); else { forget(); try { ($<HTMLInputElement>('[data-keep]').checked ? localStorage : sessionStorage).setItem(KEY, JSON.stringify(p)); } catch { /* private window */ } only(null); $<HTMLInputElement>('[data-pass]').value = ''; enter(c, f.made); }
+      } catch { only('[data-net]'); }
+      b.disabled = false;
+    });
+    $('[data-shut]').addEventListener('click', () => { forget(); history.replaceState(null, '', location.pathname); location.reload(); });
+    if (can) void (async () => { const saved = stores().map((s) => s.getItem(KEY)).find(Boolean); if (!saved) return; only('[data-busy]'); try { const f = await load(); const c = await open(f, JSON.parse(saved) as Person); if (c) { only(null); enter(c, f.made); } else { forget(); only(null); } } catch { only('[data-net]'); } })();
+  </script>
+</Base>
