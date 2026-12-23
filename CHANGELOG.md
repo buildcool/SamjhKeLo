@@ -6,6 +6,9 @@
 - "Your money": extra covers with prices, ways to pay less and what they can cost later, prices by area and by age, parents together or separate.
 - Compare now also plays the same hospital story in 2 or 3 policies.
 - "My policy": check the policy you already have, and see what moves with you if you change the company.
+- "How much cover?": see what a hospital bill of today can cost in 10 years, next to each cover, with the government's own rates.
+- Hospitals near your PIN code where one company does not pay, monthly claim results, and how an official price changed.
+- Easy view for parents (bigger text, co-pay and old illness first), a Listen button, and a picture with your choices and questions to share.
 
 ## 23 December 2026: real policies, locked
 - New page under Choose: 10 real policies with weak points, claim records, a compare tool and help for your city. It opens only with a username and password until a lawyer has checked it.
