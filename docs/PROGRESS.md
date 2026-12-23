@@ -6,7 +6,7 @@ Take the first open item. Tick it when it is tested and pushed.
 - [x] Project, tested money engine, content checks
 - [x] 4 language styles, view settings (motion, pictures, text), speed, text size, step or full page
 - [x] Browser tests on phone and computer sizes
-- [ ] Live link on GitHub Pages: the checks pass, the owner must choose "GitHub Actions" once at https://github.com/buildcool/SamjhKeLo/settings/pages
+- [x] Live link on GitHub Pages: https://buildcool.github.io/SamjhKeLo/
 
 ## Step 2: must-know words
 - [x] 14 lessons with moving pictures, real lines, traps, questions, marks
