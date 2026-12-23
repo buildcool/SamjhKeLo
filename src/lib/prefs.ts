@@ -16,6 +16,10 @@ export const setPref = (k: Pref, v: string): void => {
   document.dispatchEvent(new CustomEvent('skl:pref', { detail: k }));
 };
 
+/** Lists of ticked boxes (trap finder, claim steps). Only on this device. */
+export const getTicks = (page: string): string[] => { try { const m = JSON.parse(localStorage.getItem(`skl-${page}`) ?? '[]'); return Array.isArray(m) ? m.filter((x) => typeof x === 'string') : []; } catch { return []; } };
+export const setTicks = (page: string, ids: string[]): void => { try { localStorage.setItem(`skl-${page}`, JSON.stringify(ids)); } catch { /* private window */ } };
+
 const MARKS = 'skl-marks';
 export type Marks = Record<string, number>;
 /** Marks are saved per question: 1 = right on the first try, 0 = not yet. */

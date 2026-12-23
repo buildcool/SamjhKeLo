@@ -27,10 +27,10 @@ Take the first open item. Tick it when it is tested and pushed.
 - [x] Question sheet for the agent, to print or send on WhatsApp
 
 ## Step 4: expert and help
-- [ ] 15 expert words (see `COMING` in src/data/ui.ts)
-- [ ] Traps page: exact line, plain meaning, question to ask
-- [ ] Claim help: what to do hour by hour, where to complain
-- [ ] What changed: dated list of rule changes
+- [x] 15 expert words with moving pictures, questions and Hindi videos: all 46 words are done
+- [x] Trap finder: 15 real lines, tick yours, send only those questions
+- [x] Claim help: steps for a planned stay and an emergency, last dates, where to complain, a letter made on the device
+- [x] What changed: dated list with a clear mark for "started" and "only being discussed"
 
 ## Step 5: policies near you (needs the owner's yes and a private repo)
 ## Step 6: personal

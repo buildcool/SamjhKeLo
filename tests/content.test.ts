@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { TERMS } from '../src/data/terms';
 import { SOURCES, type T4 } from '../src/data/schema';
+import * as HUB from '../src/data/pages/hub';
+import * as QUESTIONS from '../src/data/pages/questions';
+import * as SAFE from '../src/data/pages/safe';
+import * as SAVE from '../src/data/pages/save';
 
 const texts = (v: unknown, path = ''): [string, T4][] =>
   Array.isArray(v) && v.length === 4 && v.every((x) => typeof x === 'string') ? [[path, v as unknown as T4]]
@@ -33,7 +37,16 @@ describe('every lesson', () => {
     for (const q of t.quiz) { expect(q.right).toBeGreaterThanOrEqual(0); expect(q.right).toBeLessThan(q.a.length); }
   });
   it('does not name a company in public (decision D4)', () => {
-    const s = JSON.stringify(TERMS);
+    const s = JSON.stringify([TERMS, HUB, QUESTIONS, SAFE, SAVE]);
     expect(s).not.toMatch(/zuno|sompo|\bergo\b|niva|bupa|\bcare (classic|health)|hdfc|star health|icici|tata aig|bajaj|acko|HLIP\d/i);
   });
+});
+
+it.each(Object.entries({ HUB, QUESTIONS, SAFE, SAVE }))('page texts %s: 4 styles, right script, same rupee amounts', (_n, m) => {
+  const all = texts(m); expect(all.length).toBeGreaterThan(5);
+  for (const [path, x] of all) {
+    expect(x.every((s) => s.trim().length > 0), path).toBe(true);
+    expect(deva.test(x[0]) || deva.test(x[3]), `${path}: Hindi letters in English or Hinglish`).toBe(false);
+    expect(new Set(x.map((s) => (s.match(/₹[\d,]*\d/g) ?? []).sort().join(' '))).size, `${path}: rupee amounts differ`).toBe(1);
+  }
 });

@@ -2,7 +2,7 @@ import { readdirSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 
 const IDS = readdirSync('src/content/terms').map((f) => f.replace(/^\d+-|\.ts$/g, ''));
-const PAGES = ['', 'learn/', 'practice/', 'try/', 'try/bill/', 'try/timeline/', 'choose/', 'choose/save/', 'choose/questions/', ...IDS.map((i) => `learn/${i}/`)];
+const PAGES = ['', 'learn/', 'practice/', 'try/', 'try/bill/', 'try/timeline/', 'choose/', 'choose/save/', 'choose/questions/', 'safe/', 'safe/traps/', 'safe/claim/', 'safe/news/', ...IDS.map((i) => `learn/${i}/`)];
 const LANGS = ['en', 'hi', 'bolchaal', 'hinglish'];
 const errors = (p: Page) => { const e: string[] = []; p.on('pageerror', (x) => e.push(x.message)); p.on('response', (r) => { if (r.status() >= 400) e.push(`${r.status()} ${r.url()}`); }); return e; };
 const lang = (p: Page, l: string) => p.evaluate((x) => { document.querySelector<HTMLElement>(`[data-pref=lang][data-v=${x}]`)!.click(); }, l);
@@ -24,7 +24,7 @@ for (const path of PAGES) test(`opens cleanly in all 4 styles: /${path}`, async 
 
 test('every link works', async ({ page, request }) => {
   const seen = new Set<string>();
-  for (const p of ['', 'learn/', 'try/bill/', 'try/timeline/', 'practice/']) { await page.goto(p); for (const h of await page.locator('a[href^="/"]').evaluateAll((a) => a.map((x) => (x as HTMLAnchorElement).href))) seen.add(h); }
+  for (const p of ['', 'learn/', 'try/bill/', 'try/timeline/', 'practice/', 'safe/', 'safe/traps/', 'safe/claim/', 'safe/news/']) { await page.goto(p); for (const h of await page.locator('a[href^="/"]').evaluateAll((a) => a.map((x) => (x as HTMLAnchorElement).href))) seen.add(h); }
   for (const h of seen) expect((await request.get(h)).status(), h).toBe(200);
   expect(seen.size).toBeGreaterThan(17);
 });
@@ -157,4 +157,32 @@ test('question sheet: choices, WhatsApp text and print', async ({ page }) => {
   expect(text).toContain('9. *'); expect(text).not.toContain('10. *'); expect(text).toContain('प्रसूति'); expect(text).not.toContain('को-पे)');
   await page.emulateMedia({ media: 'print' });
   await expect(page.locator('.top')).toBeHidden(); await expect(page.locator('.asks li[data-id="co-pay"]')).toBeHidden(); await expect(page.locator('.asks li[data-id="maternity"] .onlyprint')).toBeVisible();
+});
+
+test('trap finder keeps my ticks and sends only those questions', async ({ page }) => {
+  await page.goto('safe/traps/'); await lang(page, 'hinglish');
+  await expect(page.locator('.tray')).toBeHidden();
+  await page.locator('[data-g=no]').click(); await expect(page.locator('.traps>li:visible')).toHaveCount(3);
+  await page.locator('[data-id=late] .tick').click(); await page.locator('[data-g=""]').click(); await page.locator('[data-id=co-pay] .tick').click();
+  await page.reload(); await expect(page.locator('.tray [data-n]')).toHaveText('2');
+  await page.locator('[data-send]').evaluate((a) => a.addEventListener('click', (e) => e.preventDefault())); await page.locator('[data-send]').click();
+  const msg = decodeURIComponent((await page.locator('[data-send]').getAttribute('href'))!);
+  expect(msg).toContain('Har claim mein ek hissa aapka'); expect(msg).toContain('Kaagaz der se bheje'); expect(msg).not.toContain('robot');
+});
+
+test('claim help counts steps, works out dates and writes the letter on the device', async ({ page }) => {
+  await page.goto('safe/claim/'); await lang(page, 'en');
+  await page.locator('[data-plan=sudden]').click(); await page.locator('[data-panel=sudden] label').first().click(); await expect(page.locator('#claim [data-n]')).toHaveText('1/6');
+  await page.reload(); await expect(page.locator('#claim [data-n]')).toHaveText('0/6'); await page.locator('[data-plan=sudden]').click(); await expect(page.locator('#claim [data-n]')).toHaveText('1/6');
+  await page.fill('#d1', '2027-01-31'); await expect(page.locator('[data-o=papers]')).toHaveText('2 March 2027'); await expect(page.locator('[data-o=answer]')).toHaveText('17 March 2027');
+  await page.fill('#d2', '2027-01-31'); await expect(page.locator('[data-o=open]')).toHaveText('3 March 2027'); await expect(page.locator('[data-o=last]')).toHaveText('31 January 2028');
+  await page.fill('#d1', ''); await expect(page.locator('[data-o=papers]')).toHaveText('...');
+  const out: string[] = []; page.on('request', (r) => out.push(r.url() + (r.postData() ?? '')));
+  await page.fill('[data-f=pol]', 'POL-7788'); await page.locator('[data-why=cut]').click(); await expect(page.locator('[data-letter]')).toContainText('POL-7788'); await expect(page.locator('[data-letter]')).toContainText('every amount that was cut');
+  await page.locator('[data-ll=hi]').click(); await expect(page.locator('[data-letter]')).toContainText('शिकायत निवारण अधिकारी');
+  expect(out.filter((u) => u.includes('POL-7788'))).toEqual([]);
+});
+
+test('rule changes can be filtered by status', async ({ page }) => {
+  await page.goto('safe/news/'); await page.locator('[data-s=talk]').click(); await expect(page.locator('.news li:visible')).toHaveCount(1);
 });

@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import T from '../../components/T.astro';
+import Hub from '../../components/Hub.astro';
+import { SAFE, SAFE_T } from '../../data/pages/safe';
+---
+<Base title="Stay safe: policy traps, claim help and rule changes | SamjhKeLo" desc="Find the lines that can cost you money, know what to do in hospital, and see which rules changed." tab="safe">
+  <section class="band"><div class="in"><h1><T t={SAFE_T.h} /></h1><p style="margin-top:10px"><T t={SAFE_T.sub} /></p><Hub list={SAFE} /></div></section>
+</Base>

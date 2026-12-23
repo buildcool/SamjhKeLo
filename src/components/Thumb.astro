@@ -1,0 +1,6 @@
+---
+import { VISUALS } from '../visuals';
+interface Props { v: string; k: string; mood?: 'ok' | 'bad' }
+const { v, k, mood = 'ok' } = Astro.props;
+---
+<span class="thumb"><svg class="scene" viewBox="0 0 520 270" aria-hidden="true" data-thumb={v} data-mood={mood}><g set:html={VISUALS[v]!.scene.replace(/(id="|url\(#)([a-z]+\d?)/g, `$1${k}-$2`)} /></svg></span>

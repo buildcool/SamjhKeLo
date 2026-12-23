@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import T from '../../components/T.astro';
+import Thumb from '../../components/Thumb.astro';
+import { SOURCES } from '../../data/schema';
+import { LATE, TRAPS, TRAPUI as S, TRAP_GROUPS } from '../../data/pages/safe';
+import { TERMS } from '../../data/terms';
+import { UI } from '../../data/ui';
+import { url } from '../../lib/url';
+const items = TRAPS.map((x) => {
+  if (x.id === 'late') return { ...x, v: 'papers', clause: { text: LATE.text, said: LATE.said, plain: LATE.plain }, src: SOURCES[LATE.source], trap: LATE.trap, ask: LATE.ask, go: 'safe/claim/' };
+  const l = TERMS.find((t) => t.id === x.id)!;
+  return { ...x, v: l.visual, clause: l.clause, src: SOURCES[l.clause.source], trap: l.trap, ask: l.ask, go: `learn/${l.id}/` };
+});
+---
+<Base title="Find the traps in your health policy | SamjhKeLo" desc="15 real lines that cut, delay or stop a claim, with the plain meaning and the question to ask." tab="safe">
+  <section class="band"><div class="in" id="traps"><h1><T t={S.h} /></h1><p style="margin-top:10px"><T t={S.sub} /></p>
+    <div class="ctl" role="group" aria-labelledby="kw"><div class="t" id="kw"><span><T t={S.kind} /></span></div><div class="seg"><button type="button" data-g="" aria-pressed="true"><span><T t={S.all} /></span></button>{TRAP_GROUPS.map((g) => <button type="button" data-g={g.k} aria-pressed="false"><span><T t={g.n} /></span></button>)}</div></div>
+    <ul class="traps">{items.map((x, i) => <li data-id={x.id} data-in={x.g}>
+      <Thumb v={x.v} k={`t${i}`} mood="bad" />
+      <div><h2><T t={x.h} /></h2>
+        <label class="tick"><input type="checkbox" /><span><T t={S.mine} /></span></label>
+        <details open={i === 0}><summary><T t={S.see} /></summary>
+          <blockquote><T t={[x.clause.text, ...x.clause.said]} /></blockquote>
+          <p><b><T t={UI.plain} />:</b> <T t={x.clause.plain} /></p>
+          <p><b><T t={UI.trap} />:</b> <T t={x.trap} /></p>
+          <p class="askline"><b><T t={UI.ask} />:</b> <span class="qq"><T t={x.ask} /></span></p>
+          <div class="orig"><p class="small"><T t={UI.ourWords} /></p><blockquote lang="en">{x.clause.text}</blockquote></div>
+          <p class="small"><T t={UI.source} />: {x.src.url ? <a href={x.src.url}><T t={x.src.label} /></a> : <T t={x.src.label} />}. <a href={url(x.go)}><T t={S.full} /></a></p></details></div></li>)}</ul>
+    <div class="tray" aria-live="polite" hidden><span><b data-n>0</b> <T t={S.found} /></span><a class="btn main" data-send href="https://wa.me/" target="_blank" rel="noopener"><T t={S.send} /></a></div>
+  </div></section>
+  <script>
+    import { getPref, getTicks, setTicks } from '../../lib/prefs';
+    const box = document.getElementById('traps')!; const items = [...box.querySelectorAll<HTMLElement>('.traps>li')]; const tray = box.querySelector<HTMLElement>('.tray')!;
+    const inp = (l: HTMLElement) => l.querySelector('input')!;
+    const saved = getTicks('traps'); items.forEach((l) => { inp(l).checked = saved.includes(l.dataset.id!); });
+    const mine = () => items.filter((l) => inp(l).checked);
+    const draw = () => { const n = mine().length; tray.hidden = !n; tray.querySelector('[data-n]')!.textContent = String(n); items.forEach((l) => l.classList.toggle('mine', inp(l).checked)); };
+    box.addEventListener('change', () => { setTicks('traps', mine().map((l) => l.dataset.id!)); draw(); });
+    box.querySelectorAll<HTMLElement>('[data-g]').forEach((b) => b.addEventListener('click', () => { box.querySelectorAll('[data-g]').forEach((o) => o.setAttribute('aria-pressed', String(o === b))); items.forEach((l) => { l.hidden = !!b.dataset.g && l.dataset.in !== b.dataset.g; }); }));
+    tray.querySelector<HTMLAnchorElement>('[data-send]')!.addEventListener('click', (e) => { const l = getPref('lang'); const s = (x: Element, c: string) => x.querySelector(`${c} .${l}`)!.textContent!.trim(); (e.currentTarget as HTMLAnchorElement).href = 'https://wa.me/?text=' + encodeURIComponent([...mine().map((x, i) => `${i + 1}. *${s(x, 'h2')}*\n${s(x, '.qq')}`), location.href.split(/[?#]/)[0]].join('\n\n')); });
+    draw();
+  </script>
+</Base>

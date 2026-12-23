@@ -1,5 +1,9 @@
 # Changelog
 
+## 23 December 2026: all 46 words, and Stay safe
+- 15 expert lessons with pictures, questions and Hindi videos.
+- New Stay safe part: trap finder, claim help with last dates and a complaint letter, and a dated list of rule changes.
+
 ## 23 December 2026
 - New Choose section: "Same cover, less money" with real prices, and a question sheet to print or send on WhatsApp. The bill machine and timeline moved under Try.
 - Level 2 is complete: 14 new lessons (refill, yearly bonus, smaller limits, day care, treatment at home, OPD, maternity, AYUSH, add-ons, city zone, office cover, free look, moving company, grace period), each with a moving picture, a real line, 2 questions and a Hindi video.

@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import T from '../../components/T.astro';
+import Thumb from '../../components/Thumb.astro';
+import { CLAIM as S, LADDER, PLANS, REASONS } from '../../data/pages/safe';
+import { SOURCES } from '../../data/schema';
+import { UI } from '../../data/ui';
+import { url } from '../../lib/url';
+---
+<Base title="Health insurance claim help: what to do and by when | SamjhKeLo" desc="Steps for a planned stay and an emergency, your last dates, where to complain, and a letter you can send." tab="safe">
+  <section class="band"><div class="in" id="claim"><h1><T t={S.h} /></h1><p style="margin-top:10px"><T t={S.sub} /></p>
+    <div class="ctl" role="group" aria-labelledby="wh"><div class="t" id="wh"><span><T t={S.which} /></span></div><div class="seg">{PLANS.map((p, i) => <button type="button" data-plan={p.k} aria-pressed={String(!i)}><span><T t={p.n} /></span></button>)}</div></div>
+    {PLANS.map((p, i) => <ol class="steps" data-panel={p.k} hidden={i > 0}>{p.steps.map((s, n) => <li>
+      <label><input type="checkbox" data-k={`${p.k}${n}`} /><span><small><T t={s.when} /></small><b><T t={s.what} /></b></span></label>
+      <Thumb v={s.v} k={`${p.k}${n}`} /><p><T t={s.how} /> {s.go && <a href={url(s.go)}><T t={S.more} /></a>}</p></li>)}</ol>)}
+    <div class="row act"><span class="cnt" aria-live="polite"><b data-n>0/6</b> <T t={S.done} /></span><button type="button" data-clear><span><T t={S.clear} /></span></button></div>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="in" id="dates"><h2><T t={S.dates} /></h2>
+    <div class="two"><div><label class="fld"><span><T t={S.dHome} /></span><input type="date" id="d1" /></label><p class="res" aria-live="polite"><T t={S.papers} /><b data-o="papers"></b><T t={S.ans} /><b data-o="answer"></b></p></div>
+      <div><label class="fld"><span><T t={S.dComp} /></span><input type="date" id="d2" /></label><p class="res" aria-live="polite"><T t={S.open} /><b data-o="open"></b><T t={S.last} /><b data-o="last"></b></p></div></div>
+    <p class="small"><T t={S.dNote} /></p></div></section>
+  <section class="band" style="padding-top:0"><div class="in"><h2><T t={S.no} /></h2><p style="margin-top:8px"><T t={S.noSub} /></p>
+    <ol class="ladder">{LADDER.map((l) => <li><h3><T t={l.n} /></h3><p><T t={l.d} /></p>{l.href && <p><a href={l.href}><T t={l.link!} /></a></p>}</li>)}</ol>
+    <p class="small"><T t={UI.source} />: <a href={SOURCES.irdai2024.url}><T t={SOURCES.irdai2024.label} /></a>; <a href={SOURCES.ombudsman.url}><T t={SOURCES.ombudsman.label} /></a>; <a href="https://policyholder.gov.in/consumer-complaints">policyholder.gov.in</a>. <a href={url('learn/complain/')}><T t={S.more} /></a></p></div></section>
+  <section class="band" style="padding-top:0"><div class="in" id="letter"><h2><T t={S.letter} /></h2><p style="margin-top:8px"><T t={S.lSub} /></p>
+    <div class="two"><div>
+      <div class="ctl" role="group" aria-labelledby="wy"><div class="t" id="wy"><span><T t={S.why} /></span></div><div class="seg">{REASONS.map((r, i) => <button type="button" data-why={r.k} aria-pressed={String(!i)}><span><T t={r.n} /></span></button>)}</div></div>
+      <div class="ctl" role="group" aria-labelledby="ll"><div class="t" id="ll"><span><T t={S.lLang} /></span></div><div class="seg"><button type="button" data-ll="en" aria-pressed="true"><span>English</span></button><button type="button" data-ll="hi" aria-pressed="false"><span lang="hi">हिंदी</span></button></div></div>
+      {([['pol', S.fPol], ['cl', S.fClaim], ['nm', S.fName]] as const).map(([k, l]) => <label class="fld"><span><T t={l} /></span><input type="text" data-f={k} autocomplete="off" maxlength="60" /></label>)}</div>
+      <div><pre data-letter tabindex="0" aria-live="polite"></pre><div class="row"><button type="button" class="main" data-copy><span data-c0><T t={S.copy} /></span><span data-c1 hidden><T t={S.copied} /></span></button><a class="btn" data-mail href="mailto:"><T t={S.mail} /></a><a class="btn" data-wa2 href="https://wa.me/" target="_blank" rel="noopener"><T t={UI.share} /></a></div></div></div>
+  </div></section>
+  <script>
+    import { claimDates, day4, ombudsmanDates } from '../../lib/dates';
+    import { DAYS, LETTER, REASONS } from '../../data/pages/safe';
+    import { getPref, getTicks, setTicks } from '../../lib/prefs';
+    import { LANGS } from '../../data/schema';
+    const $ = <E extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<E>(s)!; const $$ = <E extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<E>(s)];
+    const press = (all: HTMLElement[], on: HTMLElement) => all.forEach((b) => b.setAttribute('aria-pressed', String(b === on)));
+    const box = $('#claim'); let plan = 'planned'; const ticks = $$<HTMLInputElement>('input[data-k]', box); const saved = getTicks('claim');
+    ticks.forEach((t) => { t.checked = saved.includes(t.dataset.k!); });
+    const count = () => { const p = ticks.filter((t) => t.dataset.k!.startsWith(plan)); $('[data-n]', box).textContent = `${p.filter((t) => t.checked).length}/${p.length}`; $$('[data-panel]', box).forEach((o) => { o.hidden = o.dataset.panel !== plan; }); };
+    const keep = () => { setTicks('claim', ticks.filter((t) => t.checked).map((t) => t.dataset.k!)); count(); };
+    box.addEventListener('change', keep); $$('[data-plan]', box).forEach((b) => b.addEventListener('click', () => { plan = b.dataset.plan!; press($$('[data-plan]', box), b); count(); }));
+    $('[data-clear]', box).addEventListener('click', () => { ticks.forEach((t) => { if (t.dataset.k!.startsWith(plan)) t.checked = false; }); keep(); });
+    const d1 = $<HTMLInputElement>('#d1'), d2 = $<HTMLInputElement>('#d2'); const now = new Date(); const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10); d1.value = d2.value = today;
+    const dates = () => { const l = LANGS.indexOf(getPref('lang') as (typeof LANGS)[number]); const all: Record<string, string> = { ...claimDates(d1.value, DAYS), ...ombudsmanDates(d2.value, DAYS) }; for (const [k, v] of Object.entries(all)) $(`[data-o="${k}"]`).textContent = v ? day4(v)[l]! : '...'; };
+    $('#dates').addEventListener('input', dates); document.addEventListener('skl:pref', dates);
+    const lt = $('#letter'); let why = REASONS[0]!, ll: 'en' | 'hi' = getPref('lang') === 'hi' || getPref('lang') === 'bolchaal' ? 'hi' : 'en';
+    const draw = () => {
+      const f = (k: string) => $<HTMLInputElement>(`[data-f="${k}"]`, lt).value.trim() || '__________'; const x = LETTER[ll];
+      const body = [x[0], x[1], '', x[2] + f('pol'), x[3] + f('cl'), x[4] + day4(today)[ll === 'en' ? 0 : 1], '', x[5], '', why[ll], '', x[6], '', x[7], f('nm')].join('\n');
+      const p = $('[data-letter]', lt); p.textContent = body; p.lang = ll; $$('[data-ll]', lt).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ll === ll)));
+      $<HTMLAnchorElement>('[data-mail]', lt).href = `mailto:?subject=${encodeURIComponent(x[1].replace(/^[^:]+: /, ''))}&body=${encodeURIComponent(body)}`; $<HTMLAnchorElement>('[data-wa2]', lt).href = 'https://wa.me/?text=' + encodeURIComponent(body);
+    };
+    lt.addEventListener('input', draw); $$('[data-ll]', lt).forEach((b) => b.addEventListener('click', () => { ll = b.dataset.ll as 'en' | 'hi'; draw(); }));
+    $$('[data-why]', lt).forEach((b) => b.addEventListener('click', () => { why = REASONS.find((r) => r.k === b.dataset.why)!; press($$('[data-why]', lt), b); draw(); }));
+    $('[data-copy]', lt).addEventListener('click', async () => { try { await navigator.clipboard.writeText($('[data-letter]', lt).textContent!); } catch { return; } $('[data-c0]', lt).hidden = true; $('[data-c1]', lt).hidden = false; setTimeout(() => { $('[data-c0]', lt).hidden = false; $('[data-c1]', lt).hidden = true; }, 2000); });
+    count(); dates(); draw();
+  </script>
+</Base>

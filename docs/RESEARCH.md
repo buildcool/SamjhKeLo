@@ -27,3 +27,16 @@ Saving page prices (read 23 December 2026 from two companies' own price lists, o
 
 ## Recheck before use
 2023 term-awareness survey; 36-month limit on the old-illness wait as a rule; senior premium rise above 10%; GST nil on individual health policies since 22 September 2025; portability timing; CGHS city tiers; PM-JAY for age 70+; data protection law dates.
+
+## Level 3 and Stay safe (read 23 December 2026)
+- Ombudsman (cioins.co.in): complain to the company first; go after 30 days without a good answer and within 1 year; up to ₹50 lakh; no fee, no lawyer. policyholder.gov.in still shows ₹30 lakh, so recheck this number.
+- Complaints (policyholder.gov.in/consumer-complaints): company within two weeks, then IRDAI by Bima Bharosa, complaints@irdai.gov.in, 155255 or 1800 4254 732.
+- IRDAI circular May 2024: refusal only after a review committee, exact condition in writing; cashless answer in 1 hour, going home in 3 hours, extra cost of delay is the company's; hospitals give the papers; ₹5,000 a day for ignoring an Ombudsman award.
+- Paper C: tell the company 48 hours before a planned stay or within 48 hours of an emergency; papers within 30 days of going home; decision within 15 days. These days are one company's, and the page says so.
+- Paper B: robot surgery ₹1 lakh with 4 exceptions; loading at most 100% per illness and 150% per person. Paper C: robot surgery 25% of cover.
+- GST: nil on individual, family and senior policies since 22 September 2025 (PIB answers, question 57). Group policies at 18% was seen only in search results.
+- Tax: section 126 of the 2025 Act from 1 April 2026. Seen only as search text because the page refuses automated reading. Recheck by hand.
+- Senior price brake: circular IRDAI/HLT/CIR/MISC/27/1/2025, 30 January 2025, read on TaxGuru.
+- New insurance law: started 5 February 2026 except section 25 (Gazette S.O. 490(E)); the Gazette file itself did not open here, read through law-firm notes.
+- No age bar at 65 and shorter waits from 1 April 2024: news reports, not the regulation itself.
+- Study groups on claims: announced 24 November 2026, report due 26 December 2026. Not a rule. Check in January.
