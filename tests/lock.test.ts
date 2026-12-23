@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { b64, ITER, lock, open, person, random, tidy } from '../src/lib/lock';
-import { cut, placeOfPin, readRuns } from '../src/lib/policies';
 
 describe('lock', () => {
   const salt = b64(random(16)), content = { html: '<p>Secret name</p>', n: 'हिंदी' };
@@ -21,11 +20,4 @@ describe('lock', () => {
   });
   it('forgives capital letters, spaces and dashes', () => { for (const x of ['Mango Tree ', 'mango-tree', ' MANGO  tree', 'mango–tree']) expect(tidy(x)).toBe('mango-tree'); });
   it('makes guessing slow', () => expect(ITER).toBeGreaterThanOrEqual(210_000));
-});
-describe('city help', () => {
-  const runs = readRuns(`${(110001).toString(16)}.0 ${(5000).toString(16)}.1 ${(285000).toString(16)}.2`);
-  it('finds the place of a PIN code', () => { expect(placeOfPin(runs, '110 005')).toBe(0); expect(placeOfPin(runs, '121001')).toBe(1); expect(placeOfPin(runs, '400001')).toBe(2); });
-  it('knows a PIN code in the middle of a big area', () => expect(placeOfPin(runs, '411001')).toBe(2));
-  it('says no to a wrong PIN code', () => { for (const x of ['', '11000', '010001', '115001', '999999', 'abcdef']) expect(placeOfPin(runs, x)).toBeNull(); });
-  it('works out the share, and says "ask" when the zone is not clear', () => { const c = { 'B>A': 15, 'C>A': 20 }; expect(cut(null, 'A', 'B')).toBe(0); expect(cut(c, 'B', 'A')).toBe(15); expect(cut(c, 'A', 'B')).toBe(0); expect(cut(c, 'A/B', 'A')).toBeNull(); });
 });

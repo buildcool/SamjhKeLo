@@ -2,7 +2,7 @@ import type { T4 } from '../schema';
 const t = (...x: [string, string, string, string]): T4 => x;
 export const LOCKED = {
   h: t('Real policies', 'वास्तविक पॉलिसी', 'असली पॉलिसी', 'Asli policy'),
-  sub: t('10 real policies in plain words: weak points, claim records, compare, and help for your city.', 'सरल शब्दों में 10 वास्तविक पॉलिसी: कमज़ोर बातें, दावों का रिकॉर्ड, तुलना, और आपके शहर की मदद।', '10 असली पॉलिसी आसान भाषा में: कमज़ोर बातें, क्लेम रिकॉर्ड, तुलना, और आपके शहर की हेल्प।', '10 asli policy aasaan bhasha mein: kamzor baatein, claim record, tulna, aur aapke shehar ki help.'),
+  sub: t('Real policies in plain words: weak points, claim records, compare, and help for your city.', 'सरल शब्दों में वास्तविक पॉलिसी: कमज़ोर बातें, दावों का रिकॉर्ड, तुलना, और आपके शहर की मदद।', 'असली पॉलिसी आसान भाषा में: कमज़ोर बातें, क्लेम रिकॉर्ड, तुलना, और आपके शहर की हेल्प।', 'Asli policy aasaan bhasha mein: kamzor baatein, claim record, tulna, aur aapke shehar ki help.'),
   why: t('This part is locked. A lawyer has not checked it yet, so only invited people can open it.', 'यह भाग बंद है। अभी वकील ने इसे नहीं जाँचा है, इसलिए केवल आमंत्रित लोग इसे खोल सकते हैं।', 'ये हिस्सा लॉक है। अभी वकील ने चेक नहीं किया है, इसलिए सिर्फ बुलाए गए लोग खोल सकते हैं।', 'Ye hissa lock hai. Abhi vakeel ne check nahi kiya hai, isliye sirf bulaye gaye log khol sakte hain.'),
   user: t('Username', 'यूज़रनेम', 'यूज़रनेम', 'Username'), pass: t('Password', 'पासवर्ड', 'पासवर्ड', 'Password'), show: t('Show password', 'पासवर्ड दिखाएँ', 'पासवर्ड दिखाओ', 'Password dikhao'),
   keep: t('Keep it open on this phone', 'इस फ़ोन में खुला रखें', 'इस फोन में खुला रखो', 'Is phone mein khula rakho'),
