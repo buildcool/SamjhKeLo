@@ -52,6 +52,5 @@ export const UI = {
 
 export const LANG_NAMES = ['English', 'हिंदी', 'बोलचाल', 'Hinglish'] as const;
 
-export const COMING: { level: 2 | 3; names: T4[] }[] = [
-  { level: 3, names: [t('Claim settlement ratio', 'दावा निपटान अनुपात', 'क्लेम सेटलमेंट रेश्यो', 'Claim settlement ratio'), t('Incurred claim ratio', 'इन्कर्ड क्लेम रेश्यो', 'इन्कर्ड क्लेम रेश्यो', 'Incurred claim ratio'), t('TPA', 'TPA', 'TPA', 'TPA'), t('5-year rule', '5 वर्ष का नियम', '5 साल वाला रूल', '5 saal wala rule'), t('Extra premium (loading)', 'अतिरिक्त प्रीमियम (लोडिंग)', 'एक्स्ट्रा प्रीमियम (लोडिंग)', 'Extra premium (loading)'), t('Underwriting', 'जोखिम जाँच', 'अंडरराइटिंग', 'Underwriting'), t('Fixed amount or actual bill', 'निश्चित राशि या वास्तविक बिल', 'फिक्स पैसा या असली बिल', 'Fixed paisa ya asli bill'), t('"Reasonable" charges', '"उचित" शुल्क', '"रीज़नेबल" चार्ज', '"Reasonable" charge'), t('"Medically necessary"', '"चिकित्सकीय रूप से आवश्यक"', '"मेडिकली ज़रूरी"', '"Medically zaroori"'), t('Modern treatments', 'आधुनिक उपचार', 'नए तरीके के इलाज', 'Naye tareeke ke ilaaj'), t('Claiming from two policies', 'दो पॉलिसियों से दावा', 'दो पॉलिसी से क्लेम', 'Do policy se claim'), t('Changing plan in the same company', 'उसी कंपनी में योजना बदलना', 'उसी कंपनी में प्लान बदलना', 'Usi company mein plan badalna'), t('Where to complain', 'शिकायत कहाँ करें', 'शिकायत कहाँ करें', 'Shikayat kahan karein'), t('Policy summary sheet and code', 'पॉलिसी सारांश पत्र और कोड', 'पॉलिसी की समरी शीट और कोड', 'Policy ki summary sheet aur code'), t('Tax: 80D and GST', 'कर: 80D और GST', 'टैक्स: 80D और GST', 'Tax: 80D aur GST')] },
-];
+/** Words that have no lesson yet. All 46 are written. */
+export const COMING: { level: 2 | 3; names: T4[] }[] = [];

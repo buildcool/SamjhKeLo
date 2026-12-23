@@ -30,4 +30,7 @@ export const SOURCES = {
   paperC: { label: ['A real policy paper, 2025 (paper C)', 'एक वास्तविक पॉलिसी दस्तावेज़, 2025 (दस्तावेज़ C)', 'एक असली पॉलिसी का पेपर, 2025 (पेपर C)', 'Ek asli policy ka paper, 2025 (paper C)'], url: '' },
   paperD: { label: ['A real top-up policy paper (paper D)', 'एक वास्तविक टॉप-अप पॉलिसी दस्तावेज़ (दस्तावेज़ D)', 'एक असली टॉप-अप पॉलिसी का पेपर (पेपर D)', 'Ek asli top-up policy ka paper (paper D)'], url: '' },
   paperE: { label: ['Another real top-up policy paper (paper E)', 'एक अन्य वास्तविक टॉप-अप पॉलिसी दस्तावेज़ (दस्तावेज़ E)', 'एक और असली टॉप-अप पॉलिसी का पेपर (पेपर E)', 'Ek aur asli top-up policy ka paper (paper E)'], url: '' },
+  ombudsman: { label: ['Insurance Ombudsman, official page', 'बीमा लोकपाल का आधिकारिक पृष्ठ', 'बीमा लोकपाल का सरकारी पेज', 'Bima Lokpal ka official page'], url: 'https://www.cioins.co.in/Procedure/' },
+  gst2025: { label: ['Government answers on GST, September 2025', 'GST पर सरकार के उत्तर, सितंबर 2025', 'GST पर सरकार के जवाब, सितंबर 2025', 'GST par sarkar ke jawab, September 2025'], url: 'https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/sep/doc202593627501.pdf' },
+  tax126: { label: ['Income Tax Department, section 126', 'आयकर विभाग, धारा 126', 'इनकम टैक्स विभाग, धारा 126', 'Income Tax Department, section 126'], url: 'https://www.incometaxindia.gov.in/w/section-126-92' },
 } satisfies Record<string, { label: T4; url: string }>;

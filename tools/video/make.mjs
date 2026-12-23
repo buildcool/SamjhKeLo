@@ -11,6 +11,8 @@ const ALL = {
   deductible: [0, 1, 2], 'top-up': [0, 1], 'super-top-up': [0, 1, 3],
   refill: [0, 1, 2, 3], bonus: [0, 2, 3], 'small-limits': [0, 1, 3], 'day-care': [0, 1, 2, 3], 'home-treatment': [0, 1, 2], opd: [0, 1, 2],
   maternity: [0, 1, 3], ayush: [0, 1, 2, 3], riders: [0, 1, 2], 'city-zone': [0, 1, 2], 'office-or-own': [0, 1, 2, 3], 'free-look': [0, 2], 'moving-company': [0, 1], 'grace-period': [0, 1, 2],
+  'claim-ratio': [0, 1, 3], 'money-ratio': [0, 1, 2], tpa: [0, 1, 2], 'five-year-rule': [1, 2, 3], loading: [0, 1], underwriting: [0, 1, 2, 3], 'fixed-or-bill': [0, 1, 2], 'fair-charges': [0, 2],
+  'needed-treatment': [0, 1, 2], 'new-treatments': [0, 1, 2], 'two-policies': [0, 1, 3], 'change-plan': [0, 1], complain: [0, 1, 2, 3], 'summary-sheet': [0, 2, 3, 4], tax: [0, 1, 2],
 };
 /** These pictures are only clear with the slider's day or month on screen. */
 const LABEL = ['before-after', 'waiting-period', 'premium', 'renewal'];
@@ -21,7 +23,7 @@ const b = await chromium.launch(process.env.CHROME ? { executablePath: process.e
 const open = async (id) => {
   const p = await b.newPage({ viewport: { width: 720, height: 900 }, colorScheme: 'light' });
   await p.addInitScript(() => localStorage.setItem('skl-prefs', '{"lang":"bolchaal"}'));
-  await p.goto(`http://localhost:4392/SamjhKeLo/learn/${id}/`);
+  await p.goto(`${process.env.SITE ?? 'http://localhost:4392/SamjhKeLo/'}learn/${id}/`);
   await p.addStyleTag({ content: `body>*:not(main),.lesson section:not(.on),.bar,.film,.ctl,.viz>button,.lesson1>div:first-child p:not(.lead){display:none!important}
     body{background:#ffd02e;padding:0}main{height:900px;display:flex;align-items:center}.lesson{width:720px;padding:0 24px!important}.lesson section{padding:0}.two{display:block!important}
     h1{font-size:54px;color:#211800}.lead{font-size:27px!important;color:#211800;margin:8px 0 14px!important}.viz .say{font-size:29px;line-height:1.4;min-height:186px;margin-bottom:0}.who span{font-size:22px}.who b{font-size:44px}.split{height:34px}

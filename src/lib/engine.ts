@@ -68,6 +68,22 @@ export const grace = (mode: 'monthly' | 'part' | 'year', day: number) => {
   return { days, years, bill: years && mode !== 'year' };
 };
 
+/** 90 claims of 10,000 (all paid) and 10 claims of 5 lakh, of which `big` are paid. Share paid by number and by money. */
+export const claimRates = (big: number) => ({ count: 90 + big, money: ((90 * 10000 + big * 500000) / (90 * 10000 + 10 * 500000)) * 100 });
+/** After 5 full years only proven fraud can be questioned. */
+export const safeAfter5 = (years: number, fraud: boolean): boolean => years >= 5 && !fraud;
+/** Extra premium for health. */
+export const loaded = (price: number, pct: number) => ({ extra: Math.round((price * pct) / 100), total: price + Math.round((price * pct) / 100) });
+/** A policy that pays a fixed 5 lakh, or one that pays the bill up to 10 lakh. */
+export const fixedPay = (bill: number, fixed: boolean) => { const get = fixed ? 500000 : Math.min(bill, 1000000); return { get, pocket: Math.max(0, bill - get), extra: Math.max(0, get - bill) }; };
+/** One bill, first policy, then the balance from the second. */
+export const twoPolicies = (bill: number, a: number, b: number) => { const first = Math.min(bill, a); const second = Math.min(bill - first, b); return { first, second, you: bill - first - second }; };
+/** Income-tax Act 2025, section 126 (old 80D), old tax system: 25,000, or 50,000 when the insured is 60 or more. */
+export const tax126 = (own: number, parents: number, selfSenior: boolean, parentsSenior: boolean) => {
+  const parentCap = parentsSenior ? 50000 : 25000; const o = Math.min(own, selfSenior ? 50000 : 25000); const p = Math.min(parents, parentCap);
+  return { own: o, parents: p, parentCap, total: o + p };
+};
+
 /** Same total cover in two ways: one policy of 25 lakh, or 5 lakh plus a super top-up of 20 lakh above 5 lakh. */
 export const twoWays = (p: { big: number; base: number; top: number }, bill: number) => {
   const one = split(bill, 2500000); const two = split(bill, Math.min(bill, 500000) + Math.min(Math.max(0, bill - 500000), 2000000));

@@ -1,6 +1,6 @@
 import { PRICES, HURT } from '../src/data/pages/save';
 import { describe, expect, it } from 'vitest';
-import { beforeAfter, coPay, familyCover, fullBill, isOpen, isPreExisting, renewal, roomRent, rs, yearlyCover, deductibleEach, deductibleYear, refill, bonus, capped, maternity, addOns, freeLook, waitLeft, grace, twoWays, yearsLost } from '../src/lib/engine';
+import { beforeAfter, coPay, familyCover, fullBill, isOpen, isPreExisting, renewal, roomRent, rs, yearlyCover, deductibleEach, deductibleYear, refill, bonus, capped, maternity, addOns, freeLook, waitLeft, grace, twoWays, yearsLost, claimRates, safeAfter5, loaded, fixedPay, twoPolicies, tax126 } from '../src/lib/engine';
 
 const room = { limit: 5000, rent: 8000, days: 5, linked: 160000, other: 100000 };
 
@@ -133,5 +133,21 @@ describe('saving page (worked by hand)', () => {
   it('losses match the lessons', () => {
     expect(HURT.map((h) => h.loss)).toEqual([coPay(500000, 20).you, 75000, capped(150000, 100000).you]);
     expect(yearsLost(100000, 2000)).toBe(50); expect(yearsLost(75000, 10000)).toBe(8);
+  });
+});
+
+describe('expert lessons (worked by hand)', () => {
+  it('claims by number and by money', () => {
+    expect(claimRates(5).count).toBe(95); expect(claimRates(5).money).toBeCloseTo(57.63, 1); // 34 of 59 lakh
+    expect(claimRates(0).count).toBe(90); expect(claimRates(0).money).toBeCloseTo(15.25, 1); expect(claimRates(10).money).toBe(100);
+  });
+  it('5 years, extra premium, fixed money', () => {
+    expect([safeAfter5(4, false), safeAfter5(5, false), safeAfter5(9, true)]).toEqual([false, true, false]);
+    expect(loaded(15000, 25)).toEqual({ extra: 3750, total: 18750 }); expect(loaded(15000, 0).total).toBe(15000);
+    expect(fixedPay(200000, true)).toEqual({ get: 500000, pocket: 0, extra: 300000 }); expect(fixedPay(800000, true).pocket).toBe(300000); expect(fixedPay(800000, false)).toEqual({ get: 800000, pocket: 0, extra: 0 });
+  });
+  it('two policies and tax', () => {
+    expect(twoPolicies(600000, 300000, 500000)).toEqual({ first: 300000, second: 300000, you: 0 }); expect(twoPolicies(1000000, 300000, 500000).you).toBe(200000); expect(twoPolicies(250000, 300000, 500000).second).toBe(0);
+    expect(tax126(20000, 40000, false, true).total).toBe(60000); expect(tax126(20000, 40000, false, false).total).toBe(45000); expect(tax126(60000, 60000, true, true).total).toBe(100000);
   });
 });
