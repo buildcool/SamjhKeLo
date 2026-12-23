@@ -16,5 +16,6 @@ export const CHOOSE: Tool[] = [
 export const HUB = {
   tryT: t('Try it yourself', 'स्वयं आज़माकर देखिए', 'खुद करके देखो', 'Khud karke dekho'), trySub: t('Nothing here is real money. Change things and watch what happens.', 'यहाँ असली पैसा नहीं लगता। चीज़ें बदलिए और देखिए क्या होता है।', 'यहाँ असली पैसा नहीं लग रहा। चीज़ें बदलो और देखो क्या होता है।', 'Yahan asli paisa nahi lag raha. Cheezein badlo aur dekho kya hota hai.'),
   chooseT: t('Choose well', 'सोच-समझकर चुनिए', 'सोच-समझकर चुनो', 'Soch-samajhkar chuno'), chooseSub: t('We do not say which policy to buy. We help you compare and ask the right questions.', 'हम यह नहीं बताते कि कौन सी पॉलिसी लें। हम तुलना करने और सही प्रश्न पूछने में सहायता करते हैं।', 'हम ये नहीं बताते कि कौन सी पॉलिसी लो। हम कंपेयर करने और सही सवाल पूछने में मदद करते हैं।', 'Hum ye nahi batate ki kaun si policy lo. Hum compare karne aur sahi sawaal poochhne mein madad karte hain.'),
+  xrT: t('X-ray your own policy', 'अपनी पॉलिसी का एक्स-रे', 'अपनी पॉलिसी का एक्स-रे करो', 'Apni policy ka X-ray karo'),
   more: t('More than words', 'शब्दों से आगे', 'शब्दों से आगे', 'Shabdon se aage'),
 };

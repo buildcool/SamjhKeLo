@@ -34,7 +34,10 @@ Take the first open item. Tick it when it is tested and pushed.
 
 ## Step 5: policies near you (needs the owner's yes and a private repo)
 ## Step 6: personal
-- [ ] Offline use, voice in all lessons, WhatsApp cards, policy X-ray
+- [x] Policy X-ray: reads your own PDF on the device only, 16 things, page number, line and question. Checked on 8 real papers
+- [x] Works without internet after the first visit (about 2 MB, videos stay online)
+- [x] Listen button in all lessons, with the phone's own voice
+- [x] Send a lesson as one picture, and link previews with a picture
 
 ## Waiting for the owner
 - A real person should read the Hindi and bolchaal texts.

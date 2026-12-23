@@ -10,8 +10,9 @@ import Prefs from '../components/Prefs.astro';
 import { UI } from '../data/ui';
 import { TAB } from '../data/pages/hub';
 import { url } from '../lib/url';
-interface Props { title: string; desc: string; tab?: string }
-const { title, desc, tab } = Astro.props;
+interface Props { title: string; desc: string; tab?: string; /** link picture in public/og */ pic?: string }
+const { title, desc, tab, pic = 'home' } = Astro.props;
+const og = new URL(url(`og/${pic}.jpg`), Astro.site);
 const tabs = [
   { id: 'learn', href: url('learn/'), t: UI.learn, d: 'M12 6C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2v15' },
   { id: 'try', href: url('try/'), t: TAB.try, d: 'M5 2h14v20l-3-2-4 2-4-2-3 2zM9 7h6M9 11h6M9 15h3' },
@@ -26,6 +27,7 @@ const tabs = [
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>{title}</title><meta name="description" content={desc} />
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} /><link rel="icon" href={url('icon.svg')} type="image/svg+xml" /><link rel="apple-touch-icon" href={url('icon-192.png')} /><link rel="manifest" href={url('manifest.webmanifest')} />
+  <meta property="og:type" content="website" /><meta property="og:site_name" content="SamjhKeLo" /><meta property="og:title" content={title} /><meta property="og:description" content={desc} /><meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} /><meta property="og:image" content={og} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#ffd02e" media="(prefers-color-scheme: light)" /><meta name="theme-color" content="#1d4340" media="(prefers-color-scheme: dark)" />
   <script is:inline>
     (function (d) { var v = { lang: ['en', 'hi', 'bolchaal', 'hinglish'], view: ['motion', 'still', 'text'], speed: ['normal', 'slow'], size: ['normal', 'big'], layout: ['steps', 'all'] }, s = {};

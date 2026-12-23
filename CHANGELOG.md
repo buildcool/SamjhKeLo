@@ -3,6 +3,8 @@
 ## 23 December 2026: all 46 words, and Stay safe
 - 15 expert lessons with pictures, questions and Hindi videos.
 - New Stay safe part: trap finder, claim help with last dates and a complaint letter, and a dated list of rule changes.
+- Policy X-ray: open your own policy PDF and see the important lines. The file never leaves the device.
+- The site works without internet after the first visit, reads lessons aloud, and turns a lesson into a picture for WhatsApp. Links now show a picture.
 
 ## 23 December 2026
 - New Choose section: "Same cover, less money" with real prices, and a question sheet to print or send on WhatsApp. The bill machine and timeline moved under Try.

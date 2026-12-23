@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import T from '../../components/T.astro';
+import Thumb from '../../components/Thumb.astro';
+import { LATE } from '../../data/pages/safe';
+import { XR as S } from '../../data/pages/xray';
+import { TERMS } from '../../data/terms';
+import { UI } from '../../data/ui';
+import { RULES } from '../../lib/xray';
+import { url } from '../../lib/url';
+const items = RULES.map((r) => { const l = TERMS.find((x) => x.id === r.id); return l ? { id: r.id, v: l.visual, n: l.name, line: l.line, ask: l.ask, go: `learn/${l.id}/` } : { id: r.id, v: 'papers', n: S.late, line: S.lateLine, ask: LATE.ask, go: 'safe/claim/' }; });
+---
+<Base title="Policy X-ray: find the important lines in your own policy | SamjhKeLo" desc="Open your policy PDF on your own device. See the important lines, the page number and what to ask. Nothing is uploaded." tab="safe">
+  <section class="band"><div class="in" id="xray"><h1><T t={S.h} /></h1><p style="margin-top:10px"><T t={S.sub} /></p>
+    <div class="two noprint"><div><p class="say" style="min-height:0"><b><T t={S.safe} /></b></p><p><T t={S.where} /></p>
+        <div class="row"><label class="btn main pick"><input type="file" accept="application/pdf,.pdf" data-file /><span><T t={S.pick} /></span></label><button type="button" data-sample><span><T t={S.sample} /></span></button></div>
+        <form data-pw hidden><label class="fld"><span><T t={S.pw} /></span><input type="password" autocomplete="off" data-pwv /></label><p class="small"><T t={S.pwHint} /></p><p class="you" data-pwbad hidden><b><T t={S.pwBad} /></b></p><button type="submit" class="main"><span><T t={S.open} /></span></button></form>
+        <p class="you" role="alert" data-bad hidden><b><T t={S.bad} /></b></p><p class="you" role="alert" data-photo hidden><b><T t={S.scan} /></b></p></div>
+      <div class="xsheet pic" aria-hidden="true"><i></i><i></i><i class="h"></i><i></i><i></i><i class="h"></i><i></i><i></i><u></u></div></div>
+    <p class="bignum" aria-live="polite" data-prog hidden><T t={S.reading} /> <span data-pn></span></p>
+    <div data-out hidden tabindex="-1"><h2><span data-n></span>/{RULES.length} <T t={S.got} /></h2><p class="small"><T t={S.warn} /></p>
+      <div class="row noprint"><a class="btn main" data-send href="https://wa.me/" target="_blank" rel="noopener"><T t={S.send} /></a><button type="button" data-print><span><T t={S.print} /></span></button></div>
+      <ul class="traps">{items.map((x, i) => <li data-id={x.id} hidden><Thumb v={x.v} k={`x${i}`} mood="bad" /><div><h3><T t={x.n} /></h3>
+        <blockquote lang="en"><span class="pg"><T t={S.page} /> <b data-pg></b></span><span data-line></span></blockquote>
+        <p><b><T t={S.ours} />:</b> <T t={x.line} /></p><p class="askline"><b><T t={UI.ask} />:</b> <span class="qq"><T t={x.ask} /></span></p><p class="noprint"><a href={url(x.go)}><T t={UI.learn} />: <T t={x.n} /></a></p></div></li>)}</ul>
+      <div data-missing><h2><T t={S.miss} /></h2><p style="margin-top:8px"><T t={S.missSub} /></p><ul class="asks">{items.map((x) => <li data-id={x.id} hidden style="padding:12px 0"><h3><T t={x.n} /></h3><p class="qq"><T t={x.ask} /></p></li>)}</ul></div></div>
+  </div></section>
+  <script>
+    import workerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
+    import { isScanned, scan } from '../../lib/xray';
+    import { SAMPLE } from '../../data/pages/xray';
+    import { getPref } from '../../lib/prefs';
+    const box = document.getElementById('xray')!; const $ = <E extends HTMLElement = HTMLElement>(s: string, r: ParentNode = box) => r.querySelector<E>(s)!; const $$ = (s: string) => [...box.querySelectorAll<HTMLElement>(s)];
+    let run = 0, tellPw: ((p: string) => void) | null = null;
+    const only = (s: string | null) => ['[data-pw]', '[data-bad]', '[data-photo]', '[data-prog]', '[data-out]'].forEach((k) => { $(k).hidden = k !== s; });
+    const show = (pages: string[]) => {
+      if (isScanned(pages)) return only('[data-photo]');
+      const hits = new Map(scan(pages).map((f) => [f.id, f])); only('[data-out]'); $('[data-n]').textContent = String(hits.size);
+      $$('.traps>li').forEach((l) => { const f = hits.get(l.dataset.id!); l.hidden = !f; if (f) { $('[data-pg]', l).textContent = String(f.page); $('[data-line]', l).textContent = f.line; } });
+      $$('.asks>li').forEach((l) => { l.hidden = hits.has(l.dataset.id!); }); $('[data-missing]').hidden = $$('.asks>li').every((l) => l.hidden); $('[data-out]').focus();
+    };
+    const read = async (file: File) => {
+      const me = ++run; tellPw = null; only('[data-prog]'); $('[data-pn]').textContent = '1';
+      try {
+        const lib = await import('pdfjs-dist/legacy/build/pdf.min.mjs'); lib.GlobalWorkerOptions.workerSrc = workerUrl;
+        const task = lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), verbosity: 0 });
+        task.onPassword = (give: (p: string) => void, why: number) => { if (me !== run) return; tellPw = give; only('[data-pw]'); $('[data-pwbad]').hidden = why !== lib.PasswordResponses.INCORRECT_PASSWORD; $<HTMLInputElement>('[data-pwv]').value = ''; $('[data-pwv]').focus(); };
+        const doc = await task.promise; const pages: string[] = []; only('[data-prog]');
+        for (let i = 1; i <= doc.numPages; i++) { if (me !== run) return void task.destroy(); $('[data-pn]').textContent = `${i}/${doc.numPages}`; const p = await doc.getPage(i); const c = await p.getTextContent(); pages.push(c.items.map((x) => ('str' in x ? x.str + (x.hasEOL ? '\n' : '') : '')).join('')); p.cleanup(); }
+        await task.destroy(); if (me === run) show(pages);
+      } catch { if (me === run) only('[data-bad]'); }
+    };
+    $('[data-file]').addEventListener('change', (e) => { const i = e.target as HTMLInputElement; const f = i.files?.[0]; if (f) void read(f); i.value = ''; });
+    box.addEventListener('dragover', (e) => e.preventDefault()); box.addEventListener('drop', (e) => { e.preventDefault(); const f = e.dataTransfer?.files[0]; if (f) void read(f); });
+    $('[data-pw]').addEventListener('submit', (e) => { e.preventDefault(); const g = tellPw; tellPw = null; g?.($<HTMLInputElement>('[data-pwv]').value); });
+    $('[data-sample]').addEventListener('click', () => { run++; show(SAMPLE); }); $('[data-print]').addEventListener('click', () => print());
+    $('[data-send]').addEventListener('click', (e) => { const l = getPref('lang'); const s = (x: Element, c: string) => x.querySelector(`${c} .${l}`)!.textContent!.trim(); (e.currentTarget as HTMLAnchorElement).href = 'https://wa.me/?text=' + encodeURIComponent($$('.traps>li,.asks>li').filter((x) => !x.hidden).map((x, i) => { const p = x.querySelector('[data-pg]'); return `${i + 1}. *${s(x, 'h3')}*${p ? ` (page ${p.textContent})` : ''}\n${s(x, '.qq')}`; }).join('\n\n')); });
+  </script>
+</Base>

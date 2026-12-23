@@ -10,3 +10,6 @@
 - **D8 `css-what` audit warning accepted.** It is inside a build tool (svgo, through Astro) that only reads our own files. The suggested fix would go back 2 Astro versions. Look again when Astro updates.
 - **D9 Videos are made from our own pictures.** `tools/video/make.mjs` films the lesson pictures and `voice.py` adds the free Kokoro voice (Kokoro-82M, Apache-2.0, voice hf_alpha). The model files are not in this repo: get `kokoro.onnx` and `voices.bin` from the kokoro-onnx project, and `pip install kokoro-onnx soundfile`.
 - **D10 Automatic work.** A daily scheduled task does the next open item, a Saturday task writes a short report, and a monthly task checks rules and links.
+- **D11 The X-ray only finds words.** `src/lib/xray.ts` has 16 word rules. It never says whether a policy is good. The PDF reader (pdf.js, Apache-2.0) runs on the device, and a browser test checks that nothing from the file is sent or saved.
+- **D12 Offline copy.** `tools/offline.mjs` writes `sw.js` after each build. A new version replaces the old copy by itself. Videos and link pictures stay online.
+- **D13 Link pictures** are made with `node tools/og.mjs [lesson ids]`. Run it for a new or renamed lesson.
