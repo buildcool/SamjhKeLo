@@ -97,6 +97,8 @@ export const why = (r = 15): string => `<circle r="${r}" fill="${C.sun}"/>${num(
 export const note = (s = '₹', w = 50): string => `<rect x="${-w / 2}" y="-14" width="${w}" height="28" rx="3" fill="#a9dba0"/><circle r="9" fill="#e9f8e4" stroke-width="1.500"/>${num(0, 6, s, 15)}`;
 export const cash = (s: string, w = 78): string => `<rect x="${-w / 2 + 6}" y="-20" width="${w}" height="30" rx="3" fill="#7fc077"/><rect x="${-w / 2}" y="-14" width="${w}" height="30" rx="3" fill="#a9dba0"/>${num(0, 8, s, 17)}`;
 export const tag = (s: string, fill: string = C.sun, w = 78): string => `<path d="M${-w / 2}-15h${w - 14}l14 15-14 15h${-(w - 14)}z" fill="${fill}"/><circle cx="${w / 2 - 14}" r="3" fill="#fff" stroke-width="1.500"/>${num(-6, 6, s, 17, fill === C.red || fill === C.blue ? '#fff' : C.ink)}`;
+/** A price tag with a word that changes with the language. */
+export const flag = (t: T4, fill: string = C.sun, w = 90, size = 17): string => `<path d="M${-w / 2}-16h${w - 14}l14 16-14 16h${-(w - 14)}z" fill="${fill}"/><circle cx="${w / 2 - 13}" r="3" fill="#fff" stroke-width="1.500"/>${word(-6, 6, t, size, fill === C.red || fill === C.blue ? '#fff' : C.ink)}`;
 const brolly = '<path d="M-13 1c2-17 24-17 26 0-4-4-9-4-13 0-4-4-9-4-13 0z" fill="#ffd02e" stroke-width="1.500"/><path d="M0-1v12q0 4-4 3" fill="none" stroke="#fff" stroke-width="2"/>';
 export const cover = (): string => `<rect x="-38" y="-25" width="76" height="50" rx="6" fill="${C.blue}"/><g transform="translate(-19 0)">${brolly}</g><path d="M2-9h27M2 2h27M2 13h16" stroke="#fff" stroke-width="4"/>`;
 export const idcard = (): string => `<rect x="-38" y="-25" width="76" height="50" rx="6" fill="#fff"/><path d="M-38-13v-6q0-6 6-6h64q6 0 6 6v6z" fill="${C.orange}"/><circle cx="-21" cy="1" r="7" fill="#b9784a" stroke-width="1.500"/><path d="M-32 20c0-15 22-15 22 0z" fill="${C.sky}" stroke-width="1.500"/><path d="M0-3h28M0 7h28M0 17h16" stroke="#8f8aa3" stroke-width="4"/>`;
@@ -132,6 +134,14 @@ export const scissors = (): string => `<path d="M-10 12L12-30M10 12L-12-30" stro
 export const drip = (): string => `<path d="M0 62V-52h24M-15 62h30" stroke-width="4" fill="none"/><path d="M24-20v22c0 16-10 20-26 24" fill="none" stroke="${C.blue}"/><path d="M13-46h22v22l-6 6H19l-6-6z" fill="${C.sky}"/>`;
 /** Two sides that do not agree. */
 export const snap = (): string => `<path d="M5-34L-9-6h14L-7 26" fill="none" stroke="${C.red}" stroke-width="7"/>`;
+/** Finished years: full blocks with a number, or empty ones. */
+export const years = (n: number, full = true): string => Array.from({ length: n }, (_, i) => `<g transform="translate(${(i - (n - 1) / 2) * 25} 0)"><rect x="-11" y="-11" width="22" height="22" rx="3" fill="${full ? C.leaf : '#fff'}"${full ? '' : ' stroke-dasharray="4 4"'}/>${full ? num(0, 6, String(i + 1), 16, '#fff') : num(0, 6, '0', 16, C.red)}</g>`).join('');
+/** A rope around two things that are sold together. */
+export const rope = (w = 190): string => `<path d="M${-w / 2} 0h${w}" stroke="${C.ink}" stroke-width="11"/><path d="M${-w / 2} 0h${w}" stroke="#c98a4b" stroke-width="6"/><path d="M0 0c-26-26-40 6 0 0 40 6 26-26 0 0M0 0l-13 22M0 0l13 22" fill="none" stroke="${C.ink}" stroke-width="9"/><path d="M0 0c-26-26-40 6 0 0 40 6 26-26 0 0M0 0l-13 22M0 0l13 22" fill="none" stroke="#c98a4b" stroke-width="4"/>`;
+/** The law: a pair of scales. */
+export const scales = (): string => `<path d="M0-30v52M-16 22h32M-30-20h60" fill="none" stroke="${C.blue}" stroke-width="4"/><path d="M-42 2l12-22 12 22a12 9 0 0 1-24 0zM18 2l12-22 12 22a12 9 0 0 1-24 0z" fill="none" stroke="${C.blue}" stroke-width="3"/>`;
+/** A box in a form, empty or ticked. */
+export const box = (on: boolean, s = 22): string => `<rect x="${-s / 2}" y="${-s / 2}" width="${s}" height="${s}" rx="3" fill="#fff"/>${on ? `<path d="M${-s * 0.3} 0l${s * 0.22} ${s * 0.26} ${s * 0.42}-${s * 0.52}" fill="none" stroke="${C.red}" stroke-width="4"/>` : ''}`;
 /** Prices of five years, one after the other. */
 export const climb = (h: readonly number[], w = 24): string => `${h.map((v, i) => `<rect x="${i * (w + 5)}" y="${-v}" width="${w}" height="${v}" fill="${i === h.length - 1 ? C.red : C.sun}"/>`).join('')}<path d="M-6 0h${h.length * (w + 5) + 6}" stroke-width="4"/>`;
 /** A paper with a list: a tick, a cross or a question mark in front of each line. */

@@ -1,9 +1,11 @@
 import type { Side, T4 } from '../../data/schema';
+import { AGENT } from './agent';
+import { BANK } from './bank';
 import { COMPANY } from './company';
 import { HOSPITAL } from './hospital';
 import { bag, bank, bubble, clinic, govcard, line, mask, phone, room, still, tower } from './parts';
 
-export const SCENES: Record<string, () => string> = { ...HOSPITAL, ...COMPANY };
+export const SCENES: Record<string, () => string> = { ...HOSPITAL, ...COMPANY, ...AGENT, ...BANK };
 /** The whole picture of a trick. With a step it is a still picture, without bubbles if asked. */
 export const picture = (x: { id: string; who: Side; hear: T4; tell: T4 }, step?: 0 | 1 | 2, bubbles = true): string => {
   const draw = () => room(x.who, `${SCENES[x.id]!()}${bubble(x.hear, false)}${bubble(x.tell, true)}`, x.who === 'online' ? line() : '');
