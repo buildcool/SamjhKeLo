@@ -16,7 +16,7 @@ const fine = (path: string, x: T4) => {
   for (const s of x) expect(s, path).not.toMatch(/—|…| {2}|\bbest\b/i);
 };
 /** News pages can name people, so they get no link. These are official papers, laws, orders and studies. */
-const LINKS = ['irdai.gov.in', 'qps.nhsrcindia.org', 'ijme.in', 'f1000research.com', 'taxguru.in', 'pmc.ncbi.nlm.nih.gov', 'sansad.in', 'www.pib.gov.in'];
+const LINKS = ['irdai.gov.in', 'qps.nhsrcindia.org', 'ijme.in', 'f1000research.com', 'taxguru.in', 'pmc.ncbi.nlm.nih.gov', 'sansad.in', 'www.pib.gov.in', 'cag.gov.in'];
 
 describe('tricks and scams', () => {
   it('every trick has its picture, and every picture its trick', () => { expect(Object.keys(SCENES).sort()).toEqual(TRICKS.map((x) => x.id).sort()); expect(new Set(TRICKS.map((x) => x.id)).size).toBe(TRICKS.length); });

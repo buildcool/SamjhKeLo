@@ -1,5 +1,5 @@
 import type { Case, T4, Trick } from '../../data/schema';
-import { andhraEar, freeLook, sixtyMonths } from '../cases';
+import { andhraEar, delhiVisitor, freeLook, sixtyMonths } from '../cases';
 const t = (...x: [string, string, string, string]): T4 => x;
 const who = 'agent', checked = '2026-12-25';
 const signedNo: Case = { id: 'signed-no', kind: 'proved', d: '2026', src: 'Outlook Money', text: t('Chhattisgarh: a life insurance claim of ₹80 lakh was refused, and the state consumer commission agreed. The family said that the agent had known about the illness. But the signed form said "No", and there was no word from the agent in the case.', 'छत्तीसगढ़: ₹80 लाख का जीवन बीमा दावा अस्वीकार हुआ, और राज्य उपभोक्ता आयोग ने इसे सही माना। परिवार ने कहा कि एजेंट को बीमारी का पता था। पर हस्ताक्षर वाले फ़ॉर्म में "नहीं" लिखा था, और मामले में एजेंट का कोई बयान नहीं था।', 'छत्तीसगढ़: ₹80 लाख का लाइफ इंश्योरेंस क्लेम मना हुआ, और राज्य के कंज़्यूमर कोर्ट ने इसे सही माना। घर वालों ने कहा कि एजेंट को बीमारी पता थी। पर साइन वाले फॉर्म में "नहीं" लिखा था, और केस में एजेंट का कोई बयान नहीं था।', 'Chhattisgarh: ₹80 lakh ka life insurance claim mana hua, aur rajya ke consumer court ne ise sahi maana. Ghar walon ne kaha ki agent ko bimari pata thi. Par sign wale form mein "nahi" likha tha, aur case mein agent ka koi bayaan nahi tha.') };
@@ -92,7 +92,7 @@ export default [
       t('Do your parents live alone? Agree on one sentence: "No money at the door. We ask the family first."', 'माता-पिता अकेले रहते हैं? एक वाक्य तय कर लीजिए: "दरवाज़े पर पैसा नहीं। पहले परिवार से पूछेंगे।"', 'मम्मी-पापा अकेले रहते हैं? एक लाइन तय कर लो: "दरवाज़े पर पैसे नहीं। पहले घर वालों से पूछेंगे।"', 'Mummy-papa akele rehte hain? Ek line tay kar lo: "Darwaze par paise nahi. Pehle ghar walon se poochenge."'),
     ],
     cases: [
-      { id: 'delhi-visitor', kind: 'police', d: '2025-03-05', src: 'Business Standard', text: t('Delhi: a visitor "from the insurance company" took ₹95,000 for a renewal from a person of 74. A false policy came on the phone. The police say that more than 5 senior citizens were cheated in this way.', 'दिल्ली: "बीमा कंपनी से" आए एक व्यक्ति ने 74 वर्ष के एक बुज़ुर्ग से नवीनीकरण के नाम पर ₹95,000 लिए। फ़ोन पर झूठी पॉलिसी आई। पुलिस के अनुसार इसी तरह 5 से अधिक वरिष्ठ नागरिक ठगे गए।', 'दिल्ली: "इंश्योरेंस कंपनी से" आए एक बंदे ने 74 साल के एक बुज़ुर्ग से रिन्यूअल के नाम पर ₹95,000 लिए। फोन पर नकली पॉलिसी आई। पुलिस कहती है कि ऐसे ही 5 से ज़्यादा सीनियर सिटिज़न ठगे गए।', 'Delhi: "insurance company se" aaye ek bande ne 74 saal ke ek buzurg se renewal ke naam par ₹95,000 liye. Phone par nakli policy aayi. Police kehti hai ki aise hi 5 se zyada senior citizen thage gaye.') },
+      delhiVisitor,
     ],
   },
 ] satisfies Trick[];

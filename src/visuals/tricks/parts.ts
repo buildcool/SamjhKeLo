@@ -70,6 +70,7 @@ export const L = {
   caller: { top: '#6b5b95', low: '#2f2747', skin: '#d3a070', add: '<path d="M-20-106a20 20 0 0 1 40 0" fill="none" stroke-width="4"/><rect x="-25" y="-112" width="10" height="16" rx="4" fill="#1e1a33"/><path d="M-20-97c2 14 10 16 20 13" fill="none"/>' },
   camp: { top: C.orange, low: '#5a4632', add: '<path d="M0-76v20M-10-66h20" stroke="#fff" stroke-width="7"/>' },
   helper: { top: '#a7a1b8', low: '#4b4659', skin: '#8a5632', add: '<path d="M-20-107c0-20 40-20 40 0zM12-108h18" fill="#3f6fb5"/>' },
+  police: { top: '#c8ae78', low: '#8a7446', skin: '#a9693f', add: '<path d="M-20-108c0-20 40-20 40 0zM8-109h22" fill="#8a7446"/><circle cx="2" cy="-116" r="3" fill="#ffd02e"/><path d="M-18-44h36" stroke="#5a3d1e" stroke-width="5"/>' },
   woman: { top: '#ff7a1a', long: true }, man: { top: C.leaf }, young: { top: '#ffd02e', low: '#3f6fb5', skin: '#a9693f' }, mother: { top: '#c05a9e', long: true, skin: '#a9693f' },
   granny: { top: '#9b7fd1', long: true, hair: '#dcd9e4', skin: '#d3a070', add: specs }, grandpa: { top: '#7fb7be', hair: '#dcd9e4', add: specs },
 } satisfies Record<string, Look>;
@@ -138,6 +139,12 @@ export const snap = (): string => `<path d="M5-34L-9-6h14L-7 26" fill="none" str
 export const years = (n: number, full = true): string => Array.from({ length: n }, (_, i) => `<g transform="translate(${(i - (n - 1) / 2) * 25} 0)"><rect x="-11" y="-11" width="22" height="22" rx="3" fill="${full ? C.leaf : '#fff'}"${full ? '' : ' stroke-dasharray="4 4"'}/>${full ? num(0, 6, String(i + 1), 16, '#fff') : num(0, 6, '0', 16, C.red)}</g>`).join('');
 /** A rope around two things that are sold together. */
 export const rope = (w = 190): string => `<path d="M${-w / 2} 0h${w}" stroke="${C.ink}" stroke-width="11"/><path d="M${-w / 2} 0h${w}" stroke="#c98a4b" stroke-width="6"/><path d="M0 0c-26-26-40 6 0 0 40 6 26-26 0 0M0 0l-13 22M0 0l13 22" fill="none" stroke="${C.ink}" stroke-width="9"/><path d="M0 0c-26-26-40 6 0 0 40 6 26-26 0 0M0 0l-13 22M0 0l13 22" fill="none" stroke="#c98a4b" stroke-width="4"/>`;
+/** A phone call: green = it rings, red = you end it. */
+export const ring = (fill: string = C.leaf, r = 19): string => `<circle r="${r}" fill="${fill}"/><path d="M-8-9c-5 3-4 9 2 14s11 7 14 2l-6-5-3 3c-3-1-6-4-7-7l3-2z" fill="#fff" stroke="none" transform="${fill === C.red ? 'rotate(135) ' : ''}scale(${r / 17})"/>`;
+/** A fishing hook on a line. */
+export const hook = (): string => `<path d="M0-44v50c0 20 30 20 30 0l-9 7" fill="none" stroke="${C.ink}" stroke-width="5"/>`;
+/** The names on a family card. odd = one of them is a stranger. */
+export const names = (odd: boolean): string => paper(118, 124, [0, 1, 2].map((i) => { const x = odd && i === 2; return `<g transform="translate(-36 ${-34 + i * 36})"><circle r="11" fill="${x ? '#ffd9d9' : '#d59a68'}"/>${x ? num(0, 6, '?', 17, C.red) : '<path d="M-10-3c2-11 18-11 20 0-6-5-14-5-20 0z" fill="#241a2e" stroke-width="1"/><path d="M-4 4c3 3 5 3 8 0" fill="none" stroke-width="1.800"/>'}</g><path d="M-14 ${-34 + i * 36}h${x ? 52 : 58 - i * 8}" stroke="${x ? C.red : '#bdb8cc'}" stroke-width="5"/>`; }).join(''));
 /** The law: a pair of scales. */
 export const scales = (): string => `<path d="M0-30v52M-16 22h32M-30-20h60" fill="none" stroke="${C.blue}" stroke-width="4"/><path d="M-42 2l12-22 12 22a12 9 0 0 1-24 0zM18 2l12-22 12 22a12 9 0 0 1-24 0z" fill="none" stroke="${C.blue}" stroke-width="3"/>`;
 /** A box in a form, empty or ticked. */

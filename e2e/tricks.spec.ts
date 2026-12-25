@@ -40,7 +40,7 @@ test('the story moves one step at a time, and Watch again starts from the beginn
 
 test('groups can be opened by link, and the tricks I know are counted', async ({ page }) => {
   await page.goto('safe/tricks/'); const n = await page.locator('.chats>li:visible').count(); expect(n).toBe(IDS.length);
-  await page.locator('[data-g=hospital]').click(); await expect(page.locator('.chats>li:visible')).toHaveCount(10); await expect(page).toHaveURL(/#hospital$/);
+  await page.locator('[data-g=hospital]').click(); await expect(page.locator('.chats>li:visible')).toHaveCount(11); await expect(page).toHaveURL(/#hospital$/);
   await page.goto('safe/tricks/pay-twice/'); await page.locator('.tick').click(); await page.locator('.from a').click();
   await expect(page.locator('[data-g=hospital]')).toHaveAttribute('aria-pressed', 'true'); await expect(page.locator('[data-known]')).toHaveText(`1/${n}`); await expect(page.locator('.chats .done')).toHaveCount(1);
 });

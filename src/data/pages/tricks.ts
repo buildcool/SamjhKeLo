@@ -18,7 +18,7 @@ export const TR = {
 export const SIDE_NAME: Record<Side, T4> = {
   hospital: t('Hospital', 'अस्पताल', 'हॉस्पिटल', 'Hospital'), company: t('Insurance company', 'बीमा कंपनी', 'इंश्योरेंस कंपनी', 'Insurance company'), agent: t('Agent', 'एजेंट', 'एजेंट', 'Agent'),
   bank: t('Bank or lender', 'बैंक या ऋण देने वाला', 'बैंक या लोन वाले', 'Bank ya loan wale'), online: t('Phone and internet', 'फ़ोन और इंटरनेट', 'फोन और इंटरनेट', 'Phone aur internet'),
-  card: t('Government card', 'सरकारी कार्ड', 'सरकारी कार्ड', 'Sarkari card'), stranger: t('Stranger with an offer', 'प्रस्ताव वाला अजनबी', 'ऑफर वाला अजनबी', 'Offer wala ajnabi'),
+  card: t('Government card', 'सरकारी कार्ड', 'सरकारी कार्ड', 'Sarkari card'), stranger: t('Other people', 'दूसरे लोग', 'दूसरे लोग', 'Doosre log'),
 };
 /** n: the label. d: what it means. */
 export const PROOF_NAME: Record<Proof, { n: T4; d: T4 }> = {

@@ -1,5 +1,10 @@
 # Changelog
 
+## 25 December 2026: tricks and scams
+- New in Stay safe: 38 tricks by hospitals, companies, agents, banks, callers, card sellers and other people. Each one shows in 3 pictures what they say, what really happens and what you do, with one sentence to say, signs to notice, real cases with their source, and help if it has already happened.
+- Cases say what kind they are: proved by a court or an office, official report, police case, only claimed, study, rule or closed. No company, hospital or person is named.
+- Words inside pictures now keep their exact size on every screen.
+
 ## 24 December 2026: the locked part has grown
 - 25 real policies of 12 companies in place of 10, with logos and official prices by PIN code, yearly and monthly.
 - "If someone falls ill": choose a story, a policy, a room and a year, and see who pays each bill and why.

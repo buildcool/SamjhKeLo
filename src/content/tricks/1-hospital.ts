@@ -1,5 +1,5 @@
 import type { Case, T4, Trick } from '../../data/schema';
-import { threeHours } from '../cases';
+import { gujaratCamp, mpIcu, threeHours } from '../cases';
 const t = (...x: [string, string, string, string]): T4 => x;
 const who = 'hospital', checked = '2026-12-25';
 const kerala: Case = { id: 'kerala-bill', kind: 'proved', d: '2026-08-19', src: 'Law Trend', text: t('Kerala: a patient was told about ₹40,000. The hospital asked the insurance company for ₹1,30,000, and the signature on that bill was not the patient\'s. The consumer commission ordered ₹79,000 back, ₹25,000 for the trouble and ₹10,000 for costs. The hospital did not come to answer.', 'केरल: रोगी को लगभग ₹40,000 बताए गए थे। अस्पताल ने बीमा कंपनी से ₹1,30,000 माँगे, और उस बिल पर हस्ताक्षर रोगी के नहीं थे। उपभोक्ता आयोग ने ₹79,000 लौटाने, परेशानी के लिए ₹25,000 और ख़र्च के लिए ₹10,000 देने का आदेश दिया। अस्पताल उत्तर देने नहीं आया।', 'केरल: मरीज़ को करीब ₹40,000 बताए थे। हॉस्पिटल ने इंश्योरेंस कंपनी से ₹1,30,000 माँगे, और उस बिल पर साइन मरीज़ के थे ही नहीं। कंज़्यूमर कोर्ट ने कहा: ₹79,000 वापस करो, परेशानी के ₹25,000 और खर्चे के ₹10,000 दो। हॉस्पिटल जवाब देने आया ही नहीं।', 'Kerala: mareez ko kareeb ₹40,000 bataye the. Hospital ne insurance company se ₹1,30,000 maange, aur us bill par sign mareez ke the hi nahi. Consumer court ne kaha: ₹79,000 wapas karo, pareshani ke ₹25,000 aur kharche ke ₹10,000 do. Hospital jawab dene aaya hi nahi.') };
@@ -64,7 +64,7 @@ export default [
       t('Ask every morning: how big is the bill now, and when can we go home?', 'हर सुबह पूछिए: अब तक का बिल कितना है, और घर कब जा सकते हैं?', 'रोज़ सुबह पूछो: अब तक का बिल कितना हुआ, और घर कब जाएँगे?', 'Roz subah poocho: ab tak ka bill kitna hua, aur ghar kab jayenge?'),
       t('If the doctor gives a medical reason, stay. Never go home early only to save money.', 'डॉक्टर इलाज का कारण बताएँ, तो रुकिए। केवल पैसे बचाने के लिए जल्दी घर न जाएँ।', 'डॉक्टर इलाज वाली वजह बताए, तो रुको। सिर्फ पैसे बचाने के लिए जल्दी घर मत जाओ।', 'Doctor ilaaj wali wajah bataye, toh ruko. Sirf paise bachane ke liye jaldi ghar mat jao.'),
     ],
-    cases: [{ id: 'mp-icu', kind: 'official', d: '2023-03', src: 'Deccan Herald', text: t('Madhya Pradesh: a hospital showed 500 patients on the government health card. Officials counted 76. People were in the ICU without need and stayed longer than needed. The hospital was stopped from working under the scheme.', 'मध्य प्रदेश: एक अस्पताल ने सरकारी स्वास्थ्य कार्ड पर 500 रोगी दिखाए। अधिकारियों को 76 मिले। लोग बिना आवश्यकता ICU में थे और आवश्यकता से अधिक दिन रुके थे। अस्पताल को योजना से रोक दिया गया।', 'मध्य प्रदेश: एक हॉस्पिटल ने सरकारी हेल्थ कार्ड पर 500 मरीज़ दिखाए। अफसरों को 76 मिले। लोग बिना ज़रूरत ICU में थे और ज़रूरत से ज़्यादा दिन रुके थे। हॉस्पिटल को स्कीम से रोक दिया गया।', 'Madhya Pradesh: ek hospital ne sarkari health card par 500 mareez dikhaye. Afsaron ko 76 mile. Log bina zaroorat ICU mein the aur zaroorat se zyada din ruke the. Hospital ko scheme se rok diya gaya.') }],
+    cases: [mpIcu],
   },
   {
     id: 'costly-medicine', who, checked, learn: ['fair-charges', 'not-covered'],
@@ -109,7 +109,7 @@ export default [
       t('Read the consent form before you sign. The name of the operation must be on it.', 'सहमति पत्र पढ़कर ही हस्ताक्षर कीजिए। उस पर ऑपरेशन का नाम लिखा होना चाहिए।', 'सहमति वाला फॉर्म पढ़कर ही साइन करो। उस पर ऑपरेशन का नाम लिखा होना चाहिए।', 'Consent form padhkar hi sign karo. Us par operation ka naam likha hona chahiye.'),
     ],
     cases: [
-      { id: 'gujarat-camp', kind: 'police', d: '2024-11', src: 'Live Law', text: t('Gujarat: a free camp in a village checked 89 people. 19 were sent to the hospital, and 7 were told to have a heart procedure on the government card. 2 of them died. Police say that some did not need it. The trial is not finished.', 'गुजरात: एक गाँव के निःशुल्क शिविर में 89 लोगों की जाँच हुई। 19 को अस्पताल भेजा गया, और 7 को सरकारी कार्ड पर हृदय की प्रक्रिया बताई गई। उनमें से 2 की मृत्यु हो गई। पुलिस कहती है कि कुछ को इसकी आवश्यकता नहीं थी। मुक़दमा पूरा नहीं हुआ है।', 'गुजरात: एक गाँव के फ्री कैंप में 89 लोगों का चेकअप हुआ। 19 को हॉस्पिटल भेजा, और 7 को सरकारी कार्ड पर दिल का प्रोसीजर बता दिया। उनमें से 2 की मौत हो गई। पुलिस कहती है कि कुछ को ज़रूरत ही नहीं थी। केस अभी चल रहा है।', 'Gujarat: ek gaon ke free camp mein 89 logon ka check-up hua. 19 ko hospital bheja, aur 7 ko sarkari card par dil ka procedure bata diya. Unmein se 2 ki maut ho gayi. Police kehti hai ki kuch ko zaroorat hi nahi thi. Case abhi chal raha hai.') },
+      gujaratCamp,
       { id: 'court-womb', kind: 'official', d: '2023-04-05', src: 'The Leaflet', text: t('Supreme Court: after complaints from three states that women lost the womb without need under an old government health card, the court told all states to follow the new guidelines and to block hospitals that do this.', 'सर्वोच्च न्यायालय: तीन राज्यों से शिकायत थी कि पुराने सरकारी स्वास्थ्य कार्ड पर महिलाओं का गर्भाशय बिना आवश्यकता निकाला गया। न्यायालय ने सभी राज्यों को नए दिशा-निर्देश मानने और ऐसे अस्पतालों को रोकने को कहा।', 'सुप्रीम कोर्ट: तीन राज्यों से शिकायत थी कि पुराने सरकारी हेल्थ कार्ड पर औरतों की बच्चेदानी बिना ज़रूरत निकाल दी गई। कोर्ट ने सब राज्यों को नई गाइडलाइन मानने और ऐसे हॉस्पिटल को ब्लॉक करने को कहा।', 'Supreme Court: teen states se shikayat thi ki purane sarkari health card par auraton ki bachchedani bina zaroorat nikaal di gayi. Court ne sab states ko nayi guideline maanne aur aise hospital ko block karne ko kaha.') },
     ],
   },
@@ -227,5 +227,25 @@ export default [
       threeHours,
       { id: 'discharge-survey', kind: 'study', d: '2026-03-10', src: 'NewsMeter', text: t('Survey with 18,119 people about the last day in hospital: only 26% could leave within 3 hours. For 22% it took 12 to 48 hours.', 'अस्पताल के अंतिम दिन पर 18,119 लोगों का सर्वेक्षण: केवल 26% लोग 3 घंटे में निकल सके। 22% को 12 से 48 घंटे लगे।', 'हॉस्पिटल के आखिरी दिन पर 18,119 लोगों का सर्वे: सिर्फ 26% लोग 3 घंटे में निकल पाए। 22% को 12 से 48 घंटे लगे।', 'Hospital ke aakhri din par 18,119 logon ka survey: sirf 26% log 3 ghante mein nikal paye. 22% ko 12 se 48 ghante lage.') },
     ],
+  },
+  {
+    id: 'free-camp', who, checked, learn: ['needed-treatment', 'cashless'],
+    name: t('A free check-up that finds "something bad"', 'निःशुल्क जाँच, जिसमें "कुछ गंभीर" निकलता है', 'फ्री चेकअप, जिसमें "कुछ गड़बड़" निकलती है', 'Free checkup, jismein "kuch gadbad" nikalti hai'),
+    hear: t('Free full check-up! Bring your card.', 'पूरी जाँच निःशुल्क! कार्ड साथ लाइए।', 'फुल चेकअप फ्री! कार्ड साथ लाना।', 'Full checkup free! Card saath laana.'),
+    tell: t('Thank you. First I ask my own doctor.', 'धन्यवाद। पहले अपने डॉक्टर से पूछेंगे।', 'थैंक यू। पहले अपने डॉक्टर से पूछेंगे।', 'Thank you. Pehle apne doctor se poochenge.'),
+    steps: [
+      t('A camp checks people for free. Many camps are a real help, and a check-up is a good idea.', 'एक शिविर में लोगों की निःशुल्क जाँच होती है। कई शिविर सचमुच मदद करते हैं, और जाँच कराना अच्छी बात है।', 'एक कैंप में लोगों का फ्री चेकअप होता है। कई कैंप सच में मदद करते हैं, और चेकअप कराना अच्छी बात है।', 'Ek camp mein logon ka free checkup hota hai. Kai camp sach mein madad karte hain, aur checkup karana achhi baat hai.'),
+      t('But some use it to find people with a card or a policy. The report sounds dangerous, and you should start in their hospital today.', 'पर कुछ इससे कार्ड या पॉलिसी वाले लोग खोजते हैं। रिपोर्ट डरावनी लगती है, और इलाज आज ही उनके अस्पताल में शुरू करना है।', 'पर कुछ इससे कार्ड या पॉलिसी वाले लोग ढूँढते हैं। रिपोर्ट डरावनी लगती है, और इलाज आज ही उनके हॉस्पिटल में शुरू करना है।', 'Par kuch isse card ya policy wale log dhoondhte hain. Report daraavni lagti hai, aur ilaaj aaj hi unke hospital mein shuru karna hai.'),
+      t('Take the report with you and show it to a doctor who earns nothing from the treatment. Strong chest pain, hard breathing or one side of the body suddenly weak? Then do not wait. Go to the nearest hospital.', 'रिपोर्ट साथ ले जाइए और ऐसे डॉक्टर को दिखाइए, जिन्हें इलाज से कोई कमाई नहीं। सीने में तेज़ दर्द, साँस में कठिनाई या शरीर का एक भाग अचानक कमज़ोर? तब न रुकिए। पास के अस्पताल जाइए।', 'रिपोर्ट साथ ले जाओ और ऐसे डॉक्टर को दिखाओ, जिनको इलाज से कोई कमाई नहीं। सीने में तेज़ दर्द, साँस लेने में दिक्कत या शरीर का एक हिस्सा अचानक कमज़ोर? तब मत रुको। पास के हॉस्पिटल जाओ।', 'Report saath le jao aur aise doctor ko dikhao, jinko ilaaj se koi kamai nahi. Seene mein tez dard, saans lene mein dikkat ya shareer ka ek hissa achaanak kamzor? Tab mat ruko. Paas ke hospital jao.'),
+    ],
+    signs: [
+      t('They ask about your card before they ask how you feel.', 'आपका हाल पूछने से पहले वे कार्ड के बारे में पूछते हैं।', 'आपका हाल पूछने से पहले वो कार्ड के बारे में पूछते हैं।', 'Aapka haal poochne se pehle woh card ke baare mein poochte hain.'),
+      t('The same hospital checks you, finds the illness and wants to start today.', 'वही अस्पताल जाँच करता है, बीमारी बताता है और आज ही इलाज शुरू करना चाहता है।', 'वही हॉस्पिटल चेक करता है, बीमारी बताता है और आज ही इलाज शुरू करना चाहता है।', 'Wahi hospital check karta hai, bimari batata hai aur aaj hi ilaaj shuru karna chahta hai.'),
+    ],
+    safe: [
+      t('Your own policy may already have a free check-up. Look for "health check-up" in your paper.', 'आपकी अपनी पॉलिसी में पहले से निःशुल्क जाँच हो सकती है। काग़ज़ में "health check-up" खोजिए।', 'आपकी अपनी पॉलिसी में पहले से फ्री चेकअप हो सकता है। पेपर में "health check-up" ढूँढो।', 'Aapki apni policy mein pehle se free checkup ho sakta hai. Paper mein "health check-up" dhoondho.'),
+      t('Take all reports and your card home with you. Nobody needs to keep them.', 'सभी रिपोर्ट और अपना कार्ड साथ घर ले आइए। उन्हें रखने की किसी को ज़रूरत नहीं।', 'सारी रिपोर्ट और अपना कार्ड साथ घर ले आओ। उनको रखने की किसी को ज़रूरत नहीं।', 'Saari report aur apna card saath ghar le aao. Unko rakhne ki kisi ko zaroorat nahi.'),
+    ],
+    cases: [gujaratCamp],
   },
 ] satisfies Trick[];

@@ -1,10 +1,15 @@
 import type { T4 } from '../../data/schema';
 import { C } from '../kit';
-import { L, at, bag, bed, bill, cash, clinic, clock, cover, cross, day, gate, go, heart, jab, k, lab, lens, lock, med, moon, num, paper, pen, phone, rows, seal, signed, sunny, tag, them, third, tick, tower, why, word, you } from './parts';
+import { L, at, bag, bed, bill, cash, clinic, clock, cover, cross, day, gate, go, govcard, heart, jab, k, lab, lens, lock, med, moon, num, paper, pen, phone, rows, seal, signed, sunny, tag, tent, them, third, tick, tower, why, word, you } from './parts';
 const t = (...x: [string, string, string, string]): T4 => x;
 const WHY = t('Why?', 'क्यों?', 'क्यों?', 'Kyun?');
 
 export const HOSPITAL: Record<string, () => string> = {
+  'free-camp': () => `${at('0', 262, 186, `<g transform="scale(1.05)">${tent()}</g>`)}${them(L.camp, { face: ['smile', 'sly', 'flat'], arm: [60, 80, 0] })}
+${at('1', 216, 104, `${paper(96, 116, `${k(0, -16, heart(false))}${rows(64, 26, 40)}`)}${k(42, -50, `<circle r="17" fill="${C.red}"/>${num(0, 9, '!', 26, '#fff')}`)}`)}${at('1', 284, 104, go(30, C.red))}${at('1', 344, 98, clinic())}${at('1', 262, 204, govcard())}
+${third(238, L.doctor, { at: [0, 0, 1], face: 'smile', arm: [0, 0, 60] })}${at('2', 322, 186, `${paper(82, 100, `${k(0, -14, heart(true), [0, 0, 0.85])}${rows(52, 22, 34)}`)}${k(38, -44, tick(13))}`)}
+${you(L.grandpa, { face: ['smile', 'sad', 'talk'], arm: [0, 0, 60] })}`,
+
   'bill-grows': () => `${them(L.desk, { face: ['smile', 'sly', 'flat'], arm: [70, 60, 0] })}
 ${at('1', 262, 128, bill(112, 212, [['₹40,000', 'old'], ['₹1,30,000', 'big']]))}
 ${at('2', 262, 186, `${paper(108, 118, `${num(0, 4, '₹40,000', 21)}${rows(76, -34, 26, 40)}`)}${k(50, 48, tick(17))}`)}
