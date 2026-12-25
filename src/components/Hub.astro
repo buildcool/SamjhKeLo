@@ -1,11 +1,13 @@
 ---
+import Strip from './Strip.astro';
 import T from './T.astro';
 import type { Tool } from '../data/pages/hub';
+import { TRICKS } from '../data/tricks';
 import { VISUALS } from '../visuals';
 import { url } from '../lib/url';
 interface Props { list: Tool[]; h?: 'h2' | 'h3' }
 const { list, h: H = 'h2' } = Astro.props;
 ---
 <ul class="words big">{list.map((x) => <li><a href={url(x.href)}>
-  <span class="thumb"><svg class="scene" viewBox="0 0 520 270" aria-hidden="true" data-thumb={x.visual} data-mood="ok"><g set:html={VISUALS[x.visual]!.scene.replace(/(id="|url\(#)([a-z]+\d?)/g, '$1h-$2')} /></svg></span>
+  <span class="thumb">{x.trick ? <Strip x={TRICKS.find((k) => k.id === x.trick)!} step={1} /> : <svg class="scene" viewBox="0 0 520 270" aria-hidden="true" data-thumb={x.visual} data-mood="ok"><g set:html={VISUALS[x.visual]!.scene.replace(/(id="|url\(#)([a-z]+\d?)/g, '$1h-$2')} /></svg>}</span>
   <H class="wt"><T t={x.n} /></H><p><T t={x.d} /></p></a></li>)}</ul>

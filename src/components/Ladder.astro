@@ -1,0 +1,6 @@
+---
+import T from './T.astro';
+import type { Help } from '../data/pages/tricks';
+interface Props { list: readonly Help[] }
+---
+<ol class="ladder">{Astro.props.list.map((x) => <li><h3><T t={x.n} /></h3><p><T t={x.d} /></p>{(x.tel || x.href) && <p class="act2">{x.tel && <a class="btn" href={`tel:${x.tel}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2z" /></svg>{x.tel}</a>}{x.href && <a href={x.href} target="_blank" rel="noopener">{x.site}</a>}</p>}</li>)}</ol>

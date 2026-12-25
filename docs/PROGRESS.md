@@ -45,8 +45,8 @@ Take the first open item. Tick it when it is tested and pushed.
 - [x] Send a lesson as one picture, and link previews with a picture
 
 ## Step 7: tricks, scams and health check-ups (owner's request of 25 December 2026)
-- [ ] Research with sources (kept in the private repo, `docs/SCAMS-RESEARCH.md`, because it has names)
-- [ ] Section "Tricks and scams" under Stay safe: hospital, company, agent, bank, caller, scheme, gang. No names. 4 styles, pictures that show the trick
+- [x] Research with sources (kept in the private repo, `docs/SCAMS-RESEARCH.md`, because it has names)
+- [ ] Section "Tricks and scams" under Stay safe (done: 10 hospital tricks; next: company, agent, bank, phone, card, stranger): hospital, company, agent, bank, caller, scheme, gang. No names. 4 styles, pictures that show the trick
 - [ ] Game "Can you spot the trick?" with marks
 - [ ] First-hour help with official numbers, and a safety card to save or send
 - [ ] New lesson: health check-up

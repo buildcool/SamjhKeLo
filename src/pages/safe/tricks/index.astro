@@ -1,0 +1,23 @@
+---
+import Base from '../../../layouts/Base.astro';
+import SideIcon from '../../../components/SideIcon.astro';
+import Strip from '../../../components/Strip.astro';
+import T from '../../../components/T.astro';
+import { PROOF_NAME, SIDE_NAME, TR as S } from '../../../data/pages/tricks';
+import { PROOFS, SIDES } from '../../../data/schema';
+import { TRICKS } from '../../../data/tricks';
+import { url } from '../../../lib/url';
+const sides = SIDES.map((s) => ({ s, n: TRICKS.filter((x) => x.who === s).length })).filter((x) => x.n);
+---
+<Base title="Health insurance tricks and scams in India: how to stay safe | SamjhKeLo" desc="What hospitals, companies, agents, banks and callers may say, what really happens, and what you can answer. With real cases." tab="safe" pic="tricks">
+  <section class="band"><div class="in" id="tricks">
+    <div class="two"><div><h1><T t={S.h} /></h1><p style="margin-top:10px"><T t={S.sub} /></p></div><div><p class="say fair"><T t={S.fair} /></p></div></div>
+    <h2 id="tw"><T t={S.who} /></h2>
+    <div class="sides" role="group" aria-labelledby="tw"><button type="button" data-g="" aria-pressed="true"><b>{TRICKS.length}</b><span><T t={S.all} /></span></button>{sides.map(({ s, n }) => <button type="button" data-g={s} aria-pressed="false"><SideIcon s={s} /><span><T t={SIDE_NAME[s]} /> ({n})</span></button>)}</div>
+    <div class="row act"><h2 style="margin-inline-end:auto"><T t={S.said} /></h2><p class="known" aria-live="polite"><b data-known>0/{TRICKS.length}</b> <T t={S.score} /></p></div>
+    <ul class="chats">{TRICKS.map((x) => <li data-id={x.id} data-in={x.who}><a href={url(`safe/tricks/${x.id}/`)}><Strip x={x} step={0} small /><span class="bub"><T t={x.hear} /></span><h3><T t={x.name} /></h3></a></li>)}</ul>
+    <details class="kinds"><summary><T t={S.kinds} /></summary><dl>{PROOFS.map((k) => <><dt><span class={`chip k-${k}`}><T t={PROOF_NAME[k].n} /></span></dt><dd><T t={PROOF_NAME[k].d} /></dd></>)}</dl></details>
+    <p class="small"><T t={S.noNames} /></p>
+  </div></section>
+  <script>import '../../../lib/tricks';</script>
+</Base>

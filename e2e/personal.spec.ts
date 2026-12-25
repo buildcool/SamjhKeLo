@@ -45,5 +45,5 @@ test.describe('offline', () => {
   });
 });
 test('every page has a link picture that exists', async ({ page, request }) => {
-  for (const p of ['', 'learn/tax/', 'safe/claim/']) { await page.goto(p); const u = new URL((await page.locator('meta[property="og:image"]').getAttribute('content'))!); expect((await request.get(u.pathname)).status(), p).toBe(200); }
+  for (const p of ['', 'learn/tax/', 'safe/claim/', 'safe/tricks/', 'safe/tricks/bill-grows/']) { await page.goto(p); const u = new URL((await page.locator('meta[property="og:image"]').getAttribute('content'))!); expect((await request.get(u.pathname)).status(), p).toBe(200); }
 });

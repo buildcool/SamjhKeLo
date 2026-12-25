@@ -1,0 +1,8 @@
+---
+import type { Trick } from '../data/schema';
+import { picture } from '../visuals/tricks';
+/** step: one still picture. small: only the speaker and the thing in the middle, for a card. */
+interface Props { x: Trick; step?: 0 | 1 | 2; small?: boolean }
+const { x, step, small = false } = Astro.props;
+---
+<svg class="scene strip" viewBox={small ? '60 104 320 166' : '0 0 520 270'} aria-hidden="true" data-step={step === undefined ? '0' : undefined}><g set:html={picture(x, step, !small)} /></svg>

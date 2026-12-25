@@ -1,0 +1,44 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Aloud from '../../../components/Aloud.astro';
+import Ladder from '../../../components/Ladder.astro';
+import SideIcon from '../../../components/SideIcon.astro';
+import Strip from '../../../components/Strip.astro';
+import T from '../../../components/T.astro';
+import { HELP, PROOF_NAME, SIDE_NAME, TR as S } from '../../../data/pages/tricks';
+import type { Trick } from '../../../data/schema';
+import { TERMS } from '../../../data/terms';
+import { TRICKS } from '../../../data/tricks';
+import { UI } from '../../../data/ui';
+import { day4, when4 } from '../../../lib/dates';
+import { url } from '../../../lib/url';
+export const getStaticPaths = () => TRICKS.map((x, i) => ({ params: { id: x.id }, props: { x, next: TRICKS[(i + 1) % TRICKS.length]! } }));
+interface Props { x: Trick; next: Trick }
+const { x, next } = Astro.props;
+const steps = [[S.s1, x.hear], [S.s2], [S.s3, x.tell]] as const;
+const words = x.learn.map((id) => TERMS.find((t) => t.id === id)!);
+---
+<Base title={`${x.name[0]}: how to stay safe | SamjhKeLo`} desc={`${x.name[3]}. ${x.steps[1][0]}`} tab="safe" pic={`trick-${x.id}`}>
+  <article data-trick={x.id}>
+    <section class="band"><div class="in two lesson1">
+      <div><p class="from"><a href={url(`safe/tricks/#${x.who}`)}><SideIcon s={x.who} /><span><T t={SIDE_NAME[x.who]} /></span></a></p><h1><T t={x.name} /></h1><Aloud />
+        <div class="askit saybox"><h2><T t={S.say} /></h2><p class="q bub" style="margin:12px 0 0 11px"><T t={x.tell} /></p><div class="row"><a class="btn" data-send href="https://wa.me/" target="_blank" rel="noopener"><T t={UI.share} /></a><button type="button" data-pic><span><T t={UI.picture} /></span></button></div></div></div>
+      <div class="board story" data-story style="margin:0"><Strip x={x} />
+        <div class="seg go3" role="group" aria-label="1, 2, 3">{steps.map(([n], i) => <button type="button" data-to={i} aria-pressed={String(!i)}><b>{i + 1}</b><span><T t={n} /></span></button>)}</div>
+        <div class="tx" aria-live="polite">{steps.map(([n, q], i) => <div data-tx={i} class:list={{ on: !i }}><h2><T t={n} /></h2>{q && <p class="q"><T t={q.map((s) => `"${s}"`) as unknown as typeof x.hear} /></p>}<p><T t={x.steps[i]!} /></p></div>)}</div>
+        <button type="button" class="main" data-next hidden><span data-n0><T t={UI.next} /></span><span data-n1 hidden><T t={S.again} /></span></button></div>
+    </div></section>
+    <section class="band thin"><div class="in two">
+      <div class="stuck"><h2><T t={S.signs} /></h2><ul class="marks no">{x.signs.map((s) => <li><T t={s} /></li>)}</ul></div>
+      <div class="stuck g"><h2><T t={S.safe} /></h2><ul class="marks">{x.safe.map((s) => <li><T t={s} /></li>)}</ul></div>
+      <div><h2><T t={S.words} /></h2><p class="wl">{words.map((w) => <a class="btn" href={url(`learn/${w.id}/`)}><T t={w.name} /></a>)}</p></div>
+    </div></section>
+    <section class="band thin"><div class="in"><h2><T t={S.done} /></h2><Ladder list={HELP[x.who]} /></div></section>
+    <section class="band thin"><div class="in"><h2><T t={S.cases} /></h2>
+      <ul class="cases">{x.cases.map((c) => <li><p class="when"><span class={`chip k-${c.kind}`}><T t={PROOF_NAME[c.kind].n} /></span> <time datetime={c.d}><T t={when4(c.d)} /></time></p><p><T t={c.text} /></p><p class="small"><T t={UI.source} />: {c.url ? <a href={c.url}>{c.src}</a> : c.src}</p></li>)}</ul>
+      <p class="small"><T t={S.noNames} /> <T t={UI.checked} /> <time datetime={x.checked}><T t={day4(x.checked)} /></time>.</p>
+      <div class="row"><label class="tick"><input type="checkbox" data-know /><span><T t={S.know} /></span></label></div>
+      <div class="row"><a class="btn main" href={url(`safe/tricks/${next.id}/`)}><span><T t={S.next} />: <T t={next.name} /></span></a><a class="btn" href={url('safe/tricks/')}><T t={S.back} /></a></div></div></section>
+  </article>
+  <script>import '../../../lib/tricks';</script>
+</Base>

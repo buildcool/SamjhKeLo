@@ -1,8 +1,8 @@
 import type { T4 } from '../schema';
 import { LOCKED } from './locked';
 const t = (...x: [string, string, string, string]): T4 => x;
-/** Pages outside the lessons. visual = the picture on the card. */
-export interface Tool { href: string; visual: string; n: T4; d: T4 }
+/** Pages outside the lessons. visual = the picture on the card. trick = the picture of that trick instead. */
+export interface Tool { href: string; visual: string; trick?: string; n: T4; d: T4 }
 export const TAB = {
   try: t('Try', 'आज़माएँ', 'ट्राई करो', 'Try karo'), choose: t('Choose', 'चुनें', 'चुनो', 'Chuno'), safe: t('Stay safe', 'सुरक्षित रहें', 'सेफ रहो', 'Safe raho'),
 };

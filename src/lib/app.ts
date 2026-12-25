@@ -2,8 +2,7 @@ import { VISUALS } from '../visuals';
 import { spans, type State } from '../visuals/kit';
 import { rs } from './engine';
 import { drawCard, sendPicture } from './card';
-import { pickVoice, pieces, speakable, voiceText } from './speak';
-import type { Lang } from '../data/schema';
+import { aloud } from './aloud';
 import { getMarks, getPref, setMark, setPref, type Pref } from './prefs';
 
 const all = <T extends Element>(q: string, r: ParentNode = document) => [...r.querySelectorAll<T>(q)];
@@ -91,23 +90,9 @@ all<HTMLButtonElement>('[data-card]').forEach((b) => b.addEventListener('click',
   try { await sendPicture(await drawCard(document.querySelector<SVGElement>('.lesson1 .scene')!, { name: s('h1'), line: s('.lesson .lead'), ask: s('.askit .q'), askTitle: s('.askit h2'), site: (location.host + location.pathname).replace(/learn\/.*$/, '') }), `samjhkelo-${b.dataset.card}.jpg`); } finally { b.disabled = false; }
 }));
 
-/* Read the open part of the lesson aloud, with the phone's own voice */
-const aloud = document.querySelector<HTMLElement>('[data-aloud]');
-if (aloud && lesson && 'speechSynthesis' in window) {
-  const syn = speechSynthesis; const btn = aloud.querySelector('button')!; const none = aloud.querySelector<HTMLElement>('[data-novoice]')!; let turn = 0;
-  aloud.hidden = false; syn.getVoices();
-  const face = (on: boolean) => { btn.setAttribute('aria-pressed', String(on)); aloud.querySelector<HTMLElement>('[data-a0]')!.hidden = on; aloud.querySelector<HTMLElement>('[data-a1]')!.hidden = !on; };
-  const stop = () => { turn++; syn.cancel(); face(false); };
-  const text = (l: Lang) => { const parts = all<HTMLElement>(getPref('layout') === 'steps' ? 'section.on' : 'section', lesson); return parts.flatMap((p) => all<HTMLElement>('h1,h2,h3,p,blockquote,legend,.opts button', p)).filter((e) => !e.closest('.viz,.orig,.small,[hidden]') && !e.matches('.small')).map((e) => all<HTMLElement>(`.${l}`, e).map((x) => x.textContent!.trim()).join(' ').replace(/([^.।?!:])$/, '$1.')).filter(Boolean); };
-  btn.addEventListener('click', () => {
-    if (btn.getAttribute('aria-pressed') === 'true') return stop();
-    const l = voiceText(getPref('lang') as Lang), hindi = l !== 'en'; const voice = pickVoice(syn.getVoices(), hindi); none.hidden = !!voice; if (!voice) return;
-    stop(); const me = turn; const list = text(l).flatMap((x) => pieces(speakable(x, hindi))); face(true);
-    const next = (i: number) => { if (me !== turn) return; if (i >= list.length) return face(false); const u = new SpeechSynthesisUtterance(list[i]); u.voice = voice; u.lang = voice.lang; u.rate = getPref('speed') === 'slow' ? 0.75 : 0.95; u.onend = () => next(i + 1); u.onerror = () => { if (me === turn) face(false); }; syn.speak(u); };
-    next(0);
-  });
-  document.addEventListener('skl:pref', stop); addEventListener('pagehide', stop); lesson.addEventListener('skl:go', stop);
-}
+/* Read the open part of the lesson aloud */
+const listen = document.querySelector<HTMLElement>('[data-aloud]');
+if (listen && lesson) lesson.addEventListener('skl:go', aloud(listen, (l) => all<HTMLElement>(getPref('layout') === 'steps' ? 'section.on' : 'section', lesson).flatMap((p) => all<HTMLElement>('h1,h2,h3,p,blockquote,legend,.opts button', p)).filter((e) => !e.closest('.viz,.orig,.small,[hidden]') && !e.matches('.small')).map((e) => ({ s: all<HTMLElement>(`.${l}`, e).map((x) => x.textContent!.trim()).join(' ') })).filter((x) => x.s)));
 
 /* Offline copy */
 if ('serviceWorker' in navigator && import.meta.env.PROD) {

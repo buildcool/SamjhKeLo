@@ -1,0 +1,5 @@
+---
+import T from './T.astro';
+import { UI } from '../data/ui';
+---
+<div class="aloud" data-aloud hidden><button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM15.500 8.500a5 5 0 0 1 0 7M18 6a8.500 8.500 0 0 1 0 12" /></svg><span data-a0><T t={UI.listen} /></span><span data-a1 hidden><T t={UI.hush} /></span></button><p class="small" role="status" data-novoice hidden><T t={UI.noVoice} /></p></div>

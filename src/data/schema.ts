@@ -19,6 +19,29 @@ export interface Term {
   checked: string;
 }
 
+/** Who plays the trick. */
+export const SIDES = ['hospital', 'company', 'agent', 'bank', 'online', 'card', 'stranger'] as const;
+export type Side = (typeof SIDES)[number];
+/**
+ * How sure a case is. proved: a court, commission or authority decided. official: government check, audit or notice. police: arrest or charge, not decided yet.
+ * claimed: somebody says so. study, rule, news: as the word says. closed: looked at, and nothing was proved.
+ */
+export const PROOFS = ['proved', 'official', 'police', 'claimed', 'study', 'rule', 'news', 'closed'] as const;
+export type Proof = (typeof PROOFS)[number];
+/** No names of companies, hospitals or people here. They are in the private repo under the same id. A link only for official papers, laws and studies. */
+export interface Case { id: string; kind: Proof; /** yyyy, yyyy-mm or yyyy-mm-dd */ d: string; text: T4; src: string; url?: string }
+export interface Trick {
+  /** also the key of its picture in src/visuals/tricks */
+  id: string; who: Side; name: T4;
+  /** the two speech bubbles: they say it, you answer */
+  hear: T4; tell: T4;
+  /** 1 how it starts, 2 what really happens, 3 what you do */
+  steps: readonly [T4, T4, T4];
+  signs: readonly T4[]; safe: readonly T4[]; cases: readonly Case[];
+  /** lessons that explain the words */
+  learn: readonly string[]; checked: string;
+}
+
 /**
  * Real papers stay unnamed in public until a lawyer agrees (docs/DECISIONS.md, D4).
  * The names and policy codes are in the owner's private plan page.
