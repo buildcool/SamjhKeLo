@@ -20,7 +20,6 @@ const pair = (a: number, b: number) => [a, b].map((n) => ({ s: rs(n), w: `--w:${
 const [k1, k2] = [pair(40000, 130000), pair(85091, 86170)];
 ---
 <Base title="Real cases: health insurance scams and big scandals in India | SamjhKeLo" desc="From small tricks to big scandals, 2010 until today: what happened, how sure it is, and how to stay safe. Without names, with sources." tab="safe" pic="cases">
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">{SIDES.map((s) => <symbol id={`i-${s}`} viewBox="-54 -54 108 108"><g stroke="#1e1a33" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round" set:html={icon(s)} /></symbol>)}</svg>
   <div id="cases">
   <section class="band"><div class="in">
     <div class="two"><div><h1><T t={S.h} /></h1><p style="margin-top:10px"><T t={S.sub} /></p></div><div><p class="say fair"><T t={S.fair} /></p></div></div>
@@ -35,19 +34,20 @@ const [k1, k2] = [pair(40000, 130000), pair(85091, 86170)];
       <ul class="marks no">{S.q2b.map((x) => <li><T t={x} /></li>)}</ul><p><a class="btn" href={url('safe/tricks/loan-money/')}><span><T t={S.how} />: <T t={name('loan-money')} /></span></a></p></div>
   </div></section>
 
-  <section class="band thin"><div class="in">
+  <section class="band thin"><div class="in" data-caselist>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">{SIDES.map((s) => <symbol id={`i-${s}`} viewBox="-54 -54 108 108"><g stroke="#1e1a33" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round" set:html={icon(s)} /></symbol>)}</svg>
     <h2 id="cw"><T t={S.line} /></h2><p class="sr" id="cwho"><T t={S.who} /></p>
-    <div class="sides" role="group" aria-labelledby="cwho"><button type="button" data-w="big" aria-pressed="true"><b>{bigs}</b><span><T t={S.big} /></span></button><button type="button" data-w="all" aria-pressed="false"><b>{all.length}</b><span><T t={S.all} /></span></button>{SIDES.map((s) => <button type="button" data-w={s} aria-pressed="false"><svg class="side" aria-hidden="true"><use href={`#i-${s}`} /></svg><span><T t={SIDE_NAME[s]} /> ({count(s)})</span></button>)}</div>
+    <div class="sides" role="group" aria-labelledby="cwho"><button type="button" data-w="big" aria-pressed="true"><b>{bigs}</b><span><T t={S.big} /></span></button><button type="button" data-w="all" aria-pressed="false"><b>{all.length}</b><span><T t={S.all} /></span></button>{SIDES.map((s) => <button type="button" data-w={s} aria-pressed="false"><svg class="sic" aria-hidden="true"><use href={`#i-${s}`} /></svg><span><T t={SIDE_NAME[s]} /> ({count(s)})</span></button>)}</div>
     <div class="cfl"><div role="group" aria-labelledby="csure"><p id="csure"><T t={S.sure} /></p><div class="seg">{[S.s0, S.s1, S.s2, S.s3].map((x, i) => <button type="button" data-k={i} aria-pressed={String(!i)}><span>{i > 0 && <i class={`dt n${i}`}></i>}<T t={x} /></span></button>)}</div></div>
       <label><span><T t={S.find} /></span><input type="search" data-q autocomplete="off" /></label></div>
     <p class="small" aria-live="polite"><T t={S.shown} />: <b data-n>{bigs}</b></p>
     <p data-none hidden><T t={S.none} /></p>
     <noscript><style is:inline>.yr[hidden]{display:grid!important}.yr li[hidden]{display:block!important}.cpic[data-pic]{display:none}</style></noscript>
     {years.map((y) => { const list = all.filter((c) => c.d.startsWith(y)); return <section class="yr" hidden={!list.some((c) => c.big)}><h3>{y}</h3><ol>
-      {list.map((c) => <li id={c.id} data-s={c.sides.join(' ')} data-k={SURE[c.kind]} data-big={c.big ? '' : undefined} hidden={!c.big}><details><summary><svg class="side" aria-hidden="true"><use href={`#i-${c.sides[0]}`} /></svg><span class="ct"><T t={c.title} /></span><span class="cm"><span class={`chip k-${c.kind}`}><T t={PROOF_NAME[c.kind].n} /></span></span></summary>
+      {list.map((c) => <li id={c.id} data-s={c.sides.join(' ')} data-k={SURE[c.kind]} data-big={c.big ? '' : undefined} hidden={!c.big}><details><summary><svg class="sic" aria-hidden="true"><use href={`#i-${c.sides[0]}`} /></svg><span class="ct"><T t={c.title} /></span><span class="cm"><span class={`chip k-${c.kind}`}><T t={PROOF_NAME[c.kind].n} /></span></span></summary>
         <div class="cb"><div class="cpic" data-pic={url(`pic/${c.pic}.svg`)}></div><div><p><T t={c.text} /></p><p class="small"><time datetime={c.d}><T t={when4(c.d)} /></time>. <T t={UI.source} />: {c.url ? <a href={c.url}>{c.src}</a> : c.src}</p>
           <p><a class="btn" href={url(c.go.startsWith('learn/') ? `${c.go}/` : `safe/tricks/${c.go}/`)}><span><T t={c.go.startsWith('learn/') ? S.learn : S.how} />: <T t={name(c.go)} /></span></a></p></div></div></details></li>)}</ol></section>; })}
-    <p class="small"><T t={TR.noNames} /> <T t={UI.checked} /> <time datetime={CASES_CHECKED}><T t={day4(CASES_CHECKED)} /></time>.</p>
+    <p class="small"><span data-nonames><T t={TR.noNames} /> </span><T t={UI.checked} /> <time datetime={CASES_CHECKED}><T t={day4(CASES_CHECKED)} /></time>.</p>
   </div></section>
 
   <section class="band thin"><div class="in two won2">
@@ -60,5 +60,11 @@ const [k1, k2] = [pair(40000, 130000), pair(85091, 86170)];
     <h2 style="margin-top:36px"><T t={S.next} /></h2><p class="wl"><a class="btn main" href={url('safe/spot/')}><T t={S.game} /></a><a class="btn" href={url('safe/tricks/')}><T t={S.tricks} /></a><a class="btn" href={url('safe/help/')}><T t={S.help} /></a></p>
   </div></section>
   </div>
-  <script>import '../../lib/cases';</script>
+  <script>
+    import { cases } from '../../lib/cases';
+    const box = document.getElementById('cases')!, { jump } = cases(box), now = () => jump(decodeURIComponent(location.hash.slice(1)));
+    addEventListener('hashchange', now); now();
+    // The same link again: the address does not change, so there is no hashchange.
+    box.addEventListener('click', (e) => { const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); now(); } });
+  </script>
 </Base>

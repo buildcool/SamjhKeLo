@@ -4,7 +4,7 @@
 
 ## The problem (read)
 - 2024-25: ₹1,32,488 crore claimed. 87.5% of claims were paid by number, 71.14% by value. [Outlook Money](https://www.outlookmoney.com/personal-finance/health-insurance-makes-up-645-per-cent-of-insurance-samadhan-complaints-court-cases-take-nearly-three-years)
-- 9 in 10 know about health insurance, 2 in 10 own it. 82% would be more ready to buy if someone explained it. 8 in 10 prefer a person. [Outlook Money](https://www.outlookmoney.com/personal-finance/nine-in-10-know-about-health-insurance-but-only-two-in-10-have-cover-policybazaar-report)
+- 9 in 10 know about health insurance, 2 in 10 own it. 82% would be more ready to buy if someone explained it. 8 in 10 prefer a person. Outlook Money, "Nine in 10 know about health insurance but only two in 10 have cover"
 - 1.35 crore claims were refused from 2021-22 to 2025-26. [Deccan Chronicle](https://www.deccanchronicle.com/nation/health-insurers-rejected-135-cr-claims-between-fy22-26-2016221)
 - Official reasons for refusal: terms not met, cover used up, facts not told or wrong, not medically necessary. For part payment: sub-limits, co-pay, deductible, room rent, non-medical items. [Cafemutual](https://cafemutual.com/news/insurance/38460-insurance-industry-disposed-off-287-lakh-complaints-in-fy26-through-bima-bharosa)
 - Survey: 32% had the claim fully approved; 26% left hospital within 3 hours of discharge; 7 in 10 saw premiums rise 50 to 200% in 3 years. [NewsMeter](https://newsmeter.in/data-stories/health-insurance-costs-jump-50200-in-3-years-claims-still-a-hassle-localcircles-survey-764342)
