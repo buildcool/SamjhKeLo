@@ -7,7 +7,7 @@ import { when4 } from '../src/lib/dates';
 import { SCENES, icon, picture } from '../src/visuals/tricks';
 
 const deva = /[\u0900-\u097F]/;
-const texts = (v: unknown, path = ''): [string, T4][] => Array.isArray(v) && v.length === 4 && v.every((x) => typeof x === 'string') ? [[path, v as unknown as T4]] : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => texts(x, `${path}.${k}`)) : [];
+const texts = (v: unknown, path = ''): [string, T4][] => Array.isArray(v) && v.length === 4 && v.every((x) => typeof x === 'string') ? [[path, v as unknown as T4]] : v && typeof v === 'object' ? Object.entries(v).filter(([k]) => k !== 'learn').flatMap(([k, x]) => texts(x, `${path}.${k}`)) : [];
 const nums = (s: string) => (s.match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map((x) => x.replace(/,/g, '')).sort().join(' ');
 const fine = (path: string, x: T4) => {
   expect(x.every((s) => s.trim().length > 0), path).toBe(true);
@@ -37,4 +37,8 @@ describe('tricks and scams', () => {
   it('names no company, hospital or person', () => expect(JSON.stringify([TRICKS, PAGE])).not.toMatch(/zuno|sompo|\bergo\b|niva|bupa|\bcare (classic|health|supreme)|hdfc|star health|icici|tata aig|bajaj|acko|digit|aditya|cholamandalam|manipal|fortis|\bmax\b|apollo|medanta|artemis|khyati|kingsway|\bmr\.? [A-Z]|\bdr\.? [A-Z]/i));
   it('every group has a name, an icon and help', () => { for (const s of SIDES) { expect(PAGE.SIDE_NAME[s]).toHaveLength(4); expect(PAGE.HELP[s].length).toBeGreaterThan(2); expect(icon(s)).toContain('<'); } });
 });
+/** Sums that people can see in a picture. The last number is the total. */
+const SUMS: Record<string, number[]> = { 'one-line-bill': [32000, 45000, 18000, 85000, 180000], 'silent-cut': [68000, 32000, 100000] };
+it.each(Object.entries(SUMS))('%s: the numbers in the picture add up', (id, n) => { const p = picture(TRICKS.find((x) => x.id === id)!); for (const v of n) expect(p, `${id}: ${v}`).toContain(`₹${v.toLocaleString('en-IN')}`); expect(n.slice(0, -1).reduce((a, b) => a + b)).toBe(n.at(-1)); });
+it('silent-cut: the two cuts make the missing money', () => { const p = picture(TRICKS.find((x) => x.id === 'silent-cut')!); expect(p).toContain('₹20,000'); expect(p).toContain('₹12,000'); expect(20000 + 12000).toBe(32000); });
 it('dates with only a year or a month', () => { expect(when4('2019')).toEqual(['2019', '2019', '2019', '2019']); expect(when4('2026-02')[0]).toBe('February 2026'); expect(when4('2026-02')[1]).toBe('फ़रवरी 2026'); expect(when4('2026-08-19')[0]).toBe('19 August 2026'); });

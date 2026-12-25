@@ -33,7 +33,7 @@ const words = x.learn.map((id) => TERMS.find((t) => t.id === id)!);
       <div class="stuck g"><h2><T t={S.safe} /></h2><ul class="marks">{x.safe.map((s) => <li><T t={s} /></li>)}</ul></div>
       <div><h2><T t={S.words} /></h2><p class="wl">{words.map((w) => <a class="btn" href={url(`learn/${w.id}/`)}><T t={w.name} /></a>)}</p></div>
     </div></section>
-    <section class="band thin"><div class="in"><h2><T t={S.done} /></h2><Ladder list={HELP[x.who]} /></div></section>
+    <section class="band thin"><div class="in"><h2><T t={S.done} /></h2><Ladder list={HELP[x.help ?? x.who]} /></div></section>
     <section class="band thin"><div class="in"><h2><T t={S.cases} /></h2>
       <ul class="cases">{x.cases.map((c) => <li><p class="when"><span class={`chip k-${c.kind}`}><T t={PROOF_NAME[c.kind].n} /></span> <time datetime={c.d}><T t={when4(c.d)} /></time></p><p><T t={c.text} /></p><p class="small"><T t={UI.source} />: {c.url ? <a href={c.url}>{c.src}</a> : c.src}</p></li>)}</ul>
       <p class="small"><T t={S.noNames} /> <T t={UI.checked} /> <time datetime={x.checked}><T t={day4(x.checked)} /></time>.</p>

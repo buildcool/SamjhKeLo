@@ -40,6 +40,8 @@ export interface Trick {
   signs: readonly T4[]; safe: readonly T4[]; cases: readonly Case[];
   /** lessons that explain the words */
   learn: readonly string[]; checked: string;
+  /** Whose help steps fit, if not those of `who`. */
+  help?: Side;
 }
 
 /**
