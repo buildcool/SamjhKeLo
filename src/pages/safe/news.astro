@@ -5,13 +5,13 @@ import { NEWS, NEWSUI as S } from '../../data/pages/safe';
 import { UI } from '../../data/ui';
 import { day4 } from '../../lib/dates';
 import { url } from '../../lib/url';
-const CHECKED = '2026-12-23';
+const CHECKED = '2026-12-25';
 ---
 <Base title="What changed in health insurance rules | SamjhKeLo" desc="Rule changes with dates, whether they have started, and what each one means for you." tab="safe">
   <section class="band"><div class="in" id="news"><h1><T t={S.h} /></h1><p style="margin-top:10px"><T t={S.sub} /> <T t={UI.checked} /> <time datetime={CHECKED}><T t={day4(CHECKED)} /></time>.</p>
-    <div class="ctl" role="group" aria-labelledby="sh"><div class="t" id="sh"><span><T t={S.show} /></span></div><div class="seg"><button type="button" data-s="" aria-pressed="true"><span><T t={S.all} /></span></button><button type="button" data-s="on" aria-pressed="false"><span><T t={S.on} /></span></button><button type="button" data-s="talk" aria-pressed="false"><span><T t={S.talk} /></span></button></div></div>
+    <div class="ctl" role="group" aria-labelledby="sh"><div class="t" id="sh"><span><T t={S.show} /></span></div><div class="seg"><button type="button" data-s="" aria-pressed="true"><span><T t={S.all} /></span></button><button type="button" data-s="on" aria-pressed="false"><span><T t={S.on} /></span></button><button type="button" data-s="next" aria-pressed="false"><span><T t={S.next} /></span></button><button type="button" data-s="talk" aria-pressed="false"><span><T t={S.talk} /></span></button></div></div>
     <ol class="news">{NEWS.map((x) => <li data-in={x.s}><p class="when"><time datetime={x.d}><T t={day4(x.d)} /></time> <span class={`chip ${x.s}`}><T t={S[x.s]} /></span></p>
-      <h2><T t={x.h} /></h2><p><b><T t={S.me} />:</b> <T t={x.me} /></p><p class="small">{x.go && <><a href={url(x.go)}><T t={S.learn} /></a> &nbsp; </>}<a href={x.url}><T t={S.src} />: {x.src}</a></p></li>)}</ol>
+      <h2><T t={x.h} /></h2><p><b><T t={S.me} />:</b> <T t={x.me} /></p><p class="small">{x.go && <><a href={url(x.go)}><T t={x.go.startsWith('learn/') ? S.learn : S.safe} /></a> &nbsp; </>}<a href={x.url}><T t={S.src} />: {x.src}</a></p></li>)}</ol>
   </div></section>
   <script>
     const box = document.getElementById('news')!; const bs = [...box.querySelectorAll<HTMLElement>('[data-s]')];
