@@ -38,7 +38,7 @@ const [k1, k2] = [pair(40000, 130000), pair(85091, 86170)];
   <section class="band thin"><div class="in">
     <h2 id="cw"><T t={S.line} /></h2><p class="sr" id="cwho"><T t={S.who} /></p>
     <div class="sides" role="group" aria-labelledby="cwho"><button type="button" data-w="big" aria-pressed="true"><b>{bigs}</b><span><T t={S.big} /></span></button><button type="button" data-w="all" aria-pressed="false"><b>{all.length}</b><span><T t={S.all} /></span></button>{SIDES.map((s) => <button type="button" data-w={s} aria-pressed="false"><svg class="side" aria-hidden="true"><use href={`#i-${s}`} /></svg><span><T t={SIDE_NAME[s]} /> ({count(s)})</span></button>)}</div>
-    <div class="cf"><div role="group" aria-labelledby="csure"><p id="csure"><T t={S.sure} /></p><div class="seg">{[S.s0, S.s1, S.s2, S.s3].map((x, i) => <button type="button" data-k={i} aria-pressed={String(!i)}><span>{i > 0 && <i class={`dt n${i}`}></i>}<T t={x} /></span></button>)}</div></div>
+    <div class="cfl"><div role="group" aria-labelledby="csure"><p id="csure"><T t={S.sure} /></p><div class="seg">{[S.s0, S.s1, S.s2, S.s3].map((x, i) => <button type="button" data-k={i} aria-pressed={String(!i)}><span>{i > 0 && <i class={`dt n${i}`}></i>}<T t={x} /></span></button>)}</div></div>
       <label><span><T t={S.find} /></span><input type="search" data-q autocomplete="off" /></label></div>
     <p class="small" aria-live="polite"><T t={S.shown} />: <b data-n>{bigs}</b></p>
     <p data-none hidden><T t={S.none} /></p>

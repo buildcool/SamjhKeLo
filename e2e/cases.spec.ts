@@ -6,7 +6,7 @@ test('the big cases come first, and the choices work together', async ({ page })
   await page.goto('safe/cases/'); await lang(page, 'en'); const n = page.locator('[data-n]');
   const total = await page.locator('.yr li').count(), big = await shown(page); expect(total).toBeGreaterThan(90); expect(big).toBeLessThan(35); await expect(n).toHaveText(String(big));
   await page.locator('[data-w=all]').click(); expect(await shown(page)).toBe(total); await expect(page.locator('[data-w=big]')).toHaveAttribute('aria-pressed', 'false');
-  let sum = 0; for (const k of ['1', '2', '3']) { await page.locator(`.cf [data-k="${k}"]`).click(); sum += await shown(page); } expect(sum).toBe(total); await page.locator('.cf [data-k="0"]').click();
+  let sum = 0; for (const k of ['1', '2', '3']) { await page.locator(`.cfl [data-k="${k}"]`).click(); sum += await shown(page); } expect(sum).toBe(total); await page.locator('.cfl [data-k="0"]').click();
   await page.locator('[data-w=hospital]').click(); const h = await shown(page); await expect(page.locator('[data-w=hospital]')).toContainText(`(${h})`); await expect(n).toHaveText(String(h));
   expect(await page.locator('.yr:visible').evaluateAll((y) => y.filter((x) => !x.querySelector('li:not([hidden])')).length)).toBe(0);
 });

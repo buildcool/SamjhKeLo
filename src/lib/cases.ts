@@ -1,6 +1,6 @@
 const box = document.getElementById('cases')!;
 const all = <T extends HTMLElement = HTMLElement>(q: string, r: ParentNode = box) => [...r.querySelectorAll<T>(q)];
-const items = all('.yr li'), years = all('.yr'), who = all('[data-w]'), sure = all('.cf [data-k]'); const field = box.querySelector<HTMLInputElement>('[data-q]')!;
+const items = all('.yr li'), years = all('.yr'), who = all('[data-w]'), sure = all('.cfl [data-k]'); const field = box.querySelector<HTMLInputElement>('[data-q]')!;
 const words = new Map(items.map((l) => [l, l.textContent!.toLowerCase()]));
 let w = 'big', k = '0';
 const show = () => {
