@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import Strip from '../../components/Strip.astro';
+import T from '../../components/T.astro';
+import { HABITS, HABIT_OF, timeline } from '../../data/cases';
+import { CASES_CHECKED, CS as S, HABIT_TEXT, SIZE, SURE } from '../../data/pages/cases';
+import { PROOF_NAME, SIDE_NAME, TR } from '../../data/pages/tricks';
+import { SIDES, type Side } from '../../data/schema';
+import { TERMS } from '../../data/terms';
+import { TRICKS } from '../../data/tricks';
+import { UI } from '../../data/ui';
+import { day4, when4 } from '../../lib/dates';
+import { url } from '../../lib/url';
+import { face, icon } from '../../visuals/tricks';
+const all = timeline(TRICKS); const years = [...new Set(all.map((c) => c.d.slice(0, 4)))]; const bigs = all.filter((c) => c.big).length;
+const count = (s: Side) => all.filter((c) => c.sides.includes(s)).length;
+const back = all.filter((c) => c.back).sort((a, b) => b.back! - a.back!); const rs = (n: number) => `₹${n.toLocaleString('en-IN')}`;
+const name = (go: string) => (go.startsWith('learn/') ? TERMS.find((x) => x.id === go.slice(6))! : TRICKS.find((x) => x.id === go)!).name;
+const pair = (a: number, b: number) => [a, b].map((n) => ({ s: rs(n), w: `--w:${((n / 130000) * 100).toFixed(1)}%` }));
+const [k1, k2] = [pair(40000, 130000), pair(85091, 86170)];
+---
+<Base title="Real cases: health insurance scams and big scandals in India | SamjhKeLo" desc="From small tricks to big scandals, 2010 until today: what happened, how sure it is, and how to stay safe. Without names, with sources." tab="safe" pic="cases">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">{SIDES.map((s) => <symbol id={`i-${s}`} viewBox="-54 -54 108 108"><g stroke="#1e1a33" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round" set:html={icon(s)} /></symbol>)}</svg>
+  <div id="cases">
+  <section class="band"><div class="in">
+    <div class="two"><div><h1><T t={S.h} /></h1><p style="margin-top:10px"><T t={S.sub} /></p></div><div><p class="say fair"><T t={S.fair} /></p></div></div>
+    <ul class="sz">{SIZE.map((x) => <li><b><T t={x.n} /></b><T t={x.d} /><span class="small">{x.url ? <a href={x.url}>{x.src}</a> : x.src}</span></li>)}</ul>
+  </div></section>
+
+  <section class="band thin"><div class="in two cq">
+    <div class="askit"><h2><T t={S.q1} /></h2><p><T t={S.q1a} /></p>
+      {([[S.k1, S.k1a, S.k1b, k1, 'kerala-bill'], [S.k2, S.k2a, S.k2b, k2, 'karnataka-study']] as const).map(([h, a, b, v, id]) => <figure class="vs"><figcaption><a href={`#${id}`}><T t={h} /></a></figcaption>{[a, b].map((n, i) => <p class={i ? 'on' : undefined}><span><T t={n} /></span><i style={v[i]!.w}></i><b>{v[i]!.s}</b></p>)}</figure>)}
+      <p><T t={S.q1b} /></p></div>
+    <div class="askit"><h2><T t={S.q2} /></h2><p><T t={S.q2a} /></p><div class="cpic"><Strip x={TRICKS.find((x) => x.id === 'loan-money')!} step={1} /></div>
+      <ul class="marks no">{S.q2b.map((x) => <li><T t={x} /></li>)}</ul><p><a class="btn" href={url('safe/tricks/loan-money/')}><span><T t={S.how} />: <T t={name('loan-money')} /></span></a></p></div>
+  </div></section>
+
+  <section class="band thin"><div class="in">
+    <h2 id="cw"><T t={S.line} /></h2><p class="sr" id="cwho"><T t={S.who} /></p>
+    <div class="sides" role="group" aria-labelledby="cwho"><button type="button" data-w="big" aria-pressed="true"><b>{bigs}</b><span><T t={S.big} /></span></button><button type="button" data-w="all" aria-pressed="false"><b>{all.length}</b><span><T t={S.all} /></span></button>{SIDES.map((s) => <button type="button" data-w={s} aria-pressed="false"><svg class="side" aria-hidden="true"><use href={`#i-${s}`} /></svg><span><T t={SIDE_NAME[s]} /> ({count(s)})</span></button>)}</div>
+    <div class="cf"><div role="group" aria-labelledby="csure"><p id="csure"><T t={S.sure} /></p><div class="seg">{[S.s0, S.s1, S.s2, S.s3].map((x, i) => <button type="button" data-k={i} aria-pressed={String(!i)}><span>{i > 0 && <i class={`dt n${i}`}></i>}<T t={x} /></span></button>)}</div></div>
+      <label><span><T t={S.find} /></span><input type="search" data-q autocomplete="off" /></label></div>
+    <p class="small" aria-live="polite"><T t={S.shown} />: <b data-n>{bigs}</b></p>
+    <p data-none hidden><T t={S.none} /></p>
+    <noscript><style is:inline>.yr[hidden]{display:grid!important}.yr li[hidden]{display:block!important}.cpic[data-pic]{display:none}</style></noscript>
+    {years.map((y) => { const list = all.filter((c) => c.d.startsWith(y)); return <section class="yr" hidden={!list.some((c) => c.big)}><h3>{y}</h3><ol>
+      {list.map((c) => <li id={c.id} data-s={c.sides.join(' ')} data-k={SURE[c.kind]} data-big={c.big ? '' : undefined} hidden={!c.big}><details><summary><svg class="side" aria-hidden="true"><use href={`#i-${c.sides[0]}`} /></svg><span class="ct"><T t={c.title} /></span><span class="cm"><span class={`chip k-${c.kind}`}><T t={PROOF_NAME[c.kind].n} /></span></span></summary>
+        <div class="cb"><div class="cpic" data-pic={url(`pic/${c.pic}.svg`)}></div><div><p><T t={c.text} /></p><p class="small"><time datetime={c.d}><T t={when4(c.d)} /></time>. <T t={UI.source} />: {c.url ? <a href={c.url}>{c.src}</a> : c.src}</p>
+          <p><a class="btn" href={url(c.go.startsWith('learn/') ? `${c.go}/` : `safe/tricks/${c.go}/`)}><span><T t={c.go.startsWith('learn/') ? S.learn : S.how} />: <T t={name(c.go)} /></span></a></p></div></div></details></li>)}</ol></section>; })}
+    <p class="small"><T t={TR.noNames} /> <T t={UI.checked} /> <time datetime={CASES_CHECKED}><T t={day4(CASES_CHECKED)} /></time>.</p>
+  </div></section>
+
+  <section class="band thin"><div class="in two won2">
+    <div class="stuck g"><h2><T t={S.backH} /></h2><p><T t={S.backSub} /></p><ol class="won">{back.map((c) => <li><a href={`#${c.id}`}><span class="wn"><T t={c.title} /></span><i style={`--w:${((c.back! / back[0]!.back!) * 100).toFixed(1)}%`}></i><b>{rs(c.back!)}</b></a></li>)}</ol></div>
+    <div class="stuck"><h2><T t={S.lost} /></h2><p><T t={S.lostP} /></p><div class="cpic" style="margin:0 0 14px"><Strip x={TRICKS.find((x) => x.id === 'not-written')!} step={1} /></div><p class="wl"><a class="btn" href="#signed-no"><T t={all.find((c) => c.id === 'signed-no')!.title} /></a><a class="btn" href="#agents-watch"><T t={all.find((c) => c.id === 'agents-watch')!.title} /></a></p></div>
+  </div></section>
+
+  <section class="band thin"><div class="in"><h2><T t={S.habH} /></h2><p><T t={S.habSub} /></p>
+    <ul class="hab">{HABITS.map((h) => <li><svg viewBox="-50 -50 100 100" aria-hidden="true"><g stroke="#1e1a33" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round" set:html={face(HABIT_TEXT[h].pic)} /></svg><div><h3><T t={HABIT_TEXT[h].n} /></h3><p><T t={HABIT_TEXT[h].d} /></p></div><b>{all.filter((c) => HABIT_OF[c.go] === h).length}</b></li>)}</ul>
+    <h2 style="margin-top:36px"><T t={S.next} /></h2><p class="wl"><a class="btn main" href={url('safe/spot/')}><T t={S.game} /></a><a class="btn" href={url('safe/tricks/')}><T t={S.tricks} /></a><a class="btn" href={url('safe/help/')}><T t={S.help} /></a></p>
+  </div></section>
+  </div>
+  <script>import '../../lib/cases';</script>
+</Base>

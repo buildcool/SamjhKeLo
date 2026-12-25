@@ -1,10 +1,14 @@
 import type { T4 } from '../../data/schema';
 import { C } from '../kit';
-import { L, at, bin, cash, cover, cross, day, flag, gift, go, k, lens, mask, num, paper, pen, phone, rows, signed, them, third, tick, tower, word, years, you } from './parts';
+import { L, at, bin, cash, cover, cross, day, flag, gift, go, k, lens, mask, note, num, paper, pen, phone, rows, signed, them, third, tick, tower, why, word, years, you } from './parts';
 const t = (...x: [string, string, string, string]): T4 => x;
 const SUGAR = t('Sugar', 'शुगर', 'शुगर', 'Sugar'), NO = t('No', 'नहीं', 'नहीं', 'Nahi'), YES = t('Yes', 'हाँ', 'हाँ', 'Haan'), FREE = t('FREE', 'मुफ़्त', 'फ्री', 'FREE'), YEARLY = t('Every year', 'हर वर्ष', 'हर साल', 'Har saal'), DAYS = t('days', 'दिन', 'दिन', 'din'), OLD = t('Old', 'पुरानी', 'पुरानी', 'Purani'), NEW = t('New', 'नई', 'नई', 'Nayi');
+const TOP = t('TOP', 'टॉप', 'टॉप', 'TOP'), ROOM = t('Room', 'कमरा', 'रूम', 'Room'), COPAY = t('Co-pay', 'को-पे', 'को-पे', 'Co-pay'), WAIT = t('Waiting', 'प्रतीक्षा', 'वेटिंग', 'Waiting');
 /** A form with one line about sugar. */
 const form = (w: number, h: number, answer = ''): string => paper(w, h, `${rows(w - 32, -h / 2 + 22, -h / 2 + 36)}${word(-w / 4 + 2, 3, SUGAR, 18)}${answer}${rows(w - 32, 24)}`);
+
+/** A list on a phone. The first line is yellow. */
+const ranks = (w: number): string => [0, 1, 2].map((i) => `<g transform="translate(0 ${-30 + i * 34})"><rect x="${-w / 2}" y="-13" width="${w}" height="26" rx="5" fill="${i ? '#fff' : C.sun}"/>${num(-w / 2 + 13, 7, String(i + 1), 18)}<path d="M${-w / 2 + 27} 0h${w - 38}" stroke="#a9a4ba" stroke-width="4"/></g>`).join('');
 
 export const AGENT: Record<string, () => string> = {
   'not-written': () => `${them(L.agent, { face: ['smile', 'smile', 'flat'], arm: [80, 0, 0], at: [1, 0, 1] })}${third(100, L.office, { at: [0, 1, 0], face: 'flat', arm: 80 })}
@@ -18,6 +22,13 @@ ${at('0', 256, 200, `<g transform="scale(1.35)">${gift()}</g>`)}${at('0', 322, 1
 ${['1', '2', '3'].map((n, i) => at('1', 194 + i * 68, 84, day(n)) + at('1', 194 + i * 68, 142, cash('₹', 52))).join('')}${at('1', 262, 200, word(0, 0, YEARLY, 23, C.red))}
 ${at('2', 236, 186, `${paper(108, 118, rows(76, -36, -20, -4, 12, 28))}${k(8, 0, lens(24))}`)}${at('2', 334, 176, `${day('30', C.leaf)}${word(0, 48, DAYS, 17)}`)}
 ${you(L.woman, { face: ['smile', 'wow', 'talk'], arm: [0, 0, 60] })}`,
+
+  'top-list': () => `${them(L.agent, { face: ['smile', 'sly', 'flat'], arm: [80, 60, 0] })}
+${at('0', 262, 182, phone(ranks(74), 92, 150))}${at('0', 322, 122, `<g transform="rotate(8)">${flag(TOP, C.sun, 78, 19)}</g>`)}
+${at('1', 262, 150, phone(ranks(82), 100, 164))}${at('1', 184, 120, `<g transform="rotate(180)">${go(44, C.leaf)}</g>`)}${at('1', 184, 88, note('₹', 46))}
+${[0, 1].map((i) => at('1', 344, 82 + i * 84, `<g transform="scale(.66)">${tower()}</g>${k(20, -26, why(13))}`)).join('')}
+${at('2', 262, 182, paper(128, 138, [ROOM, COPAY, WAIT].map((x, i) => `<g transform="translate(-44 ${-34 + i * 38})">${tick(11)}</g>${word(16, -28 + i * 38, x, 18)}`).join('')))}${at('2', 340, 176, lens(20))}
+${you(L.young, { face: ['smile', 'flat', 'talk'], arm: [60, 0, 60] })}`,
 
   'leave-old': () => `${them(L.agent, { face: ['smile', 'smile', 'flat'], arm: [80, 40, 0] })}
 ${at('0', 212, 190, paper(92, 108, `${word(0, -22, OLD, 18)}${k(0, 6, years(3))}${rows(60, 34)}`))}${at('0', 320, 190, `${paper(92, 108, `${word(0, -22, NEW, 18, C.blue)}${rows(60, 28, 40)}`)}${k(4, 4, flag(t('₹ low', '₹ कम', '₹ कम', '₹ kam'), C.sun, 84, 17))}`)}

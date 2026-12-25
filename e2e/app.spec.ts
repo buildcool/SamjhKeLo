@@ -2,7 +2,7 @@ import { readdirSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 
 const IDS = readdirSync('src/content/terms').map((f) => f.replace(/^\d+-|\.ts$/g, ''));
-const PAGES = ['', 'learn/', 'practice/', 'try/', 'try/bill/', 'try/timeline/', 'choose/', 'choose/save/', 'choose/questions/', 'safe/', 'safe/tricks/', 'safe/xray/', 'safe/traps/', 'safe/claim/', 'safe/news/', 'policies/', ...IDS.map((i) => `learn/${i}/`)];
+const PAGES = ['', 'learn/', 'practice/', 'try/', 'try/bill/', 'try/timeline/', 'choose/', 'choose/save/', 'choose/questions/', 'safe/', 'safe/tricks/', 'safe/cases/', 'safe/xray/', 'safe/traps/', 'safe/claim/', 'safe/news/', 'policies/', ...IDS.map((i) => `learn/${i}/`)];
 const LANGS = ['en', 'hi', 'bolchaal', 'hinglish'];
 const errors = (p: Page) => { const e: string[] = []; p.on('pageerror', (x) => e.push(x.message)); p.on('response', (r) => { if (r.status() >= 400) e.push(`${r.status()} ${r.url()}`); }); return e; };
 const lang = (p: Page, l: string) => p.evaluate((x) => { document.querySelector<HTMLElement>(`[data-pref=lang][data-v=${x}]`)!.click(); }, l);
@@ -24,7 +24,7 @@ for (const path of PAGES) test(`opens cleanly in all 4 styles: /${path}`, async 
 
 test('every link works', async ({ page, request }) => {
   const seen = new Set<string>();
-  for (const p of ['', 'learn/', 'try/bill/', 'try/timeline/', 'practice/', 'safe/', 'safe/tricks/', 'safe/tricks/bill-grows/', 'safe/traps/', 'safe/claim/', 'safe/news/']) { await page.goto(p); for (const h of await page.locator('a[href^="/"]').evaluateAll((a) => a.map((x) => (x as HTMLAnchorElement).href))) seen.add(h); }
+  for (const p of ['', 'learn/', 'try/bill/', 'try/timeline/', 'practice/', 'safe/', 'safe/tricks/', 'safe/tricks/bill-grows/', 'safe/cases/', 'safe/traps/', 'safe/claim/', 'safe/news/']) { await page.goto(p); for (const h of await page.locator('a[href^="/"]').evaluateAll((a) => a.map((x) => (x as HTMLAnchorElement).href))) seen.add(h); }
   for (const h of seen) expect((await request.get(h)).status(), h).toBe(200);
   expect(seen.size).toBeGreaterThan(17);
 });

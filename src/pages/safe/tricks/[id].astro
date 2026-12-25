@@ -5,6 +5,7 @@ import Ladder from '../../../components/Ladder.astro';
 import SideIcon from '../../../components/SideIcon.astro';
 import Strip from '../../../components/Strip.astro';
 import T from '../../../components/T.astro';
+import { CS } from '../../../data/pages/cases';
 import { HP, troubleOf } from '../../../data/pages/help';
 import { HELP, PROOF_NAME, SIDE_NAME, TR as S } from '../../../data/pages/tricks';
 import type { Trick } from '../../../data/schema';
@@ -39,6 +40,7 @@ const words = x.learn.map((id) => TERMS.find((t) => t.id === id)!);
     <section class="band thin"><div class="in"><h2><T t={S.cases} /></h2>
       <ul class="cases">{x.cases.map((c) => <li><p class="when"><span class={`chip k-${c.kind}`}><T t={PROOF_NAME[c.kind].n} /></span> <time datetime={c.d}><T t={when4(c.d)} /></time></p><p><T t={c.text} /></p><p class="small"><T t={UI.source} />: {c.url ? <a href={c.url}>{c.src}</a> : c.src}</p></li>)}</ul>
       <p class="small"><T t={S.noNames} /> <T t={UI.checked} /> <time datetime={x.checked}><T t={day4(x.checked)} /></time>.</p>
+      <p><a class="btn" href={url(`safe/cases/#${x.who}`)}><span><T t={CS.more} />: <T t={SIDE_NAME[x.who]} /></span></a></p>
       <div class="row"><label class="tick"><input type="checkbox" data-know /><span><T t={S.know} /></span></label></div>
       <div class="row"><a class="btn main" href={url(`safe/tricks/${next.id}/`)}><span><T t={S.next} />: <T t={next.name} /></span></a><a class="btn" href={url('safe/tricks/')}><T t={S.back} /></a></div></div></section>
   </article>

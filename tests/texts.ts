@@ -10,4 +10,5 @@ export const fine = (path: string, x: T4) => {
   expect(new Set(x.map(nums)).size, `${path}: numbers differ: ${x.map(nums).join(' | ')}`).toBe(1);
   for (const s of x) expect(s, path).not.toMatch(/—|…| {2}|\bbest\b/i);
 };
-export const NAMES = /zuno|sompo|\bergo\b|niva|bupa|\bcare (classic|health|supreme)|star health|icici|tata aig|bajaj|acko|digit insurance|aditya|cholamandalam|manipal|fortis|\bmax\b|apollo|medanta|artemis|khyati|kingsway|\bmr\.? [A-Z]|\bdr\.? [A-Z]/i;
+/** General brand words. The full list of names that must not be here is checked from outside this public repo. */
+export const NAMES = /zuno|sompo|\bergo\b|niva|bupa|\bcare (classic|health|supreme)|star health|icici|tata aig|bajaj|acko|digit insurance|aditya|cholamandalam|manipal|fortis|\bmax\b|apollo|\bmr\.? [A-Z]|\bdr\.? [A-Z]/i;

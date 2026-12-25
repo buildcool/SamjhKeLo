@@ -26,7 +26,7 @@ describe('tricks and scams', () => {
   });
   it('a case that is used twice is the same everywhere', () => { const m = new Map<string, string>(); for (const c of TRICKS.flatMap((x) => x.cases)) { const s = JSON.stringify(c); expect(m.get(c.id) ?? s, c.id).toBe(s); m.set(c.id, s); } });
   it('page texts are in 4 styles', () => { const all = texts(PAGE); expect(all.length).toBeGreaterThan(60); for (const [p, v] of all) fine(p, v); });
-  it('names no company, hospital or person', () => expect(JSON.stringify([TRICKS, PAGE])).not.toMatch(/zuno|sompo|\bergo\b|niva|bupa|\bcare (classic|health|supreme)|hdfc|star health|icici|tata aig|bajaj|acko|digit|aditya|cholamandalam|manipal|fortis|\bmax\b|apollo|medanta|artemis|khyati|kingsway|\bmr\.? [A-Z]|\bdr\.? [A-Z]/i));
+  it('names no company, hospital or person', () => expect(JSON.stringify([TRICKS, PAGE])).not.toMatch(/zuno|sompo|\bergo\b|niva|bupa|\bcare (classic|health|supreme)|hdfc|star health|icici|tata aig|bajaj|acko|digit|aditya|cholamandalam|manipal|fortis|\bmax\b|apollo|\bmr\.? [A-Z]|\bdr\.? [A-Z]/i));
   it('every group has a name, an icon and help', () => { for (const s of SIDES) { expect(PAGE.SIDE_NAME[s]).toHaveLength(4); expect(PAGE.HELP[s].length).toBeGreaterThan(2); expect(icon(s)).toContain('<'); } });
 });
 /** Sums that people can see in a picture. The last number is the total. */

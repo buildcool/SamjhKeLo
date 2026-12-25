@@ -1,11 +1,12 @@
 # Changelog
 
 ## 25 December 2026: tricks and scams
-- New in Stay safe: 38 tricks by hospitals, companies, agents, banks, callers, card sellers and other people. Each one shows in 3 pictures what they say, what really happens and what you do, with one sentence to say, signs to notice, real cases with their source, and help if it has already happened.
+- New in Stay safe: 39 tricks by hospitals, companies, agents, banks, callers, card sellers and other people. Each one shows in 3 pictures what they say, what really happens and what you do, with one sentence to say, signs to notice, real cases with their source, and help if it has already happened.
 - Cases say what kind they are: proved by a court or an office, official report, police case, only claimed, study, rule or closed. No company, hospital or person is named.
 - Words inside pictures now keep their exact size on every screen.
 - Game "Can you spot the trick?": 10 of 14 messages, calls, bills and letters in each round. Say if it is a trick, then tap the line that shows it.
 - "It has happened. What now?": 5 troubles, each with steps for now, today and this week, numbers to call and a sentence to say. With a safety card for the home.
+- "Real cases": 95 cases from 2010 until today, from small tricks to big scandals. Each one says how sure it is, has a picture, a source and a way to stay safe. With the money that had to go back to people, and 6 habits that help.
 - New lesson "Health check-up": once a year, book it the company's way, a missed one is gone. The question sheet, the Policy X-ray and the tax lesson know it too.
 - Pictures no longer show all their parts for a moment when a page opens.
 

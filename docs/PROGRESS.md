@@ -46,11 +46,11 @@ Take the first open item. Tick it when it is tested and pushed.
 
 ## Step 7: tricks, scams and health check-ups (owner's request of 25 December 2026)
 - [x] Research with sources (kept in the private repo, `docs/SCAMS-RESEARCH.md`, because it has names)
-- [x] Section "Tricks and scams" under Stay safe: 38 tricks in 7 groups (hospital 11, company 8, agent 4, bank 4, phone and internet 5, government card 3, other people 3). No names. 4 styles, a 3-step picture, what to say, signs, real cases with their source, and what to do if it has already happened
+- [x] Section "Tricks and scams" under Stay safe: 39 tricks in 7 groups (hospital 11, company 8, agent 5, bank 4, phone and internet 5, government card 3, other people 3). No names. 4 styles, a 3-step picture, what to say, signs, real cases with their source, and what to do if it has already happened
 - [x] Game "Can you spot the trick?" (`/safe/spot/`): 14 situations, 10 in a round, 20 marks, WhatsApp challenge
 - [x] First-hour help (`/safe/help/`): 5 troubles, steps from "now" to "this week", numbers to tap, a sentence to say. Safety card to save as a picture or print. Linked from each trick
 - [x] New lesson: health check-up (word 47), with video. Also on the question sheet, in the Policy X-ray (17 things now) and in the tax lesson
-- [ ] Big cases timeline without names: what is proved, what is only claimed, what was closed
+- [x] Page with all real cases (`/safe/cases/`): 95 cases from 2010 to 2026 in one line of time, 26 of them big. Choices by side and by "how sure is it", search in all 4 styles, a picture for each case, money that had to go back, 6 habits, and the two questions "Does the bill grow when you have insurance?" and "Can a bank take the money of your claim?". New cases: add them to `src/content/more-cases.ts`, or to a trick and `src/content/case-titles.ts`
 - [ ] Hindi videos for the main tricks
 
 ## Waiting for the owner
