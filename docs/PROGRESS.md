@@ -51,7 +51,8 @@ Take the first open item. Tick it when it is tested and pushed.
 - [x] First-hour help (`/safe/help/`): 5 troubles, steps from "now" to "this week", numbers to tap, a sentence to say. Safety card to save as a picture or print. Linked from each trick
 - [x] New lesson: health check-up (word 47), with video. Also on the question sheet, in the Policy X-ray (17 things now) and in the tax lesson
 - [x] Page with all real cases (`/safe/cases/`): 95 cases from 2010 to 2026 in one line of time, 26 of them big. Choices by side and by "how sure is it", search in all 4 styles, a picture for each case, money that had to go back, 6 habits, and the two questions "Does the bill grow when you have insurance?" and "Can a bank take the money of your claim?". New cases: add them to `src/content/more-cases.ts`, or to a trick and `src/content/case-titles.ts`
-- [ ] Hindi videos for the main tricks
+- [x] Hindi videos with captions for all 39 tricks (a person must still listen to the voice)
+- [x] "What changed": 9 more items, and a mark for rules that start on a later day
 
 ## Waiting for the owner
 - A real person should read the Hindi and bolchaal texts.

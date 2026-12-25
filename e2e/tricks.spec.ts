@@ -59,3 +59,10 @@ test('Listen reads the story and moves the picture along', async ({ page }) => {
   await expect(page.locator('[data-aloud] button')).toHaveAttribute('aria-pressed', 'false'); const said = await page.evaluate(() => (window as unknown as { said: string[] }).said);
   expect(said[0]).toContain('0: "Stay 2 more days.'); expect(said.some((s) => s.startsWith('1: Every extra day'))).toBe(true); expect(said.at(-1)).toMatch(/^2: /);
 });
+test('every trick has a Hindi video with captions', async ({ page }) => {
+  for (const id of IDS) {
+    await page.goto(`safe/tricks/${id}/`); await expect(page.locator('video')).toHaveCount(1);
+    const files = await page.locator('video').evaluate((v: HTMLVideoElement) => [v.poster, ...[...v.querySelectorAll('source,track')].map((x) => (x as HTMLSourceElement).src)]); expect(files).toHaveLength(4);
+    for (const f of files) expect((await page.request.head(f)).status(), f).toBe(200);
+  }
+});

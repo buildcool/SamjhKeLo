@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Aloud from '../../../components/Aloud.astro';
+import Film from '../../../components/Film.astro';
 import Ladder from '../../../components/Ladder.astro';
 import SideIcon from '../../../components/SideIcon.astro';
 import Strip from '../../../components/Strip.astro';
@@ -25,7 +26,7 @@ const words = x.learn.map((id) => TERMS.find((t) => t.id === id)!);
   <article data-trick={x.id}>
     <section class="band"><div class="in two lesson1">
       <div><p class="from"><a href={url(`safe/tricks/#${x.who}`)}><SideIcon s={x.who} /><span><T t={SIDE_NAME[x.who]} /></span></a></p><h1><T t={x.name} /></h1><Aloud />
-        <div class="askit saybox"><h2><T t={S.say} /></h2><p class="q bub" style="margin:12px 0 0 11px"><T t={x.tell} /></p><div class="row"><a class="btn" data-send href="https://wa.me/" target="_blank" rel="noopener"><T t={UI.share} /></a><button type="button" data-pic><span><T t={UI.picture} /></span></button></div></div></div>
+        <div class="askit saybox"><h2><T t={S.say} /></h2><p class="q bub" style="margin:12px 0 0 11px"><T t={x.tell} /></p><div class="row"><a class="btn" data-send href="https://wa.me/" target="_blank" rel="noopener"><T t={UI.share} /></a><button type="button" data-pic><span><T t={UI.picture} /></span></button></div></div><Film id={`trick-${x.id}`} name={x.name[0]} /></div>
       <div class="board story" data-story style="margin:0"><Strip x={x} />
         <div class="seg go3" role="group" aria-label="1, 2, 3">{steps.map(([n], i) => <button type="button" data-to={i} aria-pressed={String(!i)}><b>{i + 1}</b><span><T t={n} /></span></button>)}</div>
         <div class="tx" aria-live="polite">{steps.map(([n, q], i) => <div data-tx={i} class:list={{ on: !i }}><h2><T t={n} /></h2>{q && <p class="q"><T t={q.map((s) => `"${s}"`) as unknown as typeof x.hear} /></p>}<p><T t={x.steps[i]!} /></p></div>)}</div>

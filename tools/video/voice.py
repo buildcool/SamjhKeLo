@@ -11,12 +11,13 @@ def num(n):
         if n >= size: out += [num(n // size), name]; n %= size
     if n or not out: out.append(N[n])
     return " ".join(out)
-LETTERS = {"OPD": "ओ पी डी", "MRI": "एम आर आई", "AYUSH": "आयुष", "TPA": "टी पी ए", "CIS": "सी आई एस", "UIN": "यू आई एन", "GST": "जी एस टी", "A": "ए", "B": "बी", "C": "सी", "D": "डी", "E": "ई"}
+LETTERS = {"IRDAI": "आई आर डी ए आई", "RBI": "आर बी आई", "OTP": "ओ टी पी", "PIN": "पिन", "UPI": "यू पी आई", "FD": "एफ डी", "ICU": "आई सी यू", "MRP": "एम आर पी", "CBI": "सी बी आई", "NABL": "एन ए बी एल", "apk": "ए पी के", "OPD": "ओ पी डी", "MRI": "एम आर आई", "AYUSH": "आयुष", "TPA": "टी पी ए", "CIS": "सी आई एस", "UIN": "यू आई एन", "GST": "जी एस टी", "A": "ए", "B": "बी", "C": "सी", "D": "डी", "E": "ई"}
 
 def say(t):
-    t = re.sub(r"\s*\([^)]*\)", "", t).replace("ID", "आई डी").replace("Exclusions", "एक्सक्लूज़न्स")
+    t = re.sub(r"\s*\([^)]*\)", "", t).replace("bimabharosa.irdai.gov.in", "बीमा भरोसा डॉट आई आर डी ए आई डॉट गव डॉट इन").replace("ID", "आई डी").replace("Exclusions", "एक्सक्लूज़न्स")
     for a, b in LETTERS.items():
         t = re.sub(rf"(?<![A-Za-z]){a}(?![A-Za-z])", b, t)
+    t = re.sub(r"(?<![₹,\d])\b(1930|1915|1947|1600|140|112|14555|14448|155255|12345)\b(?!%)", lambda m: " ".join(N[int(c)] for c in m[1]), t)
     t = re.sub(r"(\d+)x", lambda m: num(int(m[1])) + " एक्स", t)
     t = re.sub(r"(\d+)-(\d+)", lambda m: num(int(m[1])) + " से " + num(int(m[2])), t)
     t = re.sub(r"(\d+)\.(\d)", lambda m: num(int(m[1])) + " दशमलव " + num(int(m[2])), t)
@@ -25,6 +26,7 @@ def say(t):
     return re.sub(r"\d+", lambda m: num(int(m[0])), t)
 if __name__ == "__main__":
     assert num(156667) == "एक लाख छप्पन हज़ार छह सौ सड़सठ" and say("₹75,000") == "पचहत्तर हज़ार रुपये"
+    assert say("1930 पर") == "एक नौ तीन शून्य पर" and say("₹140") == "एक सौ चालीस रुपये"
     assert say("18-35 का 3.7 गुना (SI)") == "अठारह से पैंतीस का तीन दशमलव सात गुना"
     model, work, *only = sys.argv[1:]
     k = Kokoro(f"{model}/kokoro.onnx", f"{model}/voices.bin")

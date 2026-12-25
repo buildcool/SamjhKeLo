@@ -1,6 +1,7 @@
 # Changelog
 
 ## 25 December 2026: tricks and scams
+- Every trick now has a short Hindi video with English and Hinglish captions.
 - 25 December 2026: "What changed" has 9 more items, checked at their source: loans and policies, money back after small online fraud, NPS Swasthya, claim numbers each month, 1600 calls, and four plans that are not a rule today. New mark "Starts on this day". Corrected: the Karnataka rule about medicine prices on bills is on hold, so it no longer stands as a rule on the page of a trick.
 - 25 December 2026: Fixed: some lists in the locked part (Compare, Your money, My policy) were squeezed on the live site, because a new style of the open part used the same name. A test now watches this. Pictures of real cases no longer show sums of a made-up story. Help page: the Aadhaar lock is in the new Aadhaar app.
 - New in Stay safe: 39 tricks by hospitals, companies, agents, banks, callers, card sellers and other people. Each one shows in 3 pictures what they say, what really happens and what you do, with one sentence to say, signs to notice, real cases with their source, and help if it has already happened.

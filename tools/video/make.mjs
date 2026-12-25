@@ -1,8 +1,8 @@
-// Makes the short lesson videos from the moving pictures on the site.
+// Makes the short lesson and trick videos from the moving pictures on the site. A trick is called trick-<id>; "tricks" means all of them.
 // 1) node tools/video/make.mjs lines <work> [lesson ids]  2) python tools/video/voice.py <model> <work>   3) node tools/video/make.mjs film <work> [lesson ids]
 // Needs: npm run build, node tools/serve.mjs 4392, ffmpeg.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 // Lesson id -> steps of its Play button to show (steps that would repeat the same sentence are left out).
 const ALL = {
@@ -14,17 +14,22 @@ const ALL = {
   'claim-ratio': [0, 1, 3], 'money-ratio': [0, 1, 2], tpa: [0, 1, 2], 'five-year-rule': [1, 2, 3], loading: [0, 1], underwriting: [0, 1, 2, 3], 'fixed-or-bill': [0, 1, 2], 'fair-charges': [0, 2],
   'needed-treatment': [0, 1, 2], 'new-treatments': [0, 1, 2], 'two-policies': [0, 1, 3], 'change-plan': [0, 1], complain: [0, 1, 2, 3], 'summary-sheet': [0, 2, 3, 4], tax: [0, 1, 2], 'health-check': [0, 1, 2],
 };
+for (const id of readdirSync('dist/safe/tricks', { withFileTypes: true })) if (id.isDirectory()) ALL[`trick-${id.name}`] = [0, 1, 2];
+const isTrick = (id) => id.startsWith('trick-');
 /** These pictures are only clear with the slider's day or month on screen. */
 const LABEL = ['before-after', 'waiting-period', 'premium', 'renewal'];
 const [, , mode, work, ...only] = process.argv;
-const FILMS = Object.fromEntries(Object.entries(ALL).filter(([id]) => !only.length || only.includes(id)));
+const FILMS = Object.fromEntries(Object.entries(ALL).filter(([id]) => !only.length || only.includes(id) || (only.includes('tricks') && isTrick(id))));
 mkdirSync(work, { recursive: true });
 const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
+const TRICK = `body>*:not(main),article>section~section,.from,[data-aloud],.askit,.seg,[data-next],.film,.tx>div:not(.on){display:none!important}
+    body{background:#ffd02e;padding:0}main{height:900px;display:flex;align-items:center}article{width:720px}.band{padding:0!important;background:none!important}.band .in{display:block!important;padding:0 24px!important}
+    h1{font-size:50px;line-height:1.15;color:#211800;margin:0 0 16px!important}.tx{min-height:318px;margin:14px 0 0!important}.tx>div{visibility:visible!important;margin:0!important}.tx h2{position:static!important;font-size:28px!important;margin:0 0 6px}.tx .q{font-size:36px!important;line-height:1.3}.tx p{font-size:32px;line-height:1.36}`;
 const open = async (id) => {
   const p = await b.newPage({ viewport: { width: 720, height: 900 }, colorScheme: 'light' });
   await p.addInitScript(() => localStorage.setItem('skl-prefs', '{"lang":"bolchaal"}'));
-  await p.goto(`${process.env.SITE ?? 'http://localhost:4392/SamjhKeLo/'}learn/${id}/`);
-  await p.addStyleTag({ content: `body>*:not(main),.lesson section:not(.on),.bar,.film,.ctl,.viz>button,.lesson1>div:first-child p:not(.lead),[data-aloud]{display:none!important}
+  await p.goto(`${process.env.SITE ?? 'http://localhost:4392/SamjhKeLo/'}${isTrick(id) ? `safe/tricks/${id.slice(6)}` : `learn/${id}`}/`);
+  await p.addStyleTag({ content: isTrick(id) ? TRICK : `body>*:not(main),.lesson section:not(.on),.bar,.film,.ctl,.viz>button,.lesson1>div:first-child p:not(.lead),[data-aloud]{display:none!important}
     body{background:#ffd02e;padding:0}main{height:900px;display:flex;align-items:center}.lesson{width:720px;padding:0 24px!important}.lesson section{padding:0}.two{display:block!important}
     h1{font-size:54px;color:#211800}.lead{font-size:27px!important;color:#211800;margin:8px 0 14px!important}.viz .say{font-size:29px;line-height:1.4;min-height:186px;margin-bottom:0}.who span{font-size:22px}.who b{font-size:44px}.split{height:34px}
     ${LABEL.includes(id) ? '.viz .ctl:first-of-type{display:block!important;font-size:25px}.viz .ctl:first-of-type .t b{font-size:32px}.viz .ctl input{display:none}.viz .bignum{font-size:42px}' : ''}` });
@@ -32,10 +37,15 @@ const open = async (id) => {
   return p;
 };
 const sayText = (p, l) => p.evaluate((x) => document.querySelector(`.viz [data-say] .${x}`).textContent, l);
-const step = (p, i) => p.evaluate((n) => document.querySelector('.viz').dispatchEvent(new CustomEvent('skl:step', { detail: n })), i);
+const step = (p, i) => p.evaluate((n) => document.querySelector('.viz,[data-story]').dispatchEvent(new CustomEvent('skl:step', { detail: n })), i);
 if (mode === 'lines') {
   const out = {};
   for (const [id, steps] of Object.entries(FILMS)) {
+    if (isTrick(id)) {
+      const p = await open(id); out[id] = await p.evaluate(() => { const w = (e) => e.querySelector('.bolchaal').textContent.replace(/"/g, '').trim(), end = (x) => (/[।?!]$/.test(x) ? x : `${x.replace(/[.:]$/, "")}।`);
+        return [end(w(document.querySelector('h1'))), ...[...document.querySelectorAll('.tx>div')].map((d) => [...d.children].map((e) => end(w(e))).join(' '))]; });
+      await p.close(); continue;
+    }
     const p = await open(id); const t = (s) => p.evaluate((q) => document.querySelector(q).textContent, s);
     out[id] = [`${await t('h1 .bolchaal')}. ${await t('.lead .bolchaal')}`];
     for (const i of steps) { await step(p, i); out[id].push(await sayText(p, 'bolchaal')); }
@@ -46,26 +56,27 @@ if (mode === 'lines') {
 } else {
   const lines = JSON.parse(readFileSync(`${work}/lines.json`, 'utf8'));
   const len = (f) => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]));
-  await Promise.all(Object.entries(FILMS).map(async ([id, steps]) => {
+  const todo = Object.entries(FILMS), worker = async () => { while (todo.length) await film(...todo.shift()); };
+  const film = async (id, steps) => {
     const dir = `${work}/${id}`; rmSync(dir, { recursive: true, force: true }); mkdirSync(dir);
-    const p = await open(id); const list = []; let n = 0, clock = 0; const cues = { en: [], hinglish: [] };
+    const p = await open(id); const list = []; let n = 0, clock = 0; const trick = isTrick(id); const cues = { en: [], hinglish: [] };
     const shot = async (sec) => { const f = `${dir}/${String(n++).padStart(4, '0')}.png`; await p.screenshot({ path: f }); list.push(`file '${f}'`, `duration ${sec.toFixed(4)}`); };
     const time = (s) => new Date(s * 1000).toISOString().slice(11, 23);
-    const texts = async (q) => p.evaluate((x) => ['en', 'hinglish'].map((l) => x.map((s) => document.querySelector(`${s} .${l}`).textContent).join('. ')), q);
+    const texts = async (q) => p.evaluate((x) => ['en', 'hinglish'].map((l) => x.map((s) => document.querySelector(`${s} .${l}`).textContent.trim()).reduce((o, y) => o + (/[.?!]"?$/.test(o) ? ' ' : '. ') + y)), q);
     for (let i = 0; i < lines[id].length; i++) {
-      const dur = len(`${work}/${id}-${i}.wav`) + 0.45; const last = i === lines[id].length - 1; let used = 0;
+      const dur = len(`${work}/${id}-${i}.wav`) + 0.45; const last = !trick && i === lines[id].length - 1; let used = 0;
       if (i > 0 && !last) {
         await step(p, steps[i - 1]);
-        const high = await p.evaluate(() => document.querySelector('.lesson').getBoundingClientRect().height); if (high > 900) throw new Error(`${id}: step ${i} is ${high}px high, the frame is 900px`);
+        const high = await p.evaluate((q) => { const r = document.querySelector(q).getBoundingClientRect(); return r.height; }, trick ? '.band .in' : '.lesson'); if (high > 900) throw new Error(`${id}: step ${i} is ${high}px high, the frame is 900px`);
         await p.evaluate(() => { document.body.offsetWidth; document.getAnimations().forEach((a) => a.pause()); });
         for (let t = 0; t <= 800; t += 50) { await p.evaluate((x) => document.getAnimations().forEach((a) => { a.currentTime = x; }), t); await shot(0.05); used += 0.05; }
         await p.evaluate(() => document.getAnimations().forEach((a) => { if (a.effect.getComputedTiming().iterations !== Infinity) a.finish(); }));
       } else {
-        await p.evaluate((end) => { const q = document.querySelector('.viz [data-say]'); if (end) q.innerHTML = document.querySelector('.askit .q').innerHTML; else { q.style.visibility = 'hidden'; document.querySelector('.viz [data-money]').style.visibility = 'hidden'; } document.getAnimations().forEach((a) => { if (a.effect.getComputedTiming().iterations !== Infinity) a.finish(); else a.pause(); }); }, last);
+        await p.evaluate((end) => { const q = document.querySelector('.viz [data-say],.tx'); if (end) q.innerHTML = document.querySelector('.askit .q').innerHTML; else for (const e of document.querySelectorAll('.viz [data-say],.viz [data-money],.tx')) e.style.opacity = 0; document.getAnimations().forEach((a) => { if (a.effect.getComputedTiming().iterations !== Infinity) a.finish(); else a.pause(); }); }, last);
       }
       await shot(dur - used);
-      if (i === 0) await p.evaluate(() => { document.querySelector('.viz [data-say]').style.visibility = ''; document.querySelector('.viz [data-money]').style.visibility = ''; });
-      const [en, hing] = await texts(i === 0 ? ['h1', '.lead'] : last ? ['.askit .q'] : ['.viz [data-say]']);
+      if (i === 0) await p.evaluate(() => { for (const e of document.querySelectorAll('.viz [data-say],.viz [data-money],.tx')) e.style.opacity = ''; });
+      const [en, hing] = await texts(i === 0 ? (trick ? ['h1'] : ['h1', '.lead']) : last ? ['.askit .q'] : trick ? await p.evaluate(() => [...document.querySelectorAll('.tx>.on>p')].map((_, k) => `.tx>.on>p:nth-of-type(${k + 1})`)) : ['.viz [data-say]']);
       cues.en.push(`${time(clock)} --> ${time(clock + dur)}\n${en}`); cues.hinglish.push(`${time(clock)} --> ${time(clock + dur)}\n${hing}`); clock += dur;
     }
     writeFileSync(`${dir}/list.txt`, list.concat(list.at(-2)).join('\n'));
@@ -76,6 +87,7 @@ if (mode === 'lines') {
     const v = Number(execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=duration', '-of', 'csv=p=0', `public/video/${id}.mp4`]));
     if (Math.abs(v - clock) > 0.2) throw new Error(`${id}: picture ${v}s, voice ${clock}s`);
     console.log(id, clock.toFixed(1) + 's'); await p.close();
-  }));
+  };
+  await Promise.all([1, 2, 3, 4].map(worker));
 }
 await b.close();
