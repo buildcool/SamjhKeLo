@@ -44,6 +44,15 @@ Take the first open item. Tick it when it is tested and pushed.
 - [x] Listen button in all lessons, with the phone's own voice
 - [x] Send a lesson as one picture, and link previews with a picture
 
+## Step 7: tricks, scams and health check-ups (owner's request of 25 December 2026)
+- [ ] Research with sources (kept in the private repo, `docs/SCAMS-RESEARCH.md`, because it has names)
+- [ ] Section "Tricks and scams" under Stay safe: hospital, company, agent, bank, caller, scheme, gang. No names. 4 styles, pictures that show the trick
+- [ ] Game "Can you spot the trick?" with marks
+- [ ] First-hour help with official numbers, and a safety card to save or send
+- [ ] New lesson: health check-up
+- [ ] Big cases timeline without names: what is proved, what is only claimed, what was closed
+- [ ] Hindi videos for the main tricks
+
 ## Waiting for the owner
 - A real person should read the Hindi and bolchaal texts.
 - A lawyer should check the site, and the locked policies, before anything is unlocked or shared widely.
