@@ -11,7 +11,9 @@ test('every trick: opens cleanly in 4 styles, and each bubble holds its words', 
     await page.goto(`safe/tricks/${id}/`); await page.evaluate(() => document.fonts.ready);
     for (const l of LANGS) {
       await lang(page, l);
-      const r = await page.evaluate((x) => {
+      const r = await page.evaluate(async (x) => {
+        // Hindi letters are a second font file. It starts to load only now, so wait for it before measuring.
+        await Promise.all([...document.querySelectorAll(`.strip g.l.${x} text`)].map((n) => { const s = getComputedStyle(n); return document.fonts.load(`${s.fontWeight} 20px ${s.fontFamily}`, n.textContent!); })); await document.fonts.ready;
         const out: string[] = []; const wide = document.documentElement.scrollWidth - innerWidth; if (wide > 0) out.push(`wider than the screen by ${wide}`);
         for (const g of document.querySelectorAll<SVGGElement>(`.strip g.l.${x}`)) { const t = g.querySelector('text')?.getBBox(), p = g.querySelector('path')?.getBBox(); if (t && p && (t.x < p.x + 8 || t.x + t.width > p.x + p.width - 8 || p.x < 0 || p.y < 0)) out.push(`words do not fit the bubble: ${g.textContent}`); }
         for (const b of document.querySelectorAll<HTMLElement>('button,.btn')) if (b.offsetParent && b.scrollWidth > b.clientWidth + 1) out.push(`cut: ${b.innerText}`);
