@@ -160,3 +160,5 @@ html[data-layout=steps] .story.js .tx{display:grid}html[data-layout=steps] .stor
 /* Real policies: the door. The styles of the room come out of the locked file. */
 .doorpic{width:min(60%,240px);margin:10px auto;align-self:center}@media(max-width:899px){.doorpic{display:none}}
 [data-in]>p{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+/* Words in pictures keep their exact size on every screen. Without this, some computers round each letter and the words get wider. */
+svg text{text-rendering:geometricPrecision}
