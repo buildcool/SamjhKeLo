@@ -1,7 +1,7 @@
 import { EXPERT } from './expert';
 import type { T4 } from '../data/schema';
 import { beforeAfter, coPay, familyCover, isOpen, isPreExisting, renewal, roomRent, rs, yearlyCover } from '../lib/engine';
-import { ayush, freeLookV, graceV, maternityV, officeOwn, portV, riders, zone } from './change';
+import { ayush, freeLookV, graceV, checkupV, maternityV, officeOwn, portV, riders, zone } from './change';
 import { bonusV, dayCare, homeCare, opd, refillV, smallLimit } from './choose';
 import { ROOM_SCENE } from './room-scene';
 import { deductible, supertopup, topup } from './start-line';
@@ -246,4 +246,4 @@ ${label(X(-60) + 34, 238, t('60 before', '60 पहले', '60 पहले', '
   demo: [{ d: -75, a: 180, o: 0 }, { d: -40, a: 180, o: 0 }, { d: 0, a: 180, o: 0 }, { d: 120, a: 180, o: 0 }, { d: 120, a: 90, o: 0 }, { d: 20, a: 180, o: 1 }],
 };
 
-export const VISUALS: Record<string, Visual> = { ...EXPERT, maternity: maternityV, ayush, riders, zone, officeOwn, freeLook: freeLookV, port: portV, grace: graceV, refill: refillV, bonus: bonusV, smallLimit, dayCare, homeCare, opd, deductible, topup, supertopup, tank, premium, renewal: renewalV, family, cashless, papers, network, waiting, lookback, disclosure, room, copay, items, timeline };
+export const VISUALS: Record<string, Visual> = { ...EXPERT, checkup: checkupV, maternity: maternityV, ayush, riders, zone, officeOwn, freeLook: freeLookV, port: portV, grace: graceV, refill: refillV, bonus: bonusV, smallLimit, dayCare, homeCare, opd, deductible, topup, supertopup, tank, premium, renewal: renewalV, family, cashless, papers, network, waiting, lookback, disclosure, room, copay, items, timeline };

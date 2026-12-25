@@ -18,6 +18,7 @@ export const RULES: Rule[] = [
   { id: 'loading', find: /\bloading\b/i, best: /\d+\s?%|renewal|premium/i, key: /maximum .{0,40}loading/i },
   { id: 'city-zone', find: /\bzone\b|zonal|city of residence/i, best: /\d+\s?%|premium|co-?pay/i },
   { id: 'five-year-rule', find: /moratorium|sixty continuous months|60 continuous months|contestable/i, best: /sixty|60|fraud/i },
+  { id: 'health-check', find: /(preventive |annual |yearly )?health check-?\s?-?\s?ups?\b|preventive check-?\s?ups?/i, best: /once|every|cashless|\d\s?%|₹|\brs\.?\s?\d|\binr\b|maximum|carried forward/i, key: /once (in a|in every|every|per|during a) policy year|once every|carried forward|every policy year|up ?to .{0,30}(%|₹|\brs\b|\binr\b)/i, not: /will not apply|not be applicable|exclu|co-?\s?pay|deductible|vaccination/i },
   { id: 'late', find: /within (24|48|72|\d+) (hours|days) (of|from|after) .{0,60}(admission|hospitali|discharge|occurrence)|notified .{0,60}hours|claim must be (filed|submitted)/i, best: /\d+ (hours|days)/i, key: /notif|inform|intimat|claim must|shall be submitted|prior to/i, not: /relapse|death|post-?\s?hospitali|receipt of the policy|medical expenses/i },
   { id: 'disclosure', find: /mis-?\s?representation|non-?\s?disclosure/i, best: /void|forfeit|cancel|reject|repudiat/i },
 ];

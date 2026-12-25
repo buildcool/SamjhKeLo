@@ -49,7 +49,7 @@ Take the first open item. Tick it when it is tested and pushed.
 - [x] Section "Tricks and scams" under Stay safe: 38 tricks in 7 groups (hospital 11, company 8, agent 4, bank 4, phone and internet 5, government card 3, other people 3). No names. 4 styles, a 3-step picture, what to say, signs, real cases with their source, and what to do if it has already happened
 - [x] Game "Can you spot the trick?" (`/safe/spot/`): 14 situations, 10 in a round, 20 marks, WhatsApp challenge
 - [x] First-hour help (`/safe/help/`): 5 troubles, steps from "now" to "this week", numbers to tap, a sentence to say. Safety card to save as a picture or print. Linked from each trick
-- [ ] New lesson: health check-up
+- [x] New lesson: health check-up (word 47), with video. Also on the question sheet, in the Policy X-ray (17 things now) and in the tax lesson
 - [ ] Big cases timeline without names: what is proved, what is only claimed, what was closed
 - [ ] Hindi videos for the main tricks
 

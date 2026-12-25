@@ -41,6 +41,7 @@ button:disabled{opacity:.45;cursor:default}
 .scene{display:block;width:100%;height:auto;border-radius:6px;font-family:Mukta,"Noto Sans Devanagari",sans-serif}
 .scene [data-p]{will-change:transform}
 [data-mood=ok] .bad,[data-mood=bad] .ok{display:none}
+[data-js='1'] .scene[data-new='']>*{opacity:0}.scene[data-new] [data-p]{transition:none!important}
 [data-view=motion] .scene [data-p]{transition:transform .7s cubic-bezier(.3,1.25,.5,1),opacity .4s}[data-view=motion] .scene .grow{transition:transform .5s,opacity .3s,height .5s}
 [data-view=motion] .split span{transition:width .5s}
 [data-view=motion] .drip{animation:drip 1.7s infinite ease-in}[data-view=motion] .air{animation:air 2s infinite alternate}[data-view=motion] .fall{animation:drip 1.1s infinite linear}

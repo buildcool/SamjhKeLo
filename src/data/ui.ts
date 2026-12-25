@@ -39,7 +39,7 @@ export const UI = {
   report: t('Report a mistake', 'ग़लती बताएँ', 'गलती बताओ', 'Galti batao'),
   legal: t('SamjhKeLo is only for learning. It does not sell or advise on any policy. Your own policy paper is always the final word.', 'SamjhKeLo केवल सीखने के लिए है। यह कोई पॉलिसी न बेचता है, न उसकी सलाह देता है। अंतिम बात हमेशा आपकी पॉलिसी के दस्तावेज़ की है।', 'SamjhKeLo सिर्फ़ सीखने के लिए है। ये कोई पॉलिसी न बेचता है, न सलाह देता है। आखिरी बात हमेशा आपकी पॉलिसी के पेपर की है।', 'SamjhKeLo sirf seekhne ke liye hai. Ye koi policy na bechta hai, na salah deta hai. Aakhri baat hamesha aapki policy ke paper ki hai.'),
   privacy: t('Your marks, settings and passwords stay on this device. There is no tracking.', 'आपके अंक, सेटिंग और पासवर्ड इसी डिवाइस पर रहते हैं। कोई ट्रैकिंग नहीं।', 'आपके नंबर, सेटिंग और पासवर्ड इसी फोन में रहते हैं। कोई ट्रैकिंग नहीं।', 'Aapke number, setting aur password isi phone mein rehte hain. Koi tracking nahi.'),
-  guide: t('Guide book', 'मार्गदर्शिका', 'गाइड बुक', 'Guide book'), guideSub: t('46 words in 3 levels. Finish the first level before you talk to anyone about buying.', '3 स्तरों में 46 शब्द। ख़रीदने की बात करने से पहले पहला स्तर पूरा कीजिए।', '3 लेवल में 46 शब्द। लेने की बात करने से पहले पहला लेवल पूरा कर लो।', '3 level mein 46 words. Lene ki baat karne se pehle pehla level poora kar lo.'),
+  guide: t('Guide book', 'मार्गदर्शिका', 'गाइड बुक', 'Guide book'), guideSub: t('47 words in 3 levels. Finish the first level before you talk to anyone about buying.', '3 स्तरों में 47 शब्द। ख़रीदने की बात करने से पहले पहला स्तर पूरा कीजिए।', '3 लेवल में 47 शब्द। लेने की बात करने से पहले पहला लेवल पूरा कर लो।', '3 level mein 47 words. Lene ki baat karne se pehle pehla level poora kar lo.'),
   l1: t('Level 1: must understand', 'स्तर 1: अवश्य समझें', 'लेवल 1: ये तो समझना ही है', 'Level 1: ye toh samajhna hi hai'), l2: t('Level 2: choose better', 'स्तर 2: बेहतर चुनें', 'लेवल 2: सही चुनने के लिए', 'Level 2: sahi chunne ke liye'), l3: t('Level 3: expert', 'स्तर 3: विशेषज्ञ', 'लेवल 3: एक्सपर्ट', 'Level 3: expert'),
   soon: t('These lessons are being made.', 'ये पाठ बनाए जा रहे हैं।', 'ये लेसन अभी बन रहे हैं।', 'Ye lesson abhi ban rahe hain.'),
   practiceSub: t('10 questions from the lessons. New ones each time.', 'पाठों से 10 प्रश्न। हर बार नए।', 'लेसन में से 10 सवाल। हर बार नए।', 'Lesson mein se 10 sawaal. Har baar naye.'), newTest: t('New test', 'नई परीक्षा', 'नया टेस्ट', 'Naya test'), relearn: t('Look at these again', 'इन्हें फिर देखिए', 'इन्हें दोबारा देख लो', 'Inhe dobara dekh lo'), perfect: t('All correct. You can now question any agent with confidence.', 'सब सही। अब आप किसी भी एजेंट से आत्मविश्वास से प्रश्न पूछ सकते हैं।', 'सब सही। अब आप किसी भी एजेंट से बिना झिझक सवाल पूछ सकते हो।', 'Sab sahi. Ab aap kisi bhi agent se bina jhijhak sawaal poochh sakte ho.'),
@@ -56,5 +56,5 @@ export const UI = {
 
 export const LANG_NAMES = ['English', 'हिंदी', 'बोलचाल', 'Hinglish'] as const;
 
-/** Words that have no lesson yet. All 46 are written. */
+/** Words that have no lesson yet. All 47 are written. */
 export const COMING: { level: 2 | 3; names: T4[] }[] = [];

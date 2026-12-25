@@ -3,7 +3,7 @@
 Goal: people in India understand health insurance before they buy, ask the right questions, and know the traps.
 
 ## Parts of the app
-- **Learn**: guide book of 46 words in 3 levels, practice with marks, short videos.
+- **Learn**: guide book of 47 words in 3 levels, practice with marks, short videos.
 - **Try**: hospital bill machine, hospital timeline with stories, bonus and waiting calendar.
 - **Choose**: list of about 10 policies, compare by facts (never "best"), near me by PIN code, same cover for less money.
 - **Stay safe**: traps in terms, what changed, question sheet, claim help, policy X-ray (own PDF, read on the phone only).

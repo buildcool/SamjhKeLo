@@ -1,5 +1,5 @@
 import type { T4 } from '../data/schema';
-import { addOns, freeLook, grace, maternity, rs, waitLeft, yearlyCover } from '../lib/engine';
+import { addOns, checkUps, freeLook, grace, maternity, rs, waitLeft, yearlyCover } from '../lib/engine';
 import { big, cases, cross, t, tick } from './choose';
 import { C, hospital, label, move, office, person, same, show, text, wrap, type Visual } from './kit';
 
@@ -163,4 +163,36 @@ export const graceV: Visual = {
     : g.bill ? t(`Within ${g.days} days. You pay in parts, so the cover also stays on. Pay now.`, `${g.days} दिन के भीतर। आप किस्तों में देते हैं, इसलिए कवर भी चालू रहता है। अभी भुगतान कीजिए।`, `${g.days} दिन के अंदर हो। किस्तों में भरते हो, तो कवर भी चालू है। अभी भर दो।`, `${g.days} din ke andar ho. Kishton mein bharte ho, toh cover bhi chaalu hai. Abhi bhar do.`)
       : t(`Within ${g.days} days. Your old years are safe if you pay now. But a hospital bill in these days may not be paid.`, `${g.days} दिन के भीतर। अभी भुगतान करने पर पुराने वर्ष सुरक्षित हैं। पर इन दिनों का अस्पताल बिल शायद न मिले।`, `${g.days} दिन के अंदर हो। अभी भर दो, तो पुराने साल सेफ हैं। पर इन दिनों हॉस्पिटल का बिल शायद न मिले।`, `${g.days} din ke andar ho. Abhi bhar do, toh purane saal safe hain. Par in dino hospital ka bill shayad na mile.`) }; },
   demo: [{ m: 0, d: 10 }, { m: 0, d: 16 }, { m: 2, d: 16 }, { m: 2, d: 31 }],
+};
+
+/* Health check-up */
+const TEST = 2500, YEARS = [0, 1, 2], px = (i: number) => 124 + i * 132;
+const pulse = 'M22 99h14l6-12 9 25 8-19 5 6h26', ticket = 'M12 76h94v15a8 8 0 0 0 0 16v17H12v-17a8 8 0 0 0 0-16z';
+const used = (m: number) => YEARS.filter((i) => m & (1 << i)).length;
+const page = (i: number) => `<g transform="translate(${px(i)} 0)"><rect y="30" width="118" height="184" rx="8" fill="#fff"/><path d="M0 62V38q0-8 8-8h102q8 0 8 8v24z" fill="${C.blue}"/>${label(59, 53, t(`Year ${i + 1}`, `वर्ष ${i + 1}`, `साल ${i + 1}`, `Saal ${i + 1}`), `${big(19)} style="fill:#fff"`)}
+<g data-p="g${i}"><path d="M12 76h40l-8 12 9 12-9 12 6 12H12v-17a8 8 0 0 0 0-16z" fill="#d9dce6" transform="rotate(-5 30 100)"/><path d="M106 76H66l-8 12 9 12-9 12 6 12h42v-17a8 8 0 0 1 0-16z" fill="#d9dce6" transform="rotate(6 86 100)"/></g>
+<g data-p="y${i}"><path d="${ticket}" fill="${C.sun}"/><path d="${pulse}" stroke="${C.red}" stroke-width="4" fill="none"/><circle cx="102" cy="78" r="13" fill="${C.leaf}"/><path d="M96 78l5 6 8-11" stroke="#fff" stroke-width="4" fill="none"/></g>
+<g data-p="r${i}"><path d="M36 134h36l12 12v36H36z" fill="#fff"/><path d="M44 148h22M44 158h32M44 168h26" stroke-width="4" stroke="${C.sky}"/></g>
+<g data-p="c${i}"><rect x="14" y="180" width="90" height="26" rx="13" fill="${C.blue}"/><text x="59" y="199" ${big(18)} style="fill:#fff">${rs(TEST)}</text></g><g data-p="b${i}"><rect x="14" y="180" width="90" height="26" rx="13" fill="${C.red}"/><text x="59" y="199" ${big(18)} style="fill:#fff">${rs(TEST)}</text></g></g>`;
+export const checkupV: Visual = {
+  alt: t('Three pages, one for each policy year. Each has one check-up ticket. A blue price is paid by the company, a red price by you. A torn ticket is gone.', 'तीन पन्ने, हर पॉलिसी वर्ष का एक। हर पन्ने पर जाँच का एक टिकट। नीला मूल्य कंपनी देती है, लाल आप। फटा टिकट समाप्त हो गया।', 'तीन पन्ने, हर पॉलिसी साल का एक। हर पन्ने पर चेक-अप का एक टिकट। नीला पैसा कंपनी का, लाल आपका। फटा टिकट मतलब गया।', 'Teen panne, har policy saal ka ek. Har panne par check-up ka ek ticket. Neela paisa company ka, laal aapka. Phata ticket matlab gaya.'),
+  state: { m: 5, h: 0 },
+  controls: [
+    { kind: 'choice', key: 'h', label: t('Where did you get the tests?', 'जाँच कहाँ करवाई?', 'टेस्ट कहाँ कराए?', 'Test kahan karaye?'), options: [{ v: 0, t: t('Booked in the company\'s app', 'कंपनी के ऐप से बुक की', 'कंपनी के ऐप से बुक किए', 'Company ke app se book kiye') }, { v: 1, t: t('My own lab, bill later', 'अपनी पसंद की लैब, बिल बाद में', 'अपनी लैब, बिल बाद में भेजा', 'Apni lab, bill baad mein bheja') }] },
+    { kind: 'many', key: 'm', label: t('Years in which you went', 'किन वर्षों में गए', 'किस-किस साल गए', 'Kis-kis saal gaye'), options: YEARS.map((i) => t(`Year ${i + 1}`, `वर्ष ${i + 1}`, `साल ${i + 1}`, `Saal ${i + 1}`)) },
+  ],
+  scene: wrap(`${person(60, 252, { top: '#e8488b', long: true, s: 1.1 })}${YEARS.map(page).join('')}`),
+  paint: (p, s) => YEARS.forEach((i) => { const on = !!(s.m! & (1 << i)), ok = on && !s.h; show(p('y' + i), ok); show(p('g' + i), !ok); show(p('r' + i), on); show(p('c' + i), ok); show(p('b' + i), on && !ok); }),
+  out: (s) => {
+    const n = used(s.m!), lost = YEARS.length - n;
+    const say = !n
+      ? t(`Nobody booked the tests. All ${lost} check-ups are gone.`, `किसी ने जाँच बुक नहीं की। सभी ${lost} जाँचें समाप्त हो गईं।`, `किसी ने टेस्ट बुक ही नहीं किए। सारे ${lost} चेक-अप गए।`, `Kisi ne test book hi nahi kiye. Saare ${lost} check-up gaye.`)
+      : s.h
+        ? t('This policy pays only for tests booked in its app. A bill from your own lab brings nothing back.', 'यह पॉलिसी केवल अपने ऐप से बुक की गई जाँचों का भुगतान करती है। आपकी लैब के बिल पर कुछ वापस नहीं मिलता।', 'ये पॉलिसी सिर्फ अपने ऐप से बुक किए टेस्ट का पैसा देती है। अपनी लैब का बिल भेजो, तो कुछ वापस नहीं आता।', 'Ye policy sirf apne app se book kiye test ka paisa deti hai. Apni lab ka bill bhejo, toh kuchh wapas nahi aata.')
+        : lost
+          ? t(`${n} used, ${lost} gone. A check-up you miss does not move to the next year.`, `${n} जाँच हुई, ${lost} समाप्त। छूटी हुई जाँच अगले वर्ष में नहीं जुड़ती।`, `${n} बार कराया, ${lost} बार का गया। छूटा हुआ चेक-अप अगले साल में नहीं जुड़ता।`, `${n} baar karaya, ${lost} baar ka gaya. Chhoota hua check-up agle saal mein nahi judta.`)
+          : t('Booked in the app every year. The company paid the lab each time.', 'हर वर्ष ऐप से बुक किया। हर बार लैब का भुगतान कंपनी ने किया।', 'हर साल ऐप से बुक किया। हर बार लैब का पैसा कंपनी ने दिया।', 'Har saal app se book kiya. Har baar lab ka paisa company ne diya.');
+    return { money: checkUps(n, TEST, !s.h), bad: !n || !!s.h, say };
+  },
+  demo: [{ m: 7, h: 0 }, { m: 5, h: 0 }, { m: 5, h: 1 }, { m: 0, h: 0 }],
 };

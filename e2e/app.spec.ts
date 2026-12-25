@@ -146,15 +146,15 @@ test('saving page: prices and years match the hand-worked sums', async ({ page }
 
 test('question sheet: choices, WhatsApp text and print', async ({ page }) => {
   await page.goto('choose/questions/'); await lang(page, 'hi');
-  await expect(page.locator('[data-n]')).toHaveText('8');
-  await page.locator('[data-g=baby]').click();
-  await expect(page.locator('[data-n]')).toHaveText('10');
-  await page.locator('.asks li[data-id="co-pay"] input').uncheck();
   await expect(page.locator('[data-n]')).toHaveText('9');
+  await page.locator('[data-g=baby]').click();
+  await expect(page.locator('[data-n]')).toHaveText('11');
+  await page.locator('.asks li[data-id="co-pay"] input').uncheck();
+  await expect(page.locator('[data-n]')).toHaveText('10');
   const send = page.locator('[data-send]');
   await send.evaluate((a) => { a.addEventListener('click', (e) => e.preventDefault()); (a as HTMLElement).click(); });
   const text = decodeURIComponent((await send.getAttribute('href'))!);
-  expect(text).toContain('9. *'); expect(text).not.toContain('10. *'); expect(text).toContain('प्रसूति'); expect(text).not.toContain('को-पे)');
+  expect(text).toContain('10. *'); expect(text).not.toContain('11. *'); expect(text).toContain('प्रसूति'); expect(text).not.toContain('को-पे)');
   await page.emulateMedia({ media: 'print' });
   await expect(page.locator('.top')).toBeHidden(); await expect(page.locator('.asks li[data-id="co-pay"]')).toBeHidden(); await expect(page.locator('.asks li[data-id="maternity"] .onlyprint')).toBeVisible();
 });

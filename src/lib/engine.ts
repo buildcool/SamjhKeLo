@@ -56,6 +56,9 @@ export const maternity = (bill: number, limit: number, wait: number | null, mont
 /** Basic premium plus the add-ons picked in the bit mask. */
 export const addOns = (base: number, prices: number[], mask: number): number => prices.reduce((sum, p, i) => sum + (mask & (1 << i) ? p : 0), base);
 
+/** Yearly check-ups: the company pays for the ones booked its way. The others you pay yourself. */
+export const checkUps = (used: number, price: number, booked: boolean): Split => split(used * price, booked ? used * price : 0);
+
 /** Returning a policy in the first 30 days: the days used and the medical test are cut. */
 export const freeLook = (premium: number, day: number, test: number): Split => split(premium, day <= 30 ? premium - Math.round((premium * day) / 365) - test : 0);
 

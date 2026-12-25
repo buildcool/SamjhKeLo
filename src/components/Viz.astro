@@ -9,7 +9,7 @@ const v = VISUALS[k]!;
 const o = v.out(v.state);
 ---
 <div class="viz" data-visual={k}>
-  <svg class="scene" viewBox="0 0 520 270" role="img" aria-labelledby={`${id}-alt`} data-mood="ok"><g set:html={v.scene} /></svg>
+  <svg class="scene" data-new viewBox="0 0 520 270" role="img" aria-labelledby={`${id}-alt`} data-mood="ok"><g set:html={v.scene} /></svg>
   <span id={`${id}-alt`} hidden><T t={v.alt} /></span>
   {v.controls.map((c) => c.kind === 'slider' ? (
     <div class="ctl"><label class="t" for={`${id}-${c.key}`}><span><T t={c.label} /></span><b data-show={c.key}><T t={c.show(v.state[c.key]!)} /></b></label>

@@ -229,7 +229,7 @@ export default [
     ],
   },
   {
-    id: 'free-camp', who, checked, learn: ['needed-treatment', 'cashless'],
+    id: 'free-camp', who, checked, learn: ['health-check', 'needed-treatment', 'cashless'],
     name: t('A free check-up that finds "something bad"', 'निःशुल्क जाँच, जिसमें "कुछ गंभीर" निकलता है', 'फ्री चेकअप, जिसमें "कुछ गड़बड़" निकलती है', 'Free checkup, jismein "kuch gadbad" nikalti hai'),
     hear: t('Free full check-up! Bring your card.', 'पूरी जाँच निःशुल्क! कार्ड साथ लाइए।', 'फुल चेकअप फ्री! कार्ड साथ लाना।', 'Full checkup free! Card saath laana.'),
     tell: t('Thank you. First I ask my own doctor.', 'धन्यवाद। पहले अपने डॉक्टर से पूछेंगे।', 'थैंक यू। पहले अपने डॉक्टर से पूछेंगे।', 'Thank you. Pehle apne doctor se poochenge.'),

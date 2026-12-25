@@ -2,7 +2,7 @@ import type { T4 } from '../schema';
 const t = (...x: [string, string, string, string]): T4 => x;
 /** Which lesson questions go on the sheet. The first group is always on. */
 export const GROUPS: { k: string; n: T4; ids: string[] }[] = [
-  { k: 'all', n: t('Everybody', 'सभी के लिए', 'सबके लिए', 'Sabke liye'), ids: ['sum-insured', 'room-rent', 'co-pay', 'waiting-period', 'before-after', 'network-hospital', 'not-covered', 'small-limits'] },
+  { k: 'all', n: t('Everybody', 'सभी के लिए', 'सबके लिए', 'Sabke liye'), ids: ['sum-insured', 'room-rent', 'co-pay', 'waiting-period', 'before-after', 'network-hospital', 'not-covered', 'small-limits', 'health-check'] },
   { k: 'parents', n: t('Parents above 60', '60 से बड़े माता-पिता', '60 से ऊपर के मम्मी-पापा', '60 se upar ke mummy-papa'), ids: ['old-illness', 'premium', 'disclosure', 'day-care'] },
   { k: 'ill', n: t('Somebody has an old illness', 'किसी को पुरानी बीमारी है', 'किसी को पुरानी बीमारी है', 'Kisi ko purani bimari hai'), ids: ['old-illness', 'disclosure', 'opd'] },
   { k: 'baby', n: t('Planning a baby', 'शिशु की योजना', 'बच्चे की प्लानिंग', 'Bacche ki planning'), ids: ['maternity', 'floater'] },

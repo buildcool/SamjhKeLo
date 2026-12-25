@@ -1,6 +1,6 @@
 import { PRICES, HURT } from '../src/data/pages/save';
 import { describe, expect, it } from 'vitest';
-import { beforeAfter, coPay, familyCover, fullBill, isOpen, isPreExisting, renewal, roomRent, rs, yearlyCover, deductibleEach, deductibleYear, refill, bonus, capped, maternity, addOns, freeLook, waitLeft, grace, twoWays, yearsLost, claimRates, safeAfter5, loaded, fixedPay, twoPolicies, tax126 } from '../src/lib/engine';
+import { beforeAfter, coPay, familyCover, fullBill, isOpen, isPreExisting, renewal, roomRent, rs, yearlyCover, deductibleEach, deductibleYear, refill, bonus, capped, maternity, addOns, freeLook, waitLeft, grace, twoWays, yearsLost, claimRates, safeAfter5, loaded, fixedPay, twoPolicies, tax126, checkUps } from '../src/lib/engine';
 
 const room = { limit: 5000, rent: 8000, days: 5, linked: 160000, other: 100000 };
 
@@ -116,6 +116,7 @@ describe('birth, add-ons, return, moving, grace (worked by hand)', () => {
     expect(maternity(80000, 50000, null, 60)).toMatchObject({ company: 0, you: 80000 });
   });
   it('add-ons: 14,000 + 900 + 5,500', () => { expect(addOns(14000, [900, 5500, 700, 2400], 0)).toBe(14000); expect(addOns(14000, [900, 5500, 700, 2400], 3)).toBe(20400); });
+  it('check-ups: 3 x 2,500 booked in the app, or at your own lab', () => { expect(checkUps(3, 2500, true)).toEqual({ total: 7500, company: 7500, you: 0 }); expect(checkUps(3, 2500, false)).toEqual({ total: 7500, company: 0, you: 7500 }); expect(checkUps(0, 2500, true)).toEqual({ total: 0, company: 0, you: 0 }); });
   it('return on day 10: 15,000 - 411 - 500', () => { expect(freeLook(15000, 10, 500)).toMatchObject({ company: 14089, you: 911 }); expect(freeLook(15000, 30, 500).company).toBe(13267); expect(freeLook(15000, 31, 500).company).toBe(0); });
   it('porting keeps the finished years', () => { expect(waitLeft(3, 2, true)).toBe(1); expect(waitLeft(3, 2, false)).toBe(3); expect(waitLeft(3, 4, true)).toBe(0); });
   it('grace days', () => {

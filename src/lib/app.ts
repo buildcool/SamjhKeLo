@@ -15,7 +15,9 @@ syncPrefs();
 
 /* Moving pictures */
 const partsOf = (svg: SVGElement) => { const m = new Map<string, SVGElement>(); return (n: string) => { let e = m.get(n); if (!e) { e = svg.querySelector<SVGElement>(`[data-p="${n}"]`)!; m.set(n, e); } return e; }; };
-all<SVGElement>('[data-thumb]').forEach((svg) => { const v = VISUALS[svg.dataset.thumb!]!; v.paint(partsOf(svg), v.state); svg.dataset.mood = v.out(v.state).bad ? 'bad' : 'ok'; });
+/** The first drawing appears at once. Only later changes move. */
+const settle = (svg: SVGElement) => { svg.dataset.new = '1'; requestAnimationFrame(() => requestAnimationFrame(() => svg.removeAttribute('data-new'))); };
+all<SVGElement>('[data-thumb]').forEach((svg) => { const v = VISUALS[svg.dataset.thumb!]!; v.paint(partsOf(svg), v.state); svg.dataset.mood = v.out(v.state).bad ? 'bad' : 'ok'; settle(svg); });
 all<HTMLElement>('.viz').forEach((box) => {
   const v = VISUALS[box.dataset.visual!]!;
   const svg = box.querySelector<SVGElement>('.scene')!;
@@ -48,7 +50,7 @@ all<HTMLElement>('.viz').forEach((box) => {
   });
   /* The video maker (tools/video) shows one Play step at a time. */
   box.addEventListener('skl:step', (e) => { const d = v.demo[(e as CustomEvent<number>).detail]; if (!d) return; stop(); s = { ...d }; draw(); });
-  draw();
+  draw(); settle(svg);
 });
 
 /* Questions and marks */

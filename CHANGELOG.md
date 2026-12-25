@@ -6,6 +6,8 @@
 - Words inside pictures now keep their exact size on every screen.
 - Game "Can you spot the trick?": 10 of 14 messages, calls, bills and letters in each round. Say if it is a trick, then tap the line that shows it.
 - "It has happened. What now?": 5 troubles, each with steps for now, today and this week, numbers to call and a sentence to say. With a safety card for the home.
+- New lesson "Health check-up": once a year, book it the company's way, a missed one is gone. The question sheet, the Policy X-ray and the tax lesson know it too.
+- Pictures no longer show all their parts for a moment when a page opens.
 
 ## 24 December 2026: the locked part has grown
 - 25 real policies of 12 companies in place of 10, with logos and official prices by PIN code, yearly and monthly.
