@@ -1,20 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import * as PAGE from '../src/data/pages/tricks';
-import { PROOFS, SIDES, type T4 } from '../src/data/schema';
+import { PROOFS, SIDES } from '../src/data/schema';
 import { TERMS } from '../src/data/terms';
 import { TRICKS } from '../src/data/tricks';
 import { when4 } from '../src/lib/dates';
 import { SCENES, icon, picture } from '../src/visuals/tricks';
+import { deva, fine, texts } from './texts';
 
-const deva = /[\u0900-\u097F]/;
-const texts = (v: unknown, path = ''): [string, T4][] => Array.isArray(v) && v.length === 4 && v.every((x) => typeof x === 'string') ? [[path, v as unknown as T4]] : v && typeof v === 'object' ? Object.entries(v).filter(([k]) => k !== 'learn').flatMap(([k, x]) => texts(x, `${path}.${k}`)) : [];
-const nums = (s: string) => (s.match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map((x) => x.replace(/,/g, '')).sort().join(' ');
-const fine = (path: string, x: T4) => {
-  expect(x.every((s) => s.trim().length > 0), path).toBe(true);
-  expect(deva.test(x[0]) || deva.test(x[3]), `${path}: Hindi letters in English or Hinglish`).toBe(false);
-  expect(new Set(x.map(nums)).size, `${path}: numbers differ: ${x.map(nums).join(' | ')}`).toBe(1);
-  for (const s of x) expect(s, path).not.toMatch(/—|…| {2}|\bbest\b/i);
-};
 /** News pages can name people, so they get no link. These are official papers, laws, orders and studies. */
 const LINKS = ['irdai.gov.in', 'qps.nhsrcindia.org', 'ijme.in', 'f1000research.com', 'taxguru.in', 'pmc.ncbi.nlm.nih.gov', 'sansad.in', 'www.pib.gov.in', 'cag.gov.in'];
 

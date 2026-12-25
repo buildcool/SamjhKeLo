@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import SpotScene from '../../components/SpotScene.astro';
+import T from '../../components/T.astro';
+import { SP as S, SPOTS } from '../../data/pages/spot';
+import { TRICKS } from '../../data/tricks';
+import { UI } from '../../data/ui';
+import { url } from '../../lib/url';
+const said = [['q', S.q], ['rt', S.rTrick], ['rn', S.rNormal], ['wt', S.wTrick], ['wn', S.wNormal]] as const;
+---
+<Base title="Can you spot the trick? A game about health insurance scams | SamjhKeLo" desc="10 messages, calls, bills and letters. Find the tricks, tap the line that shows it, and get marks out of 20." tab="safe" pic="spot">
+  <section class="band"><div class="in" id="spot"><h1><T t={S.h} /></h1><p style="margin-top:10px"><T t={S.sub} /></p>
+    <div data-game>
+      <div class="pips" aria-hidden="true">{Array.from({ length: 10 }, () => <i></i>)}</div>
+      <div class="spotg" data-state="q">
+        <div class="ask1" data-ask tabindex="-1" aria-live="polite">
+          <p class="small"><T t={UI.question} /> <b data-at>1</b>/10. <T t={UI.marks} />: <b data-marks>0</b></p>
+          {said.map(([k, x]) => <h2 data-p={k} hidden={k !== 'q'}><T t={x} /></h2>)}
+          <p data-p2="tap" hidden><T t={S.tap} /></p><p data-p2="hit" hidden><T t={S.hit} /></p><p data-p2="miss" hidden><T t={S.miss} /></p>
+        </div>
+        <div class="scns">{SPOTS.map((s) => <SpotScene s={s} />)}</div>
+        <div class="yn" data-yn><button type="button" data-say="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v5M12 17.500v.5" /></svg><span><T t={S.yes} /></span></button><button type="button" data-say="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6" /></svg><span><T t={S.no} /></span></button></div>
+        <div class="act3">
+          {SPOTS.map((s) => <div data-why={s.id} hidden><p class="whyy"><T t={s.why} /></p>{s.go && <p><a href={url(`safe/tricks/${s.go}/`)}><T t={S.read} /></a></p>}</div>)}
+          <div class="row"><button type="button" class="main" data-next hidden><span data-n0><T t={UI.next} /></span><span data-n1 hidden><T t={S.end} /></span></button></div>
+        </div>
+      </div>
+      <p class="small"><T t={S.made} /></p>
+    </div>
+    <div data-result hidden tabindex="-1"><h2><T t={UI.marks} /></h2><div class="score" data-total></div>
+      <p class="lead" data-r="top"><T t={S.top} /></p><p class="lead" data-r="mid"><T t={S.mid} /></p><p class="lead" data-r="low"><T t={S.low} /></p>
+      <ul class="soon">{SPOTS.filter((s) => s.go).map((s) => <li data-link={s.id} hidden><a href={url(`safe/tricks/${s.go}/`)}><T t={TRICKS.find((x) => x.id === s.go)!.name} /></a></li>)}</ul>
+      <div class="row"><button type="button" class="main" data-again><span><T t={S.again} /></span></button><a class="btn" data-dare href="https://wa.me/" target="_blank" rel="noopener"><T t={S.dare} /></a><a class="btn" href={url('safe/tricks/')}><T t={S.all} /></a></div><p hidden data-text><T t={S.dareText} /></p></div>
+  </div></section>
+  <script>import '../../lib/spot';</script>
+</Base>

@@ -169,3 +169,5 @@ export const WALL = { hospital: ['#dcf0ea', '#a9d3c7'], company: ['#e2ebfb', '#b
 export const room = (g: keyof typeof WALL, body: string, back = ''): string => `<rect width="520" height="270" fill="${WALL[g][0]}"/><rect y="230" width="520" height="40" fill="${WALL[g][1]}"/>${back}<g stroke="${C.ink}" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round">${body}</g>`;
 /** The other person is far away, on the phone: the wall is cut in two. */
 export const line = (): string => '<path d="M0 0h196l-14 34 26 40-30 44 26 46-24 48 14 58H0z" fill="#d2c5f0"/>';
+/** Head and shoulders of one person, for a round picture. Middle at 0,0. */
+export const portrait = (l: Look): string => still(0, () => `<g transform="translate(-140 -224) scale(1.4)">${them(l, { face: 'smile' })}</g>`);

@@ -1,0 +1,33 @@
+---
+import Aloud from '../../components/Aloud.astro';
+import Base from '../../layouts/Base.astro';
+import T from '../../components/T.astro';
+import { BLANKS, CARD as K, HELP_CHECKED, HP as S, NUMBERS, RULES, TROUBLES, WHEN } from '../../data/pages/help';
+import { SHEET } from '../../data/pages/questions';
+import { TR } from '../../data/pages/tricks';
+import { UI } from '../../data/ui';
+import { day4 } from '../../lib/dates';
+import { url } from '../../lib/url';
+import { face } from '../../visuals/tricks';
+const ph = 'M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2z';
+---
+<Base title="It has happened. What now? First-hour help | SamjhKeLo" desc="Money gone, a hospital that wants more, a claim that is refused, a policy you did not want, or somebody using your ID: what to do now, today and this week." tab="safe" pic="help">
+  <section class="band"><div class="in" id="help"><h1><T t={S.h} /></h1><p style="margin-top:10px"><T t={S.sub} /></p>
+    <h2 class="sr" id="hw"><T t={S.which} /></h2>
+    <div class="trb" role="group" aria-labelledby="hw">{TROUBLES.map((x, i) => <button type="button" data-t={x.id} aria-pressed={String(!i)}><svg viewBox="-50 -50 100 100" aria-hidden="true"><g stroke="#1e1a33" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round" set:html={face(x.pic)} /></svg><span><T t={x.n} /></span></button>)}</div>
+    <div class="helpg"><div><Aloud />
+    {TROUBLES.map((x, i) => <div data-panel={x.id} id={`t-${x.id}`} hidden={i > 0}><h2 tabindex="-1"><T t={x.n} /></h2>
+      <ol class="rail">{x.steps.map((s, n) => <li class={`w-${s.w}`}><span class="rp"><svg viewBox="-50 -50 100 100" aria-hidden="true"><g stroke="#1e1a33" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round" set:html={face(s.pic)} /></svg></span>
+        <div>{x.steps[n - 1]?.w !== s.w && <p class="rw"><T t={WHEN[s.w]} /></p>}<h3><T t={s.n} /></h3><p data-d><T t={s.d} /></p>
+          {s.say && <p class="rs"><small><T t={S.say} /></small><span class="bub"><T t={s.say} /></span></p>}
+          {(s.tel || s.href || s.go) && <p class="act2">{s.tel && <a class="btn main" href={`tel:${s.tel}`} aria-label={`${TR.call[0]} ${s.tel}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={ph} /></svg>{s.tel}</a>}{s.go && <a class="btn" href={url(s.go)}><T t={s.goN!} /></a>}{s.href && <a href={s.href} target="_blank" rel="noopener">{s.site}</a>}</p>}</div></li>)}</ol>
+      <p class="small"><T t={S.src} />: {x.src.map((q, k) => <>{k > 0 && '; '}{q.url ? <a href={q.url}>{q.s}</a> : q.s}</>)}. <T t={UI.checked} /> <time datetime={HELP_CHECKED}><T t={day4(HELP_CHECKED)} /></time>.</p></div>)}
+      </div>
+      <aside id="card"><div class="scard"><p class="sch"><T t={K.h} /></p>
+        <ul>{NUMBERS.map((n) => <li><a href={`tel:${n.no}`}><b>{n.no}</b><span><T t={n.n} /></span></a></li>)}</ul>
+        <h3><T t={K.rules} /></h3><ol>{RULES.map((r) => <li><T t={r} /></li>)}</ol>
+        <h3><T t={K.fill} /></h3><dl>{BLANKS.map((b) => <div><dt><T t={b} /></dt><dd></dd></div>)}</dl></div>
+        <p class="noprint" style="margin-top:12px"><T t={K.sub} /></p><div class="row noprint"><button type="button" class="main" data-save><span><T t={K.save} /></span></button><button type="button" data-print><span><T t={SHEET.print} /></span></button></div></aside>
+    </div></div></section>
+  <script>import '../../lib/help';</script>
+</Base>

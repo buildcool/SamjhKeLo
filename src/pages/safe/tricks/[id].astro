@@ -5,6 +5,7 @@ import Ladder from '../../../components/Ladder.astro';
 import SideIcon from '../../../components/SideIcon.astro';
 import Strip from '../../../components/Strip.astro';
 import T from '../../../components/T.astro';
+import { HP, troubleOf } from '../../../data/pages/help';
 import { HELP, PROOF_NAME, SIDE_NAME, TR as S } from '../../../data/pages/tricks';
 import type { Trick } from '../../../data/schema';
 import { TERMS } from '../../../data/terms';
@@ -16,6 +17,7 @@ export const getStaticPaths = () => TRICKS.map((x, i) => ({ params: { id: x.id }
 interface Props { x: Trick; next: Trick }
 const { x, next } = Astro.props;
 const steps = [[S.s1, x.hear], [S.s2], [S.s3, x.tell]] as const;
+const fit = troubleOf(x.id, x.help ?? x.who);
 const words = x.learn.map((id) => TERMS.find((t) => t.id === id)!);
 ---
 <Base title={`${x.name[0]}: how to stay safe | SamjhKeLo`} desc={`${x.name[3]}. ${x.steps[1][0]}`} tab="safe" pic={`trick-${x.id}`}>
@@ -33,7 +35,7 @@ const words = x.learn.map((id) => TERMS.find((t) => t.id === id)!);
       <div class="stuck g"><h2><T t={S.safe} /></h2><ul class="marks">{x.safe.map((s) => <li><T t={s} /></li>)}</ul></div>
       <div><h2><T t={S.words} /></h2><p class="wl">{words.map((w) => <a class="btn" href={url(`learn/${w.id}/`)}><T t={w.name} /></a>)}</p></div>
     </div></section>
-    <section class="band thin"><div class="in"><h2><T t={S.done} /></h2><Ladder list={HELP[x.help ?? x.who]} /></div></section>
+    <section class="band thin"><div class="in"><h2><T t={S.done} /></h2><Ladder list={HELP[x.help ?? x.who]} />{fit && <p><a class="btn" href={url(`safe/help/#${fit.id}`)}><span><T t={HP.steps} />: <T t={fit.n} /></span></a></p>}</div></section>
     <section class="band thin"><div class="in"><h2><T t={S.cases} /></h2>
       <ul class="cases">{x.cases.map((c) => <li><p class="when"><span class={`chip k-${c.kind}`}><T t={PROOF_NAME[c.kind].n} /></span> <time datetime={c.d}><T t={when4(c.d)} /></time></p><p><T t={c.text} /></p><p class="small"><T t={UI.source} />: {c.url ? <a href={c.url}>{c.src}</a> : c.src}</p></li>)}</ul>
       <p class="small"><T t={S.noNames} /> <T t={UI.checked} /> <time datetime={x.checked}><T t={day4(x.checked)} /></time>.</p>

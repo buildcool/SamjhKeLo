@@ -4,21 +4,22 @@ import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT ?? '@playwright/test');
 const site = process.env.SITE ?? 'http://localhost:4392/SamjhKeLo/'; const only = process.argv.slice(2);
 const tricks = readdirSync('src/content/tricks').flatMap((f) => [...readFileSync(`src/content/tricks/${f}`, 'utf8').matchAll(/^ {4}id: '([a-z-]+)'/gm)].map((m) => `trick-${m[1]}`));
-const ids = ['home', 'tricks', ...tricks, ...readdirSync('src/content/terms').map((f) => f.replace(/^\d+-|\.ts$/g, ''))].filter((i) => !only.length || only.includes(i));
+const own2 = { spot: '.scn.chat', help: '.scard ul' };
+const ids = ['home', 'tricks', ...Object.keys(own2), ...tricks, ...readdirSync('src/content/terms').map((f) => f.replace(/^\d+-|\.ts$/g, ''))].filter((i) => !only.length || only.includes(i));
 mkdirSync('public/og', { recursive: true }); const b = await chromium.launch();
 await Promise.all([0, 1, 2, 3].map(async () => { const p = await b.newPage({ viewport: { width: 1200, height: 630 }, colorScheme: 'light' }); await p.addInitScript(() => localStorage.setItem('skl-prefs', '{"lang":"bolchaal","view":"still"}'));
   for (let id; (id = ids.shift());) {
     const list = id === 'tricks', trick = id.startsWith('trick-'); let own = null;
     if (list) { await p.goto(`${site}safe/tricks/`); own = await p.evaluate(() => ['h1 .bolchaal', 'h1 .en', 'h1 + p .bolchaal'].map((q) => document.querySelector(q).textContent.trim())); }
-    await p.goto(id === 'home' ? site : list ? `${site}safe/tricks/bill-grows/` : trick ? `${site}safe/tricks/${id.slice(6)}/` : `${site}learn/${id}/`);
-    await p.evaluate(async ({ home, own, trick }) => {
-      const t = (q) => document.querySelector(q)?.textContent.trim() ?? ''; const svg = document.querySelector('.scene').cloneNode(true);
-      const h = own ? own[0] : home ? 'हेल्थ इंश्योरेंस, आसान भाषा में' : t('h1 .bolchaal'), e = own ? own[1] : home ? 'Health insurance in plain words' : t('h1 .en'), l = own ? own[2] : trick ? `${t('.saybox h2 .bolchaal')}: "${t('.saybox .q .bolchaal')}"` : home ? '46 शब्द, चलती पिक्चर, असली पॉलिसी लाइनें। हम कुछ बेचते नहीं।' : t('.lead .bolchaal');
+    await p.goto(id === 'home' ? site : list ? `${site}safe/tricks/bill-grows/` : trick ? `${site}safe/tricks/${id.slice(6)}/` : own2[id] ? `${site}safe/${id}/` : `${site}learn/${id}/`);
+    await p.evaluate(async ({ home, own, trick, el }) => {
+      const t = (q) => document.querySelector(q)?.textContent.trim() ?? ''; const svg = document.querySelector(el ?? '.scene').cloneNode(true); svg.hidden = false; const sub = el && t('h1 + p .bolchaal');
+      const h = own ? own[0] : home ? 'हेल्थ इंश्योरेंस, आसान भाषा में' : t('h1 .bolchaal'), e = own ? own[1] : home ? 'Health insurance in plain words' : t('h1 .en'), l = sub ? sub : own ? own[2] : trick ? `${t('.saybox h2 .bolchaal')}: "${t('.saybox .q .bolchaal')}"` : home ? '46 शब्द, चलती पिक्चर, असली पॉलिसी लाइनें। हम कुछ बेचते नहीं।' : t('.lead .bolchaal');
       document.body.innerHTML = '<div class="og"><div><h1></h1><h2></h2><p></p><b>Samjh<i>Ke</i>Lo</b></div><span></span></div>'; const o = document.querySelector('.og');
-      o.querySelector('h1').textContent = h; o.querySelector('h2').textContent = e; o.querySelector('p').textContent = l; o.querySelector('span').append(svg);
-      const s = document.createElement('style'); s.textContent = 'body{margin:0;padding:0!important}.og{width:1200px;height:630px;box-sizing:border-box;padding:44px;background:#ffd02e;color:#1e1a33;display:grid;grid-template-columns:1fr 590px;gap:36px;align-items:center}.og h1{font-size:66px;line-height:1.08;margin:0}.og h2{font:700 32px/1.2 Mukta;margin:10px 0 16px}.og p{font:600 31px/1.35 Mukta;margin:0 0 24px}.og b{font:800 38px "Baloo 2"}.og i{font-style:normal;color:#d01f2e}.og span{border:8px solid #0a4fb5;display:block}.og svg{border-radius:0}'; document.head.append(s);
+      o.querySelector('h1').textContent = h; o.querySelector('h2').textContent = e; o.querySelector('p').textContent = l; const hold = o.querySelector('span'); if (el?.startsWith('.scard')) { const c = document.createElement('div'); c.className = 'scard'; c.style.padding = '0'; c.append(svg); hold.append(c); } else hold.append(svg);
+      const s = document.createElement('style'); s.textContent = 'body{margin:0;padding:0!important}.og{width:1200px;height:630px;box-sizing:border-box;padding:44px;background:#ffd02e;color:#1e1a33;display:grid;grid-template-columns:1fr 590px;gap:36px;align-items:center}.og h1{font-size:66px;line-height:1.08;margin:0}.og h2{font:700 32px/1.2 Mukta;margin:10px 0 16px}.og p{font:600 31px/1.35 Mukta;margin:0 0 24px}.og b{font:800 38px "Baloo 2"}.og i{font-style:normal;color:#d01f2e}.og>span{border:8px solid #0a4fb5;display:block;overflow:hidden;max-height:530px}.og>span>:not(svg){max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;zoom:1.2}.og a{text-decoration:none!important}.og>span p{margin:0!important}.og svg{border-radius:0}'; document.head.append(s);
       let n = 66; const h1 = o.querySelector('h1'); while (o.firstChild.scrollHeight > 540 && n > 40) h1.style.fontSize = (n -= 4) + 'px'; await document.fonts.ready;
-    }, { home: id === 'home', own, trick });
+    }, { home: id === 'home', own, trick, el: own2[id] });
     await p.waitForTimeout(150); await p.screenshot({ path: `public/og/${id}.jpg`, type: 'jpeg', quality: 80 });
   } await p.close(); }));
 await b.close(); console.log('pictures done');

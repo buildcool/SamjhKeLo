@@ -1,0 +1,13 @@
+---
+import T from './T.astro';
+import { SP, type Spot } from '../data/pages/spot';
+import { face } from '../visuals/tricks';
+/** One situation of the game: a chat, a call, a web page or a paper. Each line can be tapped. */
+interface Props { s: Spot }
+const { s } = Astro.props;
+---
+<div class={`scn ${s.look}`} data-spot={s.id} data-trick={+s.trick} data-show={s.show.join()} hidden>
+  <p class="scnh"><svg viewBox="-50 -50 100 100" aria-hidden="true"><g stroke="#1e1a33" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round" set:html={face(s.pic)} /></svg><b><T t={s.at} /></b></p>
+  {s.know && <p class="scnk"><b><T t={SP.know} /></b> <T t={s.know} /></p>}
+  <div class="lns">{s.lines.map((l, i) => <button type="button" class="ln" data-ln={i} style={`--i:${i}`} disabled><span><T t={l.t} /></span>{l.v && <b><T t={l.v} /></b>}</button>)}</div>
+</div>
