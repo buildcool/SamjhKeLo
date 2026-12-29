@@ -1,0 +1,6 @@
+---
+import T from './T.astro';
+import { UI } from '../data/ui';
+const list = [['system', UI.system], ['light', UI.light], ['dark', UI.dark]] as const;
+---
+<div id="theme" popover role="group" aria-label="Light or dark">{list.map(([v, t]) => <button type="button" data-pref="theme" data-v={v} popovertarget="theme" popovertargetaction="hide"><span><T t={t} /></span></button>)}</div>

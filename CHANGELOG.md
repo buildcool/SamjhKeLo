@@ -1,6 +1,7 @@
 # Changelog
 
 ## 29 December 2026: ready for everyone
+- Button on top for light, dark or the same as the device. Also in the settings. It works in the locked part too. On small phones the settings button now says only "Language".
 - Home page starts with 5 needs: understand, buy, have a policy, someone in hospital, something wrong. The locked part is no longer shown there.
 - New page "About SamjhKeLo": who we are and are not, where facts come from, that computer tools (AI) made it, what the site cannot do, privacy, and how to report a mistake.
 - First visit from a link: the 4 languages are on top until one is chosen.
