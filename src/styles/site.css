@@ -227,6 +227,7 @@ svg text{text-rendering:geometricPrecision}
 .ask1st{display:none}[data-ask] .ask1st{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:560px;padding:10px max(5vw,16px) 0}.ask1st button{padding-inline:4px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 .tbtn{flex:none;width:46px;padding:0!important;display:grid;place-items:center}.tbtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.tbtn path{display:none}[data-theme=system] .t-system,[data-theme=light] .t-light,[data-theme=dark] .t-dark{display:inline}
-.top{column-gap:12px}@media(min-width:1001px){.top .tabs{margin-inline-end:14px}}@media(max-width:350px){.brand{font-size:1.2rem}}.top .narrow{display:none}@media(max-width:1000px){.top{column-gap:8px}.top .wide{display:none}.top .narrow{display:inline}}
+.top{column-gap:12px}@media(min-width:1001px){.top .tabs{margin-inline-end:14px}}.top .narrow{display:none}@media(max-width:1000px){.top{column-gap:8px}.top .wide{display:none}.top .narrow{display:inline}}
 #theme{position:fixed;inset:70px max(5vw,16px) auto auto;margin:0;border:3px solid var(--frame);background:var(--board);color:var(--ink);padding:10px;width:200px}#theme:popover-open{display:grid;gap:6px}
-@media(min-width:821px) and (max-width:1000px){.tabs{gap:15px}}
+@media(min-width:821px) and (max-width:1000px){.tabs{gap:11px}.brand{font-size:1.3rem}}
+@media(max-width:380px){.top{column-gap:5px}.top button{padding-inline:7px}.tbtn{width:44px}[data-size=big] .brand{font-size:1.2rem}}@media(max-width:350px){.brand,[data-size=big] .brand{font-size:1.08rem}}
