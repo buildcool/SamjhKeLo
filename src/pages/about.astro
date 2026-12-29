@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+import { ABOUT, MAIL, PARTS, TELL } from '../data/pages/about';
+---
+<Base title="About SamjhKeLo, privacy and how we check facts" desc="A free, independent site that explains health insurance. It sells nothing, has no tracking and shows its sources.">
+  <section class="band"><div class="in"><h1><T t={ABOUT.h} /></h1><p class="lead" style="margin-top:10px"><T t={ABOUT.sub} /></p>
+    {PARTS.map((s) => <section id={s.id} style="margin-top:34px;max-width:74ch"><h2><T t={s.h} /></h2>{s.p.map((x) => <p style="margin-top:8px"><T t={x} /></p>)}
+      {s.id === 'mistake' && <div class="row">{MAIL && <a class="btn main" href={`mailto:${MAIL}?subject=SamjhKeLo`}><T t={TELL.mail} /></a>}<a class="btn" href="https://github.com/buildcool/SamjhKeLo/issues/new"><T t={TELL.form} /></a></div>}</section>)}
+  </div></section>
+</Base>

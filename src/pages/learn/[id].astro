@@ -15,7 +15,7 @@ const { term: x, next } = Astro.props;
 const src = [...new Set([x.clause.source, ...(x.sources ?? [])])].map((k) => SOURCES[k]);
 const n = 4 + x.quiz.length;
 ---
-<Base title={`${x.name[0]}: meaning with example | SamjhKeLo`} desc={`${x.line[0]} ${x.line[3]}`} tab="learn" pic={x.id}>
+<Base title={`${x.name[0]}: meaning in Hindi and English, with example | SamjhKeLo`} desc={`${x.line[0]} ${x.line[3]}`} tab="learn" pic={x.id}>
   <article class="lesson in" style="padding-inline:16px;max-width:1152px">
     <Aloud />
     <section class="on" tabindex="-1"><div class="two lesson1"><div><h1><T t={x.name} /></h1><p class="lead" style="margin-top:10px"><T t={x.line} /></p><p><T t={x.story} /></p>

@@ -10,6 +10,7 @@ export const setPref = (k: Pref, v: string): void => {
   if (!(PREFS[k] as readonly string[]).includes(v)) return;
   const d = document.documentElement;
   d.dataset[k] = v;
+  if (k === 'lang') delete d.dataset.ask;
   d.lang = LANG_CODE[LANGS.indexOf(getPref('lang') as (typeof LANGS)[number])] ?? 'en-IN';
   d.classList.toggle('stepped', getPref('layout') === 'steps' && !!document.querySelector('.lesson'));
   try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries((Object.keys(PREFS) as Pref[]).map((x) => [x, getPref(x)])))); } catch { /* private window */ }

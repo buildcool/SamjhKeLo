@@ -7,11 +7,15 @@ import '@fontsource/baloo-2/800.css';
 import '../styles/site.css';
 import T from '../components/T.astro';
 import Prefs from '../components/Prefs.astro';
-import { UI } from '../data/ui';
+import { LANG_NAMES, UI } from '../data/ui';
+import { LANGS } from '../data/schema';
+import mukta from '@fontsource/mukta/files/mukta-latin-400-normal.woff2?url';
+import baloo from '@fontsource/baloo-2/files/baloo-2-latin-800-normal.woff2?url';
 import { TAB } from '../data/pages/hub';
+import { ABOUT, PARTS, SHARE } from '../data/pages/about';
 import { url } from '../lib/url';
-interface Props { title: string; desc: string; tab?: string; /** link picture in public/og */ pic?: string; /** keep search engines away */ noindex?: boolean }
-const { title, desc, tab, pic = 'home', noindex = false } = Astro.props;
+interface Props { title: string; desc: string; tab?: string; /** link picture in public/og */ pic?: string; /** keep search engines away */ noindex?: boolean; /** the page has its own language buttons */ langs?: boolean }
+const { title, desc, tab, pic = 'home', noindex = false, langs = false } = Astro.props;
 const og = new URL(url(`og/${pic}.jpg`), Astro.site);
 const tabs = [
   { id: 'learn', href: url('learn/'), t: UI.learn, d: 'M12 6C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2v15' },
@@ -26,12 +30,13 @@ const tabs = [
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>{title}</title><meta name="description" content={desc} />{noindex && <meta name="robots" content="noindex" />}
-  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} /><link rel="icon" href={url('icon.svg')} type="image/svg+xml" /><link rel="apple-touch-icon" href={url('icon-192.png')} /><link rel="manifest" href={url('manifest.webmanifest')} />
+  {[mukta, baloo].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} /><link rel="icon" href={url('icon.svg')} type="image/svg+xml" /><link rel="apple-touch-icon" href={url('icon-192.png')} /><link rel="manifest" href={url('manifest.webmanifest')} />
   <meta property="og:type" content="website" /><meta property="og:site_name" content="SamjhKeLo" /><meta property="og:title" content={title} /><meta property="og:description" content={desc} /><meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} /><meta property="og:image" content={og} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#ffd02e" media="(prefers-color-scheme: light)" /><meta name="theme-color" content="#1d4340" media="(prefers-color-scheme: dark)" />
   <script is:inline>
     (function (d) { var v = { lang: ['en', 'hi', 'bolchaal', 'hinglish'], view: ['motion', 'still', 'text'], speed: ['normal', 'slow'], size: ['normal', 'big'], layout: ['steps', 'all'] }, s = {};
       try { s = JSON.parse(localStorage.getItem('skl-prefs')) || {}; } catch (e) {}
+      if (!s.lang) d.dataset.ask = '1';
       if (!s.lang && /^hi/.test(navigator.language || '')) s.lang = 'bolchaal';
       for (var k in v) if (v[k].indexOf(s[k]) > -1) d.dataset[k] = s[k];
       d.lang = { en: 'en-IN', hi: 'hi', bolchaal: 'hi', hinglish: 'hi-Latn' }[d.dataset.lang]; d.dataset.js = '1'; })(document.documentElement);
@@ -45,8 +50,9 @@ const tabs = [
     <button type="button" popovertarget="prefs"><span><T t={UI.settings} /></span></button>
   </header>
   <Prefs />
+  {!langs && <div class="ask1st noprint" role="group" aria-label="Language">{LANGS.map((l, i) => <button type="button" data-pref="lang" data-v={l} lang={i % 3 ? 'hi' : 'en'}>{LANG_NAMES[i]}</button>)}</div>}
   <main id="main"><slot /></main>
-  <footer class="foot small"><div class="in"><p><T t={UI.legal} /></p><p><T t={UI.privacy} /></p><p><a href="https://github.com/buildcool/SamjhKeLo/issues/new"><T t={UI.report} /></a></p></div></footer>
+  <footer class="foot small"><div class="in"><p><T t={UI.legal} /></p><p><T t={UI.privacy} /></p><p class="fline"><a href={url('about/')}><T t={ABOUT.h} /></a> <a href={url('about/#privacy')}><T t={PARTS.find((x) => x.id === 'privacy')!.h} /></a> <a href={url('about/#mistake')}><T t={UI.report} /></a> <a data-tell={JSON.stringify(SHARE.msg)} data-home={new URL(url(''), Astro.site)} href="https://wa.me/" target="_blank" rel="noopener"><T t={SHARE.b} /></a></p></div></footer>
   <script>import '../lib/app';</script>
 </body>
 </html>

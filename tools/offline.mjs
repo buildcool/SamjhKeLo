@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = `${d}/${f}`; return statSync(p).isDirectory() ? walk(p) : [p]; });
 export default function offline(base) {
   return { name: 'offline', hooks: { 'astro:build:done': ({ dir }) => {
-    const root = fileURLToPath(dir).replace(/\/$/, ''); const files = walk(root).filter((f) => !/\/(video|og)\/|sw\.js$|\.woff$|latin-ext/.test(f)).sort();
+    const root = fileURLToPath(dir).replace(/\/$/, ''); const files = walk(root).filter((f) => !/\/(video|og)\/|sw\.js$|(sitemap\.xml|robots\.txt|404\.html)$|\.woff$|latin-ext/.test(f)).sort();
     const id = createHash('sha256'); files.forEach((f) => id.update(f).update(readFileSync(f)));
     const urls = files.map((f) => base + f.slice(root.length + 1).replace(/index\.html$/, ''));
     writeFileSync(`${root}/sw.js`, `const NAME = 'skl-${id.digest('hex').slice(0, 12)}', HOME = ${JSON.stringify(base)}, FILES = ${JSON.stringify(urls)};

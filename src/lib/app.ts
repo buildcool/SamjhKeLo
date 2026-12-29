@@ -101,3 +101,10 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
   const tell = () => all<HTMLElement>('[data-saved]').forEach((e) => { e.hidden = false; });
   addEventListener('load', () => { navigator.serviceWorker.register(import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'sw.js').then(() => navigator.serviceWorker.ready).then(tell).catch(() => { /* private window */ }); });
 }
+
+/* Tell a friend, in the chosen language */
+all<HTMLAnchorElement>('[data-tell]').forEach((a) => a.addEventListener('click', () => { const m: string[] = JSON.parse(a.dataset.tell!); a.href = 'https://wa.me/?text=' + encodeURIComponent(`${m[['en', 'hi', 'bolchaal', 'hinglish'].indexOf(getPref('lang'))]} ${a.dataset.home}`); }));
+
+/* Keep it as an app: only shown when the browser offers it */
+const install = document.querySelector<HTMLButtonElement>('[data-install]');
+if (install) addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); install.hidden = false; install.onclick = async () => { install.hidden = true; await (e as Event & { prompt(): Promise<void> }).prompt(); }; });

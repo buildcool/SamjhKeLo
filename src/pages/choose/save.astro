@@ -21,7 +21,7 @@ const big = words.replace(/font-size="\d+"/, 'font-size="21"');
           <g set:html={person(46, 276, { top: '#ff7a1a', long: true, s: 1 })} />
           <g set:html={S.a.map((x, i) => `<text class="l ${['en', 'hi', 'bolchaal', 'hinglish'][i]}" x="175" y="40" ${big}>${x}</text>`).join('') + S.c.map((x, i) => `<text class="l ${['en', 'hi', 'bolchaal', 'hinglish'][i]}" x="385" y="40" ${big}>${x}</text>`).join('') + S.b.map((x, i) => `<text class="l ${['en', 'hi', 'bolchaal', 'hinglish'][i]}" x="385" y="277" ${big}>${x}</text>`).join('')} />
           <path data-line d="M100 0h360" stroke="#d01f2e" stroke-width="6" stroke-dasharray="14 9" /></svg>
-        <div class="cmp" aria-live="polite">{[S.one, S.two].map((n, i) => <div><h3><T t={n} /></h3><p><small><T t={S.price} /></small><b data-price={i}></b></p><p class="p"><small><T t={S.pays} /></small><b data-c={i}></b></p><p class="y"><small><T t={UI.you} /></small><b data-y={i}></b></p></div>)}</div>
+        <div class="cmp" aria-live="polite">{[S.one, S.two].map((n, i) => <div><h2 class="h3"><T t={n} /></h2><p><small><T t={S.price} /></small><b data-price={i}></b></p><p class="p"><small><T t={S.pays} /></small><b data-c={i}></b></p><p class="y"><small><T t={UI.you} /></small><b data-y={i}></b></p></div>)}</div>
       </div></div>
     <p class="say"><T t={S.warn} /></p>
     <p><a href={url('learn/super-top-up/')}><T t={S.lesson} /></a></p>

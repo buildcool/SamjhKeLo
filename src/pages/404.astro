@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+import Wants from '../components/Wants.astro';
+import { LOST } from '../data/pages/about';
+---
+<Base title="Page not found | SamjhKeLo" desc="This page is not here. Start again from the home page." noindex>
+  <section class="band"><div class="in"><h1><T t={LOST.h} /></h1><p style="margin:10px 0 18px"><T t={LOST.p} /></p><Wants /></div></section>
+</Base>

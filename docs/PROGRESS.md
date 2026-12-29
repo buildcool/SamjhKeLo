@@ -54,6 +54,12 @@ Take the first open item. Tick it when it is tested and pushed.
 - [x] Hindi videos with captions for all 39 tricks (a person must still listen to the voice)
 - [x] "What changed": 9 more items, and a mark for rules that start on a later day
 
+## Step 8: open for everyone (owner's request of 29 December 2026)
+- [x] Needs on the home page, languages on the first visit, about and privacy page, error page, sharing, sitemap, video information for Google
+- [x] Launch guide `docs/LAUNCH.md`, and a text for each video (`python3 tools/video-texts.py` after a build)
+- [ ] Public address for mistakes: put it in `MAIL` in `src/data/pages/about.ts` (waits for the owner)
+- [ ] Google Search Console tag (waits for the owner)
+
 ## Waiting for the owner
 - A real person should read the Hindi and bolchaal texts.
 - A lawyer should check the site, and the locked policies, before anything is unlocked or shared widely.

@@ -1,5 +1,13 @@
 # Changelog
 
+## 29 December 2026: ready for everyone
+- Home page starts with 5 needs: understand, buy, have a policy, someone in hospital, something wrong. The locked part is no longer shown there.
+- New page "About SamjhKeLo": who we are and are not, where facts come from, that computer tools (AI) made it, what the site cannot do, privacy, and how to report a mistake.
+- First visit from a link: the 4 languages are on top until one is chosen.
+- "Send to a friend" in the chosen language, "Keep it as an app" when the phone offers it, and a helpful page for wrong links.
+- For search engines: `sitemap.xml` without the locked page, and video information on each page with a video.
+- Launch guide `docs/LAUNCH.md` and texts for all 86 videos `docs/VIDEO-TEXTS.md`.
+
 ## 25 December 2026: tricks and scams
 - Every trick now has a short Hindi video with English and Hinglish captions.
 - 25 December 2026: "What changed" has 9 more items, checked at their source: loans and policies, money back after small online fraud, NPS Swasthya, claim numbers each month, 1600 calls, and four plans that are not a rule today. New mark "Starts on this day". Corrected: the Karnataka rule about medicine prices on bills is on hold, so it no longer stands as a rule on the page of a trick.
