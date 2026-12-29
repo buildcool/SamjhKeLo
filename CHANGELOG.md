@@ -1,6 +1,8 @@
 # Changelog
 
 ## 29 December 2026: ready for everyone
+- Icons on all buttons, in the open and in the locked part: the same action has the same icon everywhere. Only answers, days and languages are plain words. A test watches this.
+- Light is now the look for every new visitor, also on a phone that is set to dark.
 - Button on top for light, dark or the same as the device. Also in the settings. It works in the locked part too. On small phones the settings button now says only "Language".
 - Home page starts with 5 needs: understand, buy, have a policy, someone in hospital, something wrong. The locked part is no longer shown there.
 - New page "About SamjhKeLo": who we are and are not, where facts come from, that computer tools (AI) made it, what the site cannot do, privacy, and how to report a mistake.

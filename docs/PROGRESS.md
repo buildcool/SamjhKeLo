@@ -56,7 +56,8 @@ Take the first open item. Tick it when it is tested and pushed.
 
 ## Step 8: open for everyone (owner's request of 29 December 2026)
 - [x] Needs on the home page, languages on the first visit, about and privacy page, error page, sharing, sitemap, video information for Google
-- [x] Light, dark or same as the device: button on top and in the settings
+- [x] Light (default), dark or same as the device: button on top and in the settings
+- [x] Icons on all buttons: `src/styles/icons.css`. The locked part names its own buttons at the end of its `style.css`
 - [x] Launch guide `docs/LAUNCH.md`, and a text for each video (`python3 tools/video-texts.py` after a build)
 - [x] Reporting a mistake: the owner chose to keep only the GitHub form (29 December 2026). To add an email later, put it in `MAIL` in `src/data/pages/about.ts`
 - [ ] Google Search Console tag (waits for the owner)

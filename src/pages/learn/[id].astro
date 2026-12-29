@@ -28,7 +28,7 @@ const n = 4 + x.quiz.length;
       <div class="askit"><h2><T t={UI.ask} /></h2><p class="q" style="margin-top:10px"><T t={x.ask} /></p><div class="row"><a class="btn" data-wa href="https://wa.me/" target="_blank" rel="noopener"><T t={UI.share} /></a><button type="button" data-card={x.id}><span><T t={UI.picture} /></span></button></div></div></div></section>
     {x.quiz.map((q, i) => <section tabindex="-1"><p class="small"><T t={UI.question} /> {i + 1}/{x.quiz.length}</p><Quiz q={q} term={x.id} n={i} /></section>)}
     <section tabindex="-1"><h2><T t={UI.marks} /></h2><div class="score" data-score={x.id}>0/2</div><div class="row"><a class="btn main" href={url(`learn/${next.id}/`)}><T t={UI.nextTerm} />: <T t={next.name} /></a><button type="button" data-again><span><T t={UI.again} /></span></button></div></section>
-    <div class="bar"><button type="button"><span><T t={UI.back} /></span></button><div class="dots" aria-hidden="true">{Array.from({ length: n }, () => <i></i>)}</div><button type="button" class="main"><span><T t={UI.next} /></span></button></div>
+    <div class="bar"><button type="button" data-i="back"><span><T t={UI.back} /></span></button><div class="dots" aria-hidden="true">{Array.from({ length: n }, () => <i></i>)}</div><button type="button" class="main" data-i="next"><span><T t={UI.next} /></span></button></div>
   </article>
   <script is:inline>document.documentElement.classList.toggle('stepped', document.documentElement.dataset.layout === 'steps' && document.documentElement.dataset.js === '1');</script>
 </Base>

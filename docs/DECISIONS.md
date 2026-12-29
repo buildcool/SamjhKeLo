@@ -13,5 +13,6 @@
 - **D11 The X-ray only finds words.** `src/lib/xray.ts` has 16 word rules. It never says whether a policy is good. The PDF reader (pdf.js, Apache-2.0) runs on the device, and a browser test checks that nothing from the file is sent or saved.
 - **D12 Offline copy.** `tools/offline.mjs` writes `sw.js` after each build. A new version replaces the old copy by itself. Videos and link pictures stay online.
 - **D13 Link pictures** are made with `node tools/og.mjs [lesson ids]`. Run it for a new or renamed lesson.
+- **D16 Icons are drawn by CSS** (`src/styles/icons.css`): one list of pictures, one list of buttons. Screen readers do not hear them, and all 4 languages share them. Light is the default look (owner, 29 December 2026).
 - **D15 Search engines.** `tools/sitemap.mjs` writes the list of pages. Google does not read `robots.txt` in a sub-folder, so the owner sends the sitemap in Search Console. The locked page has `noindex`.
 - **D14 Real policies are locked.** They are made in a private repo. Only `public/locked/policies.json` comes here, and it is encrypted (AES-GCM, one random key per version). Each person's username and password make their own key (PBKDF2-SHA-512, 600,000 rounds). The file holds no names. Nobody can take back a copy that was already opened, so logins stay few. `src/lib/lock.ts` and `src/lib/policies.ts` name no company.

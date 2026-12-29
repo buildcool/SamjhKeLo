@@ -5,6 +5,7 @@ import '@fontsource/mukta/700.css';
 import '@fontsource/baloo-2/700.css';
 import '@fontsource/baloo-2/800.css';
 import '../styles/site.css';
+import '../styles/icons.css';
 import T from '../components/T.astro';
 import Prefs from '../components/Prefs.astro';
 import Theme from '../components/Theme.astro';
@@ -27,7 +28,7 @@ const tabs = [
 ];
 ---
 <!doctype html>
-<html lang="en-IN" data-lang="en" data-view="motion" data-speed="normal" data-size="normal" data-layout="steps" data-theme="system">
+<html lang="en-IN" data-lang="en" data-view="motion" data-speed="normal" data-size="normal" data-layout="steps" data-theme="light">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>{title}</title><meta name="description" content={desc} />{noindex && <meta name="robots" content="noindex" />}
@@ -35,13 +36,13 @@ const tabs = [
   <meta property="og:type" content="website" /><meta property="og:site_name" content="SamjhKeLo" /><meta property="og:title" content={title} /><meta property="og:description" content={desc} /><meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} /><meta property="og:image" content={og} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" data-bar="light" content="#ffd02e" media="(prefers-color-scheme: light)" /><meta name="theme-color" data-bar="dark" content="#1d4340" media="(prefers-color-scheme: dark)" />
   <script is:inline>
-    (function (d) { var v = { lang: ['en', 'hi', 'bolchaal', 'hinglish'], view: ['motion', 'still', 'text'], speed: ['normal', 'slow'], size: ['normal', 'big'], layout: ['steps', 'all'], theme: ['system', 'light', 'dark'] }, s = {};
+    (function (d) { var v = { lang: ['en', 'hi', 'bolchaal', 'hinglish'], view: ['motion', 'still', 'text'], speed: ['normal', 'slow'], size: ['normal', 'big'], layout: ['steps', 'all'], theme: ['light', 'dark', 'device'] }, s = {};
       try { s = JSON.parse(localStorage.getItem('skl-prefs')) || {}; } catch (e) {}
       if (!s.lang) d.dataset.ask = '1';
       if (!s.lang && /^hi/.test(navigator.language || '')) s.lang = 'bolchaal';
       for (var k in v) if (v[k].indexOf(s[k]) > -1) d.dataset[k] = s[k];
       d.lang = { en: 'en-IN', hi: 'hi', bolchaal: 'hi', hinglish: 'hi-Latn' }[d.dataset.lang]; d.dataset.js = '1';
-      if (d.dataset.theme !== 'system') document.querySelectorAll('meta[data-bar]').forEach(function (m) { m.media = m.dataset.bar === d.dataset.theme ? 'all' : 'not all'; }); })(document.documentElement);
+      if (d.dataset.theme !== 'device') document.querySelectorAll('meta[data-bar]').forEach(function (m) { m.media = m.dataset.bar === d.dataset.theme ? 'all' : 'not all'; }); })(document.documentElement);
   </script>
 </head>
 <body>
@@ -49,14 +50,14 @@ const tabs = [
   <header class="top">
     <a class="brand" href={url('')}>Samjh<i>Ke</i>Lo</a>
     <nav class="tabs" aria-label="SamjhKeLo">{tabs.map((x) => <a href={x.href} aria-current={tab === x.id ? 'page' : undefined}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={x.d} /></svg><span><T t={x.t} /></span></a>)}</nav>
-    <button type="button" class="tbtn" popovertarget="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t-system" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18M12 7l6 0M12 12h9M12 17h6" /><path class="t-light" d="M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19" /><path class="t-dark" d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z" /></svg><span class="sr"><T t={UI.theme} /></span></button>
+    <button type="button" class="tbtn" popovertarget="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t-device" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18M12 7l6 0M12 12h9M12 17h6" /><path class="t-light" d="M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19" /><path class="t-dark" d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z" /></svg><span class="sr"><T t={UI.theme} /></span></button>
     <button type="button" popovertarget="prefs"><span class="wide"><T t={UI.settings} /></span><span class="narrow"><T t={UI.langShort} /></span></button>
   </header>
   <Prefs />
   <Theme />
   {!langs && <div class="ask1st noprint" role="group" aria-label="Language">{LANGS.map((l, i) => <button type="button" data-pref="lang" data-v={l} lang={i % 3 ? 'hi' : 'en'}>{LANG_NAMES[i]}</button>)}</div>}
   <main id="main"><slot /></main>
-  <footer class="foot small"><div class="in"><p><T t={UI.legal} /></p><p><T t={UI.privacy} /></p><p class="fline"><a href={url('about/')}><T t={ABOUT.h} /></a> <a href={url('about/#privacy')}><T t={PARTS.find((x) => x.id === 'privacy')!.h} /></a> <a href={url('about/#mistake')}><T t={UI.report} /></a> <a data-tell={JSON.stringify(SHARE.msg)} data-home={new URL(url(''), Astro.site)} href="https://wa.me/" target="_blank" rel="noopener"><T t={SHARE.b} /></a></p></div></footer>
+  <footer class="foot small"><div class="in"><p><T t={UI.legal} /></p><p><T t={UI.privacy} /></p><p class="fline"><a data-i="info" href={url('about/')}><T t={ABOUT.h} /></a> <a data-i="shield" href={url('about/#privacy')}><T t={PARTS.find((x) => x.id === 'privacy')!.h} /></a> <a data-i="flag" href={url('about/#mistake')}><T t={UI.report} /></a> <a data-i="chat" data-tell={JSON.stringify(SHARE.msg)} data-home={new URL(url(''), Astro.site)} href="https://wa.me/" target="_blank" rel="noopener"><T t={SHARE.b} /></a></p></div></footer>
   <script>import '../lib/app';</script>
 </body>
 </html>

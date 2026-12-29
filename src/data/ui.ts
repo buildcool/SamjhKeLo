@@ -15,7 +15,7 @@ export const UI = {
   view: t('How should we show things?', 'हम चीज़ें कैसे दिखाएँ?', 'चीज़ें कैसे दिखाएँ?', 'Cheezein kaise dikhayein?'),
   motion: t('With motion', 'चलते चित्र', 'हिलती पिक्चर', 'Hilti picture'), still: t('Pictures only', 'केवल चित्र', 'बस पिक्चर', 'Bas picture'), textOnly: t('Only text', 'केवल पाठ', 'बस लिखा हुआ', 'Bas likha hua'),
   speed: t('Speed of the Play button', 'चलाने की गति', 'प्ले की स्पीड', 'Play ki speed'), slow: t('Slow', 'धीमी', 'धीरे', 'Dheere'), normal: t('Normal', 'सामान्य', 'नॉर्मल', 'Normal'),
-  theme: t('Light or dark', 'उजला या गहरा', 'लाइट या डार्क', 'Light ya dark'), system: t('Same as device', 'डिवाइस जैसा', 'फोन जैसा', 'Phone jaisa'), light: t('Light', 'उजला', 'लाइट', 'Light'), dark: t('Dark', 'गहरा', 'डार्क', 'Dark'),
+  theme: t('Light or dark', 'उजला या गहरा', 'लाइट या डार्क', 'Light ya dark'), device: t('Same as device', 'डिवाइस जैसा', 'फोन जैसा', 'Phone jaisa'), light: t('Light', 'उजला', 'लाइट', 'Light'), dark: t('Dark', 'गहरा', 'डार्क', 'Dark'),
   size: t('Text size', 'अक्षर का आकार', 'लिखाई का साइज़', 'Likhai ka size'), big: t('Large', 'बड़ा', 'बड़ा', 'Bada'),
   layout: t('Lesson pages', 'पाठ के पृष्ठ', 'लेसन के पेज', 'Lesson ke page'), steps: t('One step at a time', 'एक-एक चरण', 'एक-एक स्टेप', 'Ek ek step'), all: t('All on one page', 'सब एक पृष्ठ पर', 'सब एक पेज पर', 'Sab ek page par'),
   play: t('Play', 'चलाएँ', 'चलाओ', 'Chalao'), stop: t('Stop', 'रोकें', 'रोको', 'Roko'),
