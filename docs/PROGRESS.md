@@ -57,7 +57,7 @@ Take the first open item. Tick it when it is tested and pushed.
 ## Step 8: open for everyone (owner's request of 29 December 2026)
 - [x] Needs on the home page, languages on the first visit, about and privacy page, error page, sharing, sitemap, video information for Google
 - [x] Launch guide `docs/LAUNCH.md`, and a text for each video (`python3 tools/video-texts.py` after a build)
-- [ ] Public address for mistakes: put it in `MAIL` in `src/data/pages/about.ts` (waits for the owner)
+- [x] Reporting a mistake: the owner chose to keep only the GitHub form (29 December 2026). To add an email later, put it in `MAIL` in `src/data/pages/about.ts`
 - [ ] Google Search Console tag (waits for the owner)
 
 ## Waiting for the owner
