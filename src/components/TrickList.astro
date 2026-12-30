@@ -1,0 +1,24 @@
+---
+import SideIcon from './SideIcon.astro';
+import Strip from './Strip.astro';
+import T from './T.astro';
+import { CS } from '../data/pages/cases';
+import { PROOF_NAME, SIDE_NAME, TR as S } from '../data/pages/tricks';
+import { PROOFS, SIDES, type Trick } from '../data/schema';
+import { url } from '../lib/url';
+/** All tricks of one subject, by who is talking. */
+interface Props { list: readonly Trick[]; at?: '' | 'life/' }
+const { list, at = '' } = Astro.props;
+const sides = SIDES.map((s) => ({ s, n: list.filter((x) => x.who === s).length })).filter((x) => x.n);
+---
+<section class="band"><div class="in" id="tricks" data-ticks={at ? 'ltricks' : 'tricks'}>
+  <div class="two"><div><h1><T t={S.h} /></h1><p style="margin-top:10px"><T t={S.sub} /></p></div><div><p class="say fair"><T t={S.fair} /></p></div></div>
+  <h2 id="tw"><T t={S.who} /></h2>
+  <div class="sides" role="group" aria-labelledby="tw"><button type="button" data-g="" aria-pressed="true"><b>{list.length}</b><span><T t={S.all} /></span></button>{sides.map(({ s, n }) => <button type="button" data-g={s} aria-pressed="false"><SideIcon s={s} /><span><T t={SIDE_NAME[s]} /> ({n})</span></button>)}</div>
+  <div class="row act"><h2 style="margin-inline-end:auto"><T t={S.said} /></h2><p class="known" aria-live="polite"><b data-known>0/{list.length}</b> <T t={S.score} /></p></div>
+  <ul class="chats">{list.map((x) => <li data-id={x.id} data-in={x.who}><a href={url(`${at}safe/tricks/${x.id}/`)}><Strip x={x} step={0} small /><span class="bub"><T t={x.hear} /></span><h3><T t={x.name} /></h3></a></li>)}</ul>
+  <p><a class="btn main" href={url(`${at}safe/cases/`)}><span><T t={CS.more} /></span></a></p>
+  <details class="kinds"><summary><T t={S.kinds} /></summary><dl>{PROOFS.map((k) => <><dt><span class={`chip k-${k}`}><T t={PROOF_NAME[k].n} /></span></dt><dd><T t={PROOF_NAME[k].d} /></dd></>)}</dl></details>
+  <p class="small"><T t={S.noNames} /></p>
+</div></section>
+<script>import '../lib/tricks';</script>

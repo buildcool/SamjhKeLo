@@ -1,0 +1,9 @@
+---
+import Base from '../../../layouts/Base.astro';
+import SpotGame from '../../../components/SpotGame.astro';
+import { LIFE_SPOTS } from '../../../data/pages/life-spot';
+import { LIFE_TRICKS } from '../../../data/life-tricks';
+---
+<Base title="Can you spot the trick? A game about life insurance | SamjhKeLo" desc="10 calls, messages and papers about term plans and claims. Find the tricks, tap the line that shows it, and get marks out of 20." tab="safe" area="life" pic="l-spot">
+  <SpotGame spots={LIFE_SPOTS} tricks={LIFE_TRICKS} at="life/" />
+</Base>

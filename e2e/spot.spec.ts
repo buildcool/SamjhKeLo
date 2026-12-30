@@ -10,8 +10,8 @@ const broken = (l: string) => {
   return out;
 };
 
-test('the game: 10 situations, 2 marks each, and a full round gives 20', async ({ page }) => {
-  const e: string[] = []; page.on('pageerror', (x) => e.push(x.message)); await page.goto('safe/spot/'); await lang(page, 'en');
+for (const area of ['', 'life/']) test(`the game: 10 situations, 2 marks each, and a full round gives 20 /${area}`, async ({ page }) => {
+  const e: string[] = []; page.on('pageerror', (x) => e.push(x.message)); await page.goto(`${area}safe/spot/`); await lang(page, 'en');
   const seen = new Set<string>(); let tricks = 0;
   for (let i = 1; i <= 10; i++) {
     const s = page.locator('[data-spot]:visible'); await expect(s).toHaveCount(1); await expect(page.locator('[data-at]')).toHaveText(String(i)); await expect(s.locator('.ln').first()).toBeDisabled();
@@ -34,8 +34,8 @@ test('the game: wrong answers show the right line and the tricks to read', async
   await expect(page.locator('[data-total]')).toHaveText('0/20'); await expect(page.locator('[data-r=low]')).toBeVisible(); await expect(page.locator('[data-link]:visible')).toHaveCount(read);
 });
 
-test('every situation of the game fits the screen in 4 styles', async ({ page }) => {
-  await page.goto('safe/spot/'); await page.evaluate(() => { document.querySelectorAll<HTMLElement>('[data-spot]').forEach((s) => { s.hidden = false; }); });
+for (const area of ['', 'life/']) test(`every situation of the game fits the screen in 4 styles /${area}`, async ({ page }) => {
+  await page.goto(`${area}safe/spot/`); await page.evaluate(() => { document.querySelectorAll<HTMLElement>('[data-spot]').forEach((s) => { s.hidden = false; }); });
   for (const l of LANGS) { await lang(page, l); expect(await page.evaluate(broken, l), l).toEqual([]); }
 });
 

@@ -1,14 +1,15 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync, readdirSync } from 'node:fs';
-const IDS = readdirSync('src/content/tricks').flatMap((f) => [...readFileSync(`src/content/tricks/${f}`, 'utf8').matchAll(/^ {4}id: '([a-z-]+)'/gm)].map((m) => m[1]!));
+const ids = (d: string) => readdirSync(`src/content/${d}`).flatMap((f) => [...readFileSync(`src/content/${d}/${f}`, 'utf8').matchAll(/^ {4}id: '([a-z-]+)'/gm)].map((m) => m[1]!));
+const IDS = ids('tricks'), LIFE_IDS = ids('life-tricks');
 const LANGS = ['en', 'hi', 'bolchaal', 'hinglish'];
 const lang = (p: Page, l: string) => p.evaluate((x) => { document.querySelector<HTMLElement>(`[data-pref=lang][data-v=${x}]`)!.click(); }, l);
 
-test('every trick: opens cleanly in 4 styles, and each bubble holds its words', async ({ page }) => {
-  test.setTimeout(120000); expect(IDS.length).toBeGreaterThan(9);
+for (const [area, IDS] of [['', ids('tricks')], ['life/', LIFE_IDS]] as const) test(`every trick: opens cleanly in 4 styles, and each bubble holds its words /${area}`, async ({ page }) => {
+  test.setTimeout(120000); expect(IDS.length).toBeGreaterThan(7);
   const e: string[] = []; page.on('pageerror', (x) => e.push(x.message)); page.on('response', (r) => { if (r.status() >= 400) e.push(`${r.status()} ${r.url()}`); });
   for (const id of IDS) {
-    await page.goto(`safe/tricks/${id}/`); await page.evaluate(() => document.fonts.ready);
+    await page.goto(`${area}safe/tricks/${id}/`); await page.evaluate(() => document.fonts.ready);
     for (const l of LANGS) {
       await lang(page, l);
       const r = await page.evaluate(async (x) => {
@@ -43,6 +44,12 @@ test('groups can be opened by link, and the tricks I know are counted', async ({
   await page.locator('[data-g=hospital]').click(); await expect(page.locator('.chats>li:visible')).toHaveCount(11); await expect(page).toHaveURL(/#hospital$/);
   await page.goto('safe/tricks/pay-twice/'); await page.locator('.tick').click(); await page.locator('.from a').click();
   await expect(page.locator('[data-g=hospital]')).toHaveAttribute('aria-pressed', 'true'); await expect(page.locator('[data-known]')).toHaveText(`1/${n}`); await expect(page.locator('.chats .done')).toHaveCount(1);
+});
+
+test('life tricks: own list, own ticks, words and pages of life insurance', async ({ page }) => {
+  await page.goto('life/safe/tricks/'); await expect(page.locator('.chats>li:visible')).toHaveCount(LIFE_IDS.length); await page.locator('[data-g=agent]').click(); await expect(page.locator('.chats>li:visible')).toHaveCount(3);
+  await page.goto('life/safe/tricks/hidden-fact/'); await page.locator('.tick').click(); for (const h of await page.locator('main a[href*="/safe/"],main a[href*="/learn/"]').evaluateAll((a) => a.map((x) => (x as HTMLAnchorElement).pathname))) expect(h).toContain('/life/');
+  await page.goto('life/safe/tricks/'); await expect(page.locator('[data-known]')).toHaveText(`1/${LIFE_IDS.length}`); await page.goto('safe/tricks/'); await expect(page.locator('[data-known]')).toHaveText(`0/${IDS.length}`);
 });
 
 test('a trick goes to WhatsApp as words or as a picture', async ({ page }) => {

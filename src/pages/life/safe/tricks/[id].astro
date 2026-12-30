@@ -1,0 +1,13 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import TrickPage from '../../../../components/TrickPage.astro';
+import type { Trick } from '../../../../data/schema';
+import { LIFE } from '../../../../data/life';
+import { LIFE_TRICKS } from '../../../../data/life-tricks';
+export const getStaticPaths = () => LIFE_TRICKS.map((x, i) => ({ params: { id: x.id }, props: { x, next: LIFE_TRICKS[(i + 1) % LIFE_TRICKS.length]! } }));
+interface Props { x: Trick; next: Trick }
+const { x, next } = Astro.props;
+---
+<Base title={`${x.name[0]}: how to stay safe | SamjhKeLo`} desc={`${x.name[3]}. ${x.steps[1][0]}`} tab="safe" area="life" pic={`ltrick-${x.id}`}>
+  <TrickPage x={x} next={next} terms={LIFE} at="life/" cases="life/safe/cases/" />
+</Base>

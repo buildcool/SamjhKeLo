@@ -1,0 +1,29 @@
+---
+import Base from '../../../layouts/Base.astro';
+import CaseHabits from '../../../components/CaseHabits.astro';
+import CaseYears from '../../../components/CaseYears.astro';
+import Strip from '../../../components/Strip.astro';
+import T from '../../../components/T.astro';
+import { MORE_LIFE } from '../../../content/more-life-cases';
+import { timeline } from '../../../data/cases';
+import { LIFE_TRICKS } from '../../../data/life-tricks';
+import { CS as S } from '../../../data/pages/cases';
+import { LC, LIFE_CASES_CHECKED } from '../../../data/pages/life-cases';
+import { url } from '../../../lib/url';
+const all = timeline(LIFE_TRICKS, MORE_LIFE); const name = (go: string) => LIFE_TRICKS.find((x) => x.id === go)!.name;
+const back = all.filter((c) => c.back).sort((a, b) => b.back! - a.back!); const rs = (n: number) => `₹${n.toLocaleString('en-IN')}`;
+---
+<Base title="Real cases about life insurance in India: who got the money | SamjhKeLo" desc="Death claims that courts decided, wrong selling and gangs: what happened, how sure it is, and how to stay safe. Without names." tab="safe" area="life" pic="l-cases">
+  <div id="cases">
+  <section class="band"><div class="in"><div class="two"><div><h1><T t={LC.h} /></h1><p style="margin-top:10px"><T t={LC.sub} /></p></div><div><p class="say fair"><T t={LC.fair} /></p></div></div></div></section>
+  <section class="band thin"><div class="in"><h2><T t={LC.sameH} /></h2><p><T t={LC.same} /></p>
+    <div class="two cq"><div class="askit"><h3><T t={LC.lost} /></h3><div class="cpic"><Strip x={LIFE_TRICKS.find((x) => x.id === 'leave-it-out')!} step={1} /></div><p><T t={LC.lostD} /></p><p><a class="btn" href="#signed-form-2019"><T t={LC.read} /></a></p></div>
+      <div class="askit"><h3><T t={LC.won} /></h3><div class="cpic"><Strip x={LIFE_TRICKS.find((x) => x.id === 'hidden-fact')!} step={2} /></div><p><T t={LC.wonD} /></p><p><a class="btn" href="#other-policies-2025"><T t={LC.read} /></a></p></div></div>
+    <p class="lead"><T t={LC.tip} /></p></div></section>
+  <CaseYears all={all} name={name} checked={LIFE_CASES_CHECKED} at="life/" open />
+  <section class="band thin"><div class="in"><div class="stuck g"><h2><T t={S.backH} /></h2><p><T t={S.backSub} /></p><ol class="won">{back.map((c) => <li><a href={`#${c.id}`}><span class="wn"><T t={c.title} /></span><i style={`--w:${((c.back! / back[0]!.back!) * 100).toFixed(1)}%`}></i><b>{rs(c.back!)}</b></a></li>)}</ol></div></div></section>
+  <section class="band thin"><div class="in"><h2><T t={LC.habH} /></h2><p><T t={S.habSub} /></p><CaseHabits all={all} />
+    <h2 style="margin-top:36px"><T t={S.next} /></h2><p class="wl"><a class="btn main" href={url('life/safe/spot/')}><T t={S.game} /></a><a class="btn" href={url('life/safe/tricks/')}><T t={S.tricks} /></a><a class="btn" href={url('life/safe/claim/')}><T t={S.help} /></a></p></div></section>
+  </div>
+  <script>import '../../../lib/cases-page';</script>
+</Base>

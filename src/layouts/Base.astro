@@ -18,7 +18,7 @@ import { AREA, LIFE_TABS } from '../data/pages/life';
 import { ABOUT, PARTS, SHARE } from '../data/pages/about';
 import { url } from '../lib/url';
 interface Props { title: string; desc: string; tab?: string; /** link picture in public/og */ pic?: string; /** keep search engines away */ noindex?: boolean; /** the page has its own language buttons */ langs?: boolean; /** the subject */ area?: 'health' | 'life' }
-const { title, desc, tab, pic = 'home', noindex = false, langs = false, area = 'health' } = Astro.props;
+const { title, desc, tab, area = 'health', pic = area === 'life' ? 'l-home' : 'home', noindex = false, langs = false } = Astro.props;
 const og = new URL(url(`og/${pic}.jpg`), Astro.site);
 const at = area === 'life' ? 'life/' : '';
 const tabs = [

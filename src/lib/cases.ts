@@ -4,7 +4,7 @@ export const cases = (box: ParentNode, also: (l: HTMLElement) => boolean = () =>
   const all = <T extends HTMLElement = HTMLElement>(q: string) => [...box.querySelectorAll<T>(q)];
   const items = all('.yr li'), years = all('.yr'), who = all('[data-w]'), sure = all('.cfl [data-k]'), field = box.querySelector<HTMLInputElement>('[data-q]')!;
   const words = new Map(items.map((l) => [l, l.textContent!.toLowerCase()]));
-  let w = 'big', k = '0';
+  let w = box.querySelector<HTMLElement>('[data-caselist]')?.dataset.caselist || 'big', k = '0';
   const show = () => {
     const q = field.value.trim().toLowerCase(); let n = 0;
     for (const l of items) { const on = (w === 'all' || (w === 'big' ? l.dataset.big !== undefined : l.dataset.s!.split(' ').includes(w))) && (k === '0' || l.dataset.k === k) && (!q || words.get(l)!.includes(q)) && also(l); l.hidden = !on; n += +on; }

@@ -47,3 +47,8 @@ test('stay safe: claim help for the family, dates and letter', async ({ page }) 
 test('stay safe: only filters that have an entry are shown', async ({ page }) => {
   await page.goto('life/safe/news/'); await expect(page.locator('#news [data-s=talk]')).toHaveCount(0); await page.locator('#news [data-s=next]').click(); await expect(page.locator('.news li:visible')).toHaveCount(1);
 });
+test('stay safe: all cases are open from the start, filters and links work, and pictures come', async ({ page }) => {
+  await page.goto('life/safe/cases/'); const li = page.locator('.yr li:visible'); const n = await li.count(); expect(n).toBeGreaterThan(13); await expect(page.locator('#cases [data-n]')).toHaveText(String(n));
+  await page.locator('[data-w=stranger]').click(); await expect(li).toHaveCount(3); await page.locator('a[href="#signed-form-2019"]').click(); await expect(page.locator('#signed-form-2019 details')).toHaveAttribute('open', ''); await expect(page.locator('#signed-form-2019 .cpic svg')).toBeVisible();
+  await page.locator('#signed-form-2019 a.btn').click(); await expect(page).toHaveURL(/life\/safe\/tricks\/leave-it-out\/$/);
+});

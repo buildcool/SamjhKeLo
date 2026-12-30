@@ -1,0 +1,31 @@
+---
+import T from './T.astro';
+import type { Entry } from '../data/cases';
+import { CS as S, SURE } from '../data/pages/cases';
+import { PROOF_NAME, SIDE_NAME, TR } from '../data/pages/tricks';
+import { SIDES, type Side, type T4 } from '../data/schema';
+import { UI } from '../data/ui';
+import { day4, when4 } from '../lib/dates';
+import { url } from '../lib/url';
+import { icon } from '../visuals/tricks';
+/** All cases year by year, with groups, "how sure is it" and a search. open: a short list shows all cases from the start. */
+interface Props { all: readonly Entry[]; name: (go: string) => T4; checked: string; at?: '' | 'life/'; open?: boolean }
+const { all, name, checked, at = '', open = false } = Astro.props;
+const years = [...new Set(all.map((c) => c.d.slice(0, 4)))]; const bigs = all.filter((c) => c.big).length;
+const count = (s: Side) => all.filter((c) => c.sides.includes(s)).length; const sides = SIDES.filter(count);
+---
+<section class="band thin"><div class="in" data-caselist={open ? 'all' : 'big'}>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">{sides.map((s) => <symbol id={`i-${s}`} viewBox="-54 -54 108 108"><g stroke="#1e1a33" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round" set:html={icon(s)} /></symbol>)}</svg>
+  <h2 id="cw"><T t={S.line} /></h2><p class="sr" id="cwho"><T t={S.who} /></p>
+  <div class="sides" role="group" aria-labelledby="cwho"><button type="button" data-w="big" aria-pressed={String(!open)}><b>{bigs}</b><span><T t={S.big} /></span></button><button type="button" data-w="all" aria-pressed={String(open)}><b>{all.length}</b><span><T t={S.all} /></span></button>{sides.map((s) => <button type="button" data-w={s} aria-pressed="false"><svg class="sic" aria-hidden="true"><use href={`#i-${s}`} /></svg><span><T t={SIDE_NAME[s]} /> ({count(s)})</span></button>)}</div>
+  <div class="cfl"><div role="group" aria-labelledby="csure"><p id="csure"><T t={S.sure} /></p><div class="seg">{[S.s0, S.s1, S.s2, S.s3].map((x, i) => <button type="button" data-k={i} aria-pressed={String(!i)}><span>{i > 0 && <i class={`dt n${i}`}></i>}<T t={x} /></span></button>)}</div></div>
+    <label><span><T t={S.find} /></span><input type="search" data-q autocomplete="off" /></label></div>
+  <p class="small" aria-live="polite"><T t={S.shown} />: <b data-n>{open ? all.length : bigs}</b></p>
+  <p data-none hidden><T t={S.none} /></p>
+  <noscript><style is:inline>.yr[hidden]{display:grid!important}.yr li[hidden]{display:block!important}.cpic[data-pic]{display:none}</style></noscript>
+  {years.map((y) => { const list = all.filter((c) => c.d.startsWith(y)); return <section class="yr" hidden={!open && !list.some((c) => c.big)}><h3>{y}</h3><ol>
+    {list.map((c) => <li id={c.id} data-s={c.sides.join(' ')} data-k={SURE[c.kind]} data-big={c.big ? '' : undefined} hidden={!open && !c.big}><details><summary><svg class="sic" aria-hidden="true"><use href={`#i-${c.sides[0]}`} /></svg><span class="ct"><T t={c.title} /></span><span class="cm"><span class={`chip k-${c.kind}`}><T t={PROOF_NAME[c.kind].n} /></span></span></summary>
+      <div class="cb"><div class="cpic" data-pic={url(`pic/${c.pic}.svg`)}></div><div><p><T t={c.text} /></p><p class="small"><time datetime={c.d}><T t={when4(c.d)} /></time>. <T t={UI.source} />: {c.url ? <a href={c.url}>{c.src}</a> : c.src}</p>
+        <p><a class="btn" href={url(c.go.startsWith('learn/') ? `${at}${c.go}/` : `${at}safe/tricks/${c.go}/`)}><span><T t={c.go.startsWith('learn/') ? S.learn : S.how} />: <T t={name(c.go)} /></span></a></p></div></div></details></li>)}</ol></section>; })}
+  <p class="small"><span data-nonames><T t={TR.noNames} /> </span><T t={UI.checked} /> <time datetime={checked}><T t={day4(checked)} /></time>.</p>
+</div></section>

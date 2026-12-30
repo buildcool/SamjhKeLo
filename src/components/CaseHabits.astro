@@ -1,0 +1,10 @@
+---
+import T from './T.astro';
+import { HABITS, HABIT_OF, type Entry } from '../data/cases';
+import { HABIT_TEXT } from '../data/pages/cases';
+import { face } from '../visuals/tricks';
+/** The habits that help, with the number of cases. */
+interface Props { all: readonly Entry[] }
+const { all } = Astro.props; const n = (h: string) => all.filter((c) => HABIT_OF[c.go] === h).length;
+---
+<ul class="hab">{HABITS.filter(n).map((h) => <li><svg viewBox="-50 -50 100 100" aria-hidden="true"><g stroke="#1e1a33" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round" set:html={face(HABIT_TEXT[h].pic)} /></svg><div><h3><T t={HABIT_TEXT[h].n} /></h3><p><T t={HABIT_TEXT[h].d} /></p></div><b>{n(h)}</b></li>)}</ul>

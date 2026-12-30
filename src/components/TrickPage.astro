@@ -1,0 +1,45 @@
+---
+import Aloud from './Aloud.astro';
+import Film from './Film.astro';
+import Ladder from './Ladder.astro';
+import SideIcon from './SideIcon.astro';
+import Strip from './Strip.astro';
+import T from './T.astro';
+import { CS } from '../data/pages/cases';
+import { HP, troubleOf } from '../data/pages/help';
+import { HELP, PROOF_NAME, SIDE_NAME, TR as S } from '../data/pages/tricks';
+import type { Term, Trick } from '../data/schema';
+import { UI } from '../data/ui';
+import { day4, when4 } from '../lib/dates';
+import { url } from '../lib/url';
+/** One trick: the story in 3 pictures, how to notice it, what to do, real cases. at: '' or 'life/'. cases: the page with all cases. */
+interface Props { x: Trick; next: Trick; terms: readonly Term[]; at?: '' | 'life/'; cases: string }
+const { x, next, terms, at = '', cases } = Astro.props;
+const steps = [[S.s1, x.hear], [S.s2], [S.s3, x.tell]] as const;
+const fit = troubleOf(x.id, x.help ?? x.who);
+const claim = at === 'life/' && (x.help ?? x.who) === 'company';
+const words = x.learn.map((id) => terms.find((t) => t.id === id)!);
+---
+<article data-trick={x.id} data-ticks={at ? 'ltricks' : 'tricks'}>
+  <section class="band"><div class="in two lesson1">
+    <div><p class="from"><a href={url(`${at}safe/tricks/#${x.who}`)}><SideIcon s={x.who} /><span><T t={SIDE_NAME[x.who]} /></span></a></p><h1><T t={x.name} /></h1><Aloud />
+      <div class="askit saybox"><h2><T t={S.say} /></h2><p class="q bub" style="margin:12px 0 0 11px"><T t={x.tell} /></p><div class="row"><a class="btn" data-send href="https://wa.me/" target="_blank" rel="noopener"><T t={UI.share} /></a><button type="button" data-pic><span><T t={UI.picture} /></span></button></div></div><Film id={`trick-${x.id}`} name={x.name[0]} /></div>
+    <div class="board story" data-story style="margin:0"><Strip x={x} />
+      <div class="seg go3" role="group" aria-label="1, 2, 3">{steps.map(([n], i) => <button type="button" data-to={i} aria-pressed={String(!i)}><b>{i + 1}</b><span><T t={n} /></span></button>)}</div>
+      <div class="tx" aria-live="polite">{steps.map(([n, q], i) => <div data-tx={i} class:list={{ on: !i }}><h2><T t={n} /></h2>{q && <p class="q"><T t={q.map((s) => `"${s}"`) as unknown as typeof x.hear} /></p>}<p><T t={x.steps[i]!} /></p></div>)}</div>
+      <button type="button" class="main" data-next hidden><span data-n0><T t={UI.next} /></span><span data-n1 hidden><T t={S.again} /></span></button></div>
+  </div></section>
+  <section class="band thin"><div class="in two">
+    <div class="stuck"><h2><T t={S.signs} /></h2><ul class="marks no">{x.signs.map((s) => <li><T t={s} /></li>)}</ul></div>
+    <div class="stuck g"><h2><T t={S.safe} /></h2><ul class="marks">{x.safe.map((s) => <li><T t={s} /></li>)}</ul></div>
+    <div><h2><T t={S.words} /></h2><p class="wl">{words.map((w) => <a class="btn" href={url(`${at}learn/${w.id}/`)}><T t={w.name} /></a>)}</p></div>
+  </div></section>
+  <section class="band thin"><div class="in"><h2><T t={S.done} /></h2><Ladder list={HELP[x.help ?? x.who]} />{fit && <p><a class="btn" href={url(claim ? 'life/safe/claim/' : `safe/help/#${fit.id}`)}><span><T t={HP.steps} />: <T t={fit.n} /></span></a></p>}</div></section>
+  <section class="band thin"><div class="in"><h2><T t={S.cases} /></h2>
+    <ul class="cases">{x.cases.map((c) => <li><p class="when"><span class={`chip k-${c.kind}`}><T t={PROOF_NAME[c.kind].n} /></span> <time datetime={c.d}><T t={when4(c.d)} /></time></p><p><T t={c.text} /></p><p class="small"><T t={UI.source} />: {c.url ? <a href={c.url}>{c.src}</a> : c.src}</p></li>)}</ul>
+    <p class="small"><T t={S.noNames} /> <T t={UI.checked} /> <time datetime={x.checked}><T t={day4(x.checked)} /></time>.</p>
+    <p><a class="btn" href={url(cases)}><span><T t={CS.more} />{!at && <>: <T t={SIDE_NAME[x.who]} /></>}</span></a></p>
+    <div class="row"><label class="tick"><input type="checkbox" data-know /><span><T t={S.know} /></span></label></div>
+    <div class="row"><a class="btn main" href={url(`${at}safe/tricks/${next.id}/`)}><span><T t={S.next} />: <T t={next.name} /></span></a><a class="btn" href={url(`${at}safe/tricks/`)}><T t={S.back} /></a></div></div></section>
+</article>
+<script>import '../lib/tricks';</script>

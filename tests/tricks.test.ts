@@ -2,11 +2,15 @@ import { describe, expect, it } from 'vitest';
 import * as PAGE from '../src/data/pages/tricks';
 import { PROOFS, SIDES } from '../src/data/schema';
 import { TERMS } from '../src/data/terms';
-import { TRICKS } from '../src/data/tricks';
+import { LIFE } from '../src/data/life';
+import { LIFE_TRICKS } from '../src/data/life-tricks';
+import { TRICKS as HEALTH } from '../src/data/tricks';
 import { when4 } from '../src/lib/dates';
 import { SCENES, icon, picture } from '../src/visuals/tricks';
 import { deva, fine, texts } from './texts';
 
+/** Health and life together: the same rules for both. */
+const TRICKS = [...HEALTH, ...LIFE_TRICKS];
 /** News pages can name people, so they get no link. These are official papers, laws, orders and studies. */
 const LINKS = ['irdai.gov.in', 'qps.nhsrcindia.org', 'ijme.in', 'f1000research.com', 'taxguru.in', 'pmc.ncbi.nlm.nih.gov', 'sansad.in', 'www.pib.gov.in', 'cag.gov.in'];
 
@@ -15,7 +19,7 @@ describe('tricks and scams', () => {
   it.each(TRICKS.map((x) => [x.id, x] as const))('%s: 4 styles, same numbers, cases with source and date', (_id, x) => {
     for (const [p, v] of texts(x)) { fine(p, v); expect(deva.test(v[1]) && deva.test(v[2]), `${p}: no Hindi letters`).toBe(true); }
     expect(SIDES).toContain(x.who); expect(x.signs.length).toBeGreaterThan(1); expect(x.safe.length).toBeGreaterThan(1); expect(x.cases.length).toBeGreaterThan(0); expect(x.learn.length).toBeGreaterThan(0);
-    for (const id of x.learn) expect(TERMS.some((t) => t.id === id), id).toBe(true);
+    for (const id of x.learn) expect((LIFE_TRICKS.includes(x) ? LIFE : TERMS).some((t) => t.id === id), id).toBe(true);
     for (const c of x.cases) {
       expect(PROOFS).toContain(c.kind); expect(c.src.length).toBeGreaterThan(2);
       expect(c.d).toMatch(/^\d{4}(-\d{2}(-\d{2})?)?$/); if (c.kind !== 'rule') expect(c.d <= x.checked, `${c.id}: date in the future`).toBe(true);

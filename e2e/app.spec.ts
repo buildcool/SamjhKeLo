@@ -4,11 +4,17 @@ import { expect, test, type Page } from '@playwright/test';
 const IDS = readdirSync('src/content/terms').map((f) => f.replace(/^\d+-|\.ts$/g, ''));
 const PAGES = ['', 'learn/', 'practice/', 'try/', 'try/bill/', 'try/timeline/', 'choose/', 'choose/save/', 'choose/questions/', 'safe/', 'safe/tricks/', 'safe/cases/', 'safe/xray/', 'safe/traps/', 'safe/claim/', 'safe/news/', 'policies/', ...IDS.map((i) => `learn/${i}/`)];
 const LIFE_IDS = readdirSync('src/content/life').flatMap((f) => [...readFileSync(`src/content/life/${f}`, 'utf8').matchAll(/^ {4}id: '([a-z0-9-]+)'/gm)].map((m) => m[1]!));
-PAGES.push('life/', 'life/try/', 'life/try/cover/', 'life/try/family/', 'life/try/months/', 'life/learn/', 'life/practice/', 'life/choose/', 'life/choose/save/', 'life/choose/questions/', 'life/safe/', 'life/safe/traps/', 'life/safe/claim/', 'life/safe/news/', ...LIFE_IDS.map((i) => `life/learn/${i}/`));
+PAGES.push('life/', 'life/try/', 'life/try/cover/', 'life/try/family/', 'life/try/months/', 'life/learn/', 'life/practice/', 'life/choose/', 'life/choose/save/', 'life/choose/questions/', 'life/safe/', 'life/safe/traps/', 'life/safe/claim/', 'life/safe/news/', 'life/safe/tricks/', 'life/safe/cases/', ...LIFE_IDS.map((i) => `life/learn/${i}/`));
 const LANGS = ['en', 'hi', 'bolchaal', 'hinglish'];
 const errors = (p: Page) => { const e: string[] = []; p.on('pageerror', (x) => e.push(x.message)); p.on('response', (r) => { if (r.status() >= 400) e.push(`${r.status()} ${r.url()}`); }); return e; };
 const lang = (p: Page, l: string) => p.evaluate((x) => { document.querySelector<HTMLElement>(`[data-pref=lang][data-v=${x}]`)!.click(); }, l);
 
+/** Hindi letters that really show. innerText also gives words of a hidden part of a drawing. */
+const shownHindi = () => {
+  const out: string[] = [], w = document.createTreeWalker(document.querySelector('main')!, NodeFilter.SHOW_TEXT);
+  for (let n; (n = w.nextNode());) if (/[\u0900-\u097F]/.test(n.textContent!.replace(/हिंदी|बोलचाल/g, '')) && n.parentElement!.getClientRects().length) out.push(n.textContent!.trim());
+  return out;
+};
 for (const path of PAGES) test(`opens cleanly in all 4 styles: /${path}`, async ({ page }) => {
   const e = errors(page);
   await page.goto(path);
@@ -17,7 +23,7 @@ for (const path of PAGES) test(`opens cleanly in all 4 styles: /${path}`, async 
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${l}: page is wider than the screen`).toBeLessThanOrEqual(0);
     const h = (await page.locator('h1').innerText()).trim();
     expect(h.length).toBeGreaterThan(1);
-    if (l === 'en' || l === 'hinglish') expect(/[\u0900-\u097F]/.test(await page.locator('main').innerText().then((t) => t.replace(/हिंदी|बोलचाल/g, ''))), l).toBe(false);
+    if (l === 'en' || l === 'hinglish') expect(await page.evaluate(shownHindi), l).toEqual([]);
   }
   const cut = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('button,.btn')].filter((b) => b.offsetParent && b.scrollWidth > b.clientWidth + 1).map((b) => b.innerText));
   expect(cut).toEqual([]);

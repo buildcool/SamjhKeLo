@@ -4,7 +4,8 @@ import { drawCard, sendPicture } from './card';
 import { getPref, getTicks, setTicks } from './prefs';
 const all = <T extends Element = HTMLElement>(q: string, r: ParentNode = document) => [...r.querySelectorAll<T>(q)];
 const say = (e: ParentNode, l = getPref('lang')) => all(`.${l}`, e).map((x) => x.textContent!.trim()).join(' ');
-const KEY = 'tricks';
+/** Each subject has its own ticks. */
+const KEY = document.querySelector<HTMLElement>('[data-ticks]')?.dataset.ticks || 'tricks';
 
 /* The list */
 const list = document.getElementById('tricks');
@@ -33,6 +34,6 @@ if (page) {
   page.querySelector<HTMLAnchorElement>('[data-send]')!.addEventListener('click', (e) => { (e.currentTarget as HTMLAnchorElement).href = 'https://wa.me/?text=' + encodeURIComponent(`*${h1()}*\n\n${say(tabs[0]!)}: ${say(hear!)}\n${say(page.querySelector('.askit h2')!)}: ${say(tell!)}\n\n${here}`); });
   page.querySelector<HTMLButtonElement>('[data-pic]')!.addEventListener('click', async (e) => {
     const b = e.currentTarget as HTMLButtonElement; b.disabled = true; const off = document.createElement('div'); off.style.cssText = 'position:fixed;left:-2000px;top:0;width:520px'; const still = svg.cloneNode(true) as SVGElement; still.classList.add('now'); still.dataset.step = '0'; still.style.display = 'block'; off.append(still); document.body.append(off);
-    try { await sendPicture(await drawCard(still, { name: h1(), line: say(page.querySelector('.marks.no li')!), ask: say(page.querySelector('.askit .q')!), askTitle: say(page.querySelector('.askit h2')!), more: say(tx[2]!.querySelector('p:last-child')!), site: here.replace(/^https?:\/\//, '').replace(/safe\/.*$/, '') }), `samjhkelo-${id}.jpg`); } finally { off.remove(); b.disabled = false; }
+    try { await sendPicture(await drawCard(still, { name: h1(), line: say(page.querySelector('.marks.no li')!), ask: say(page.querySelector('.askit .q')!), askTitle: say(page.querySelector('.askit h2')!), more: say(tx[2]!.querySelector('p:last-child')!), site: here.replace(/^https?:\/\//, '').replace(/(life\/)?safe\/.*$/, '') }), `samjhkelo-${id}.jpg`); } finally { off.remove(); b.disabled = false; }
   });
 }

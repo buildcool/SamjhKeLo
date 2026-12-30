@@ -7,10 +7,11 @@ import { CARD } from './card';
 import { COMPANY } from './company';
 import { HOSPITAL } from './hospital';
 import { ONLINE } from './online';
+import { LIFE_SCENES } from './life';
 import { STRANGER } from './stranger';
 import { L, bag, bank, bill, bubble, clinic, day, go, govcard, lens, line, list, lock, mask, num, paper, phone, portrait, ring, room, rows, scales, still, tower } from './parts';
 
-export const SCENES: Record<string, () => string> = { ...HOSPITAL, ...COMPANY, ...AGENT, ...BANK, ...ONLINE, ...CARD, ...STRANGER };
+export const SCENES: Record<string, () => string> = { ...HOSPITAL, ...COMPANY, ...AGENT, ...BANK, ...ONLINE, ...CARD, ...STRANGER, ...LIFE_SCENES };
 /** The whole picture of a trick. With a step it is a still picture, without bubbles if asked. */
 export const picture = (x: { id: string; who: Side; hear: T4; tell: T4 }, step?: 0 | 1 | 2, bubbles = true): string => {
   const draw = () => room(x.who, `${SCENES[x.id]!()}${bubble(x.hear, false)}${bubble(x.tell, true)}`, x.who === 'online' ? line() : '');

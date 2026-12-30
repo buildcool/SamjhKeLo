@@ -63,4 +63,17 @@ export const TITLES: Record<string, { t: T4; big?: true; back?: number }> = {
   'irdai-never-calls': { t: t('IRDAI sells nothing and gives no bonus', 'IRDAI न कुछ बेचता है, न बोनस देता है', 'IRDAI न कुछ बेचता है, न बोनस देता है', 'IRDAI na kuch bechta hai, na bonus deta hai') },
   'four-hospitals-study': { t: t('Extra price of up to 1,737% on some items', 'कुछ चीज़ों पर 1,737% तक अधिक पैसा', 'कुछ चीज़ों पर 1,737% तक ज़्यादा पैसे', 'Kuch cheezon par 1,737% tak zyada paise') },
   'delhi-hc-patient': { t: t('A hospital cannot keep a patient for money', 'पैसे के लिए मरीज़ को रोका नहीं जा सकता', 'पैसों के लिए मरीज़ को रोक नहीं सकते', 'Paison ke liye mareez ko rok nahi sakte') },
+
+  /* life insurance */
+  'signed-form-2019': { big: true, t: t('He signed a blank form, and the family lost', 'ख़ाली फ़ॉर्म पर हस्ताक्षर किए, परिवार हार गया', 'खाली फॉर्म पर साइन किया, घरवाले हार गए', 'Khaali form par sign kiya, gharwale haar gaye') },
+  'retired-two-plans': { back: 871000, t: t('Pension money in two market-linked policies', 'पेंशन का पैसा बाज़ार वाली दो पॉलिसियों में', 'पेंशन का पैसा मार्केट वाली दो पॉलिसी में', 'Pension ka paisa market wali do policy mein') },
+  'five-policies-doctor': { t: t('5 policies "to pay once", but due every year', '5 पॉलिसियाँ "एक बार की", पर देना हर वर्ष', '5 पॉलिसी "बस एक बार", पर भरना हर साल', '5 policy "bas ek baar", par bharna har saal') },
+  'other-policies-2025': { big: true, back: 2500000, t: t('Small policies were not written, and ₹25 lakh was refused', 'छोटी पॉलिसियाँ नहीं लिखीं, तो ₹25 लाख रोके', 'छोटी पॉलिसी नहीं लिखीं, तो ₹25 लाख रोके', 'Chhoti policy nahi likhin, toh ₹25 lakh roke') },
+  'twelve-policies': { back: 5081000, t: t('A widow wins after 10 years', '10 वर्ष बाद पत्नी की जीत', '10 साल बाद पत्नी की जीत', '10 saal baad patni ki jeet') },
+  'five-days-later': { back: 5000000, t: t('She died 5 days after the start', 'शुरुआत के 5 दिन बाद मृत्यु', 'शुरू होने के 5 दिन बाद मौत', 'Shuru hone ke 5 din baad maut') },
+  'one-crore-lapsed': { big: true, t: t('False Ombudsman officers and ₹1.19 crore', 'नक़ली लोकपाल अधिकारी और ₹1.19 करोड़', 'नकली लोकपाल अफसर और ₹1.19 करोड़', 'Nakli Lokpal afsar aur ₹1.19 crore') },
+  'forged-logos': { t: t('A call centre with false papers', 'नक़ली काग़ज़ों वाला कॉल सेंटर', 'नकली कागज़ों वाला कॉल सेंटर', 'Nakli kaagazon wala call centre') },
+  'fee-for-claim': { t: t('₹2.61 lakh paid to "get the claim passed"', 'दावा "करा देने" के लिए ₹2.61 लाख', 'क्लेम "पास करवाने" के ₹2.61 लाख', 'Claim "pass karwane" ke ₹2.61 lakh') },
+  'twelve-states': { big: true, t: t('Dying people insured in secret, in 12 states', '12 राज्यों में मरणासन्न लोगों का चुपके से बीमा', '12 राज्यों में मरने वालों का चुपके से इंश्योरेंस', '12 states mein marne walon ka chupke se insurance') },
+  'kanpur-widow': { t: t('₹17 lakh taken, the family did not know', '₹17 लाख निकाले, परिवार को पता नहीं', '₹17 लाख निकाले, घरवालों को पता ही नहीं', '₹17 lakh nikaale, gharwalon ko pata hi nahi') },
 };
