@@ -1,0 +1,12 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Lesson from '../../../components/Lesson.astro';
+import type { Term } from '../../../data/schema';
+import { LIFE } from '../../../data/life';
+export const getStaticPaths = () => LIFE.map((term, i) => ({ params: { id: term.id }, props: { term, next: LIFE[i + 1] ?? LIFE[0] } }));
+interface Props { term: Term; next: Term }
+const { term: x, next } = Astro.props;
+---
+<Base title={`${x.name[0]} in term life insurance: meaning in Hindi and English | SamjhKeLo`} desc={`${x.line[0]} ${x.line[3]}`} tab="learn" area="life" pic={x.id}>
+  <Lesson x={x} next={next} root="life/learn/" />
+</Base>

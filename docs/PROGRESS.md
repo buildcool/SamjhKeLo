@@ -62,6 +62,17 @@ Take the first open item. Tick it when it is tested and pushed.
 - [x] Reporting a mistake: the owner chose to keep only the GitHub form (29 December 2026). To add an email later, put it in `MAIL` in `src/data/pages/about.ts`
 - [ ] Google Search Console tag (waits for the owner)
 
+## Step 9: term life insurance (owner's request of 30 December 2026)
+Same look and same rules as health. Pages under `/life/`, switch on top. A new part goes into `LIFE_TABS` in `src/data/pages/life.ts` when it is ready. Papers and which paper is "life paper A to G": private repo, `docs/LIFE.md`.
+- [x] 12 must-know lessons with moving pictures, a real line, trap, 2 questions, practice test
+- [ ] Level 2 lessons
+- [ ] Level 3 lessons
+- [ ] Try: how much cover, family timeline
+- [ ] Choose: same cover less money, question sheet
+- [ ] Stay safe: traps, tricks and cases, claim help, X-ray, news, game
+- [ ] Locked real term plans (private repo)
+- [ ] Hindi videos and launch texts
+
 ## Waiting for the owner
 - A real person should read the Hindi and bolchaal texts.
 - A lawyer should check the site, and the locked policies, before anything is unlocked or shared widely.

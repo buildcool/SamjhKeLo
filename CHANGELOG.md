@@ -1,5 +1,9 @@
 # Changelog
 
+## 30 December 2026: term life insurance
+- Second subject on the site, with a switch on top: Health and Term life.
+- 12 must-know lessons on term life with moving pictures, exact lines from real papers and official rules, traps and questions. Own practice test.
+
 ## 29 December 2026: ready for everyone
 - Icons on all buttons, in the open and in the locked part: the same action has the same icon everywhere. Only answers, days and languages are plain words. A test watches this.
 - Light is now the look for every new visitor, also on a phone that is set to dark.

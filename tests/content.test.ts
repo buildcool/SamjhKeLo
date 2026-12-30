@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { TERMS } from '../src/data/terms';
+import { LIFE } from '../src/data/life';
+import { VISUALS } from '../src/visuals';
+import * as LIFEPAGE from '../src/data/pages/life';
 import { SOURCES, type T4 } from '../src/data/schema';
 import * as HUB from '../src/data/pages/hub';
 import * as QUESTIONS from '../src/data/pages/questions';
@@ -14,11 +17,17 @@ const deva = /[\u0900-\u097F]/;
 
 describe('every lesson', () => {
   it('level 1 has its 14 terms', () => expect(TERMS.filter((t) => t.level === 1)).toHaveLength(14));
+  it('term life: 12 must-know lessons, ids differ from all health lessons, each has its picture', () => {
+    expect(LIFE.filter((t) => t.level === 1)).toHaveLength(12);
+    expect(new Set([...LIFE, ...TERMS].map((t) => t.id)).size).toBe(LIFE.length + TERMS.length);
+    expect(new Set(LIFE.map((t) => `${t.level}-${t.order}`)).size).toBe(LIFE.length);
+    for (const t of LIFE) expect(VISUALS[t.visual], t.visual).toBeTruthy();
+  });
   it('ids and order are unique', () => {
     expect(new Set(TERMS.map((t) => t.id)).size).toBe(TERMS.length);
     expect(new Set(TERMS.map((t) => `${t.level}-${t.order}`)).size).toBe(TERMS.length);
   });
-  it.each(TERMS.map((t) => [t.id, t] as const))('%s: 4 styles, right script, same numbers, source, date', (_id, t) => {
+  it.each([...TERMS, ...LIFE].map((t) => [t.id, t] as const))('%s: 4 styles, right script, same numbers, source, date', (_id, t) => {
     const all = texts(t);
     expect(all.length).toBeGreaterThanOrEqual(8 + 2 * 4);
     for (const [path, x] of all) {
@@ -38,12 +47,12 @@ describe('every lesson', () => {
     for (const q of t.quiz) { expect(q.right).toBeGreaterThanOrEqual(0); expect(q.right).toBeLessThan(q.a.length); }
   });
   it('does not name a company in public (decision D4)', () => {
-    const s = JSON.stringify([TERMS, HUB, QUESTIONS, SAFE, SAVE, XRAY]);
-    expect(s).not.toMatch(/zuno|sompo|\bergo\b|niva|bupa|\bcare (classic|health)|hdfc|star health|icici|tata aig|bajaj|acko|HLIP\d/i);
+    const s = JSON.stringify([TERMS, LIFE, LIFEPAGE, HUB, QUESTIONS, SAFE, SAVE, XRAY]);
+    expect(s).not.toMatch(/zuno|sompo|\bergo\b|niva|bupa|\bcare (classic|health)|hdfc|star health|icici|tata aig|bajaj|acko|HLIP\d|\blic\b|axis max|sbi life|pnb|metlife|shriram|tata aia|pramerica|\d{3}N\d{3}V/i);
   });
 });
 
-it.each(Object.entries({ HUB, QUESTIONS, SAFE, SAVE, XRAY: { XR: XRAY.XR } }))('page texts %s: 4 styles, right script, same rupee amounts', (_n, m) => {
+it.each(Object.entries({ HUB, QUESTIONS, SAFE, SAVE, LIFEPAGE, XRAY: { XR: XRAY.XR } }))('page texts %s: 4 styles, right script, same rupee amounts', (_n, m) => {
   const all = texts(m); expect(all.length).toBeGreaterThan(5);
   for (const [path, x] of all) {
     expect(x.every((s) => s.trim().length > 0), path).toBe(true);

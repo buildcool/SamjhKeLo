@@ -4,14 +4,15 @@ import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT ?? '@playwright/test');
 const site = process.env.SITE ?? 'http://localhost:4392/SamjhKeLo/'; const only = process.argv.slice(2);
 const tricks = readdirSync('src/content/tricks').flatMap((f) => [...readFileSync(`src/content/tricks/${f}`, 'utf8').matchAll(/^ {4}id: '([a-z-]+)'/gm)].map((m) => `trick-${m[1]}`));
+const life = readdirSync('src/content/life').flatMap((f) => [...readFileSync(`src/content/life/${f}`, 'utf8').matchAll(/^ {4}id: '([a-z0-9-]+)'/gm)].map((m) => m[1]));
 const own2 = { spot: '.scn.chat', help: '.scard ul', cases: '.yr' };
-const ids = ['home', 'tricks', ...Object.keys(own2), ...tricks, ...readdirSync('src/content/terms').map((f) => f.replace(/^\d+-|\.ts$/g, ''))].filter((i) => !only.length || only.includes(i));
+const ids = ['home', 'tricks', ...Object.keys(own2), ...tricks, ...readdirSync('src/content/terms').map((f) => f.replace(/^\d+-|\.ts$/g, '')), ...life].filter((i) => !only.length || only.includes(i));
 mkdirSync('public/og', { recursive: true }); const b = await chromium.launch();
 await Promise.all([0, 1, 2, 3].map(async () => { const p = await b.newPage({ viewport: { width: 1200, height: 630 }, colorScheme: 'light' }); await p.addInitScript(() => localStorage.setItem('skl-prefs', '{"lang":"bolchaal","view":"still"}'));
   for (let id; (id = ids.shift());) {
     const list = id === 'tricks', trick = id.startsWith('trick-'); let own = null;
     if (list) { await p.goto(`${site}safe/tricks/`); own = await p.evaluate(() => ['h1 .bolchaal', 'h1 .en', 'h1 + p .bolchaal'].map((q) => document.querySelector(q).textContent.trim())); }
-    await p.goto(id === 'home' ? site : list ? `${site}safe/tricks/bill-grows/` : trick ? `${site}safe/tricks/${id.slice(6)}/` : own2[id] ? `${site}safe/${id}/` : `${site}learn/${id}/`);
+    await p.goto(id === 'home' ? site : list ? `${site}safe/tricks/bill-grows/` : trick ? `${site}safe/tricks/${id.slice(6)}/` : own2[id] ? `${site}safe/${id}/` : `${site}${life.includes(id) ? 'life/' : ''}learn/${id}/`);
     await p.evaluate(async ({ home, own, trick, el }) => {
       const t = (q) => document.querySelector(q)?.textContent.trim() ?? ''; const svg = document.querySelector(el ?? '.scene').cloneNode(true); svg.hidden = false; svg.querySelectorAll('use').forEach((u) => { const y = document.querySelector(u.getAttribute('href')); u.parentNode.setAttribute('viewBox', y.getAttribute('viewBox')); u.outerHTML = y.innerHTML; }); const sub = el && t('h1 + p .bolchaal');
       const h = own ? own[0] : home ? 'हेल्थ इंश्योरेंस, आसान भाषा में' : t('h1 .bolchaal'), e = own ? own[1] : home ? 'Health insurance in plain words' : t('h1 .en'), l = sub ? sub : own ? own[2] : trick ? `${t('.saybox h2 .bolchaal')}: "${t('.saybox .q .bolchaal')}"` : home ? '47 शब्द, चलती पिक्चर, असली पॉलिसी लाइनें। हम कुछ बेचते नहीं।' : t('.lead .bolchaal');

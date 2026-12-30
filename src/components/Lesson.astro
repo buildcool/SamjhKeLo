@@ -1,0 +1,30 @@
+---
+import Aloud from './Aloud.astro';
+import Film from './Film.astro';
+import T from './T.astro';
+import Viz from './Viz.astro';
+import Quiz from './Quiz.astro';
+import { SOURCES, type Term } from '../data/schema';
+import { UI } from '../data/ui';
+import { url } from '../lib/url';
+/** One lesson. root: the folder of its subject. */
+interface Props { x: Term; next: Term; root: string }
+const { x, next, root } = Astro.props;
+const src = [...new Set([x.clause.source, ...(x.sources ?? [])])].map((k) => SOURCES[k]);
+const n = 4 + x.quiz.length;
+---
+  <article class="lesson in" style="padding-inline:16px;max-width:1152px">
+    <Aloud />
+    <section class="on" tabindex="-1"><div class="two lesson1"><div><h1><T t={x.name} /></h1><p class="lead" style="margin-top:10px"><T t={x.line} /></p><p><T t={x.story} /></p>
+      <Film id={x.id} name={x.name[0]} /></div><div class="board" style="margin:0"><Viz k={x.visual} /></div></div></section>
+    <section tabindex="-1"><div class="two"><div><h2><T t={x.number[0].includes('₹') ? UI.number : UI.example1} /></h2><p class="lead" style="margin-top:10px"><T t={x.number} /></p></div>
+      <div><h2><T t={UI.real} /></h2><blockquote><T t={[x.clause.text, ...x.clause.said]} /></blockquote>
+        <div class="orig"><p class="small"><T t={UI.ourWords} /></p><details><summary><T t={UI.original} /></summary><blockquote lang="en">{x.clause.text}</blockquote></details></div><h3><T t={UI.plain} /></h3><p><T t={x.clause.plain} /></p>
+        <p class="small"><T t={UI.source} />: {src.map((s, i) => <>{i > 0 && '; '}{s.url ? <a href={s.url}><T t={s.label} /></a> : <T t={s.label} />}</>)}. <T t={UI.checked} /> <time datetime={x.checked}>{x.checked.split('-').reverse().join('-')}</time>.</p></div></div></section>
+    <section tabindex="-1"><div class="two"><div class="stuck"><h2><T t={UI.trap} /></h2><p style="margin-top:10px"><T t={x.trap} /></p></div>
+      <div class="askit"><h2><T t={UI.ask} /></h2><p class="q" style="margin-top:10px"><T t={x.ask} /></p><div class="row"><a class="btn" data-wa href="https://wa.me/" target="_blank" rel="noopener"><T t={UI.share} /></a><button type="button" data-card={x.id}><span><T t={UI.picture} /></span></button></div></div></div></section>
+    {x.quiz.map((q, i) => <section tabindex="-1"><p class="small"><T t={UI.question} /> {i + 1}/{x.quiz.length}</p><Quiz q={q} term={x.id} n={i} /></section>)}
+    <section tabindex="-1"><h2><T t={UI.marks} /></h2><div class="score" data-score={x.id}>0/2</div><div class="row"><a class="btn main" href={url(`${root}${next.id}/`)}><T t={UI.nextTerm} />: <T t={next.name} /></a><button type="button" data-again><span><T t={UI.again} /></span></button></div></section>
+    <div class="bar"><button type="button" data-i="back"><span><T t={UI.back} /></span></button><div class="dots" aria-hidden="true">{Array.from({ length: n }, () => <i></i>)}</div><button type="button" class="main" data-i="next"><span><T t={UI.next} /></span></button></div>
+  </article>
+  <script is:inline>document.documentElement.classList.toggle('stepped', document.documentElement.dataset.layout === 'steps' && document.documentElement.dataset.js === '1');</script>

@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import Exam from '../../components/Exam.astro';
+import { LH } from '../../data/pages/life';
+import { LIFE } from '../../data/life';
+---
+<Base title="Practice test: term life insurance | SamjhKeLo" desc="10 questions on term life insurance, with marks and reasons." tab="practice" area="life">
+  <Exam list={LIFE} root="life/learn/" h={LH.practice} />
+</Base>

@@ -1,0 +1,14 @@
+---
+import Base from '../../../layouts/Base.astro';
+import T from '../../../components/T.astro';
+import Words from '../../../components/Words.astro';
+import { LH } from '../../../data/pages/life';
+import { LIFE } from '../../../data/life';
+import { UI } from '../../../data/ui';
+const heads = { 1: UI.l1, 2: UI.l2, 3: UI.l3 } as const;
+---
+<Base title={`Guide book: ${LIFE.length} things about term life insurance | SamjhKeLo`} desc="Term life insurance words in levels, in English, Hindi, everyday Hindi and Hinglish." tab="learn" area="life">
+  <section class="band"><div class="in"><h1><T t={LH.guide} /></h1><p style="margin-top:10px"><T t={LH.guideSub} /></p>
+    {([1, 2, 3] as const).filter((l) => LIFE.some((x) => x.level === l)).map((l) => <div style="margin-top:28px"><h2><T t={heads[l]} /></h2><Words list={LIFE} level={l} root="life/learn/" /></div>)}
+  </div></section>
+</Base>

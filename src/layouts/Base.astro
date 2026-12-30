@@ -14,18 +14,20 @@ import { LANGS } from '../data/schema';
 import mukta from '@fontsource/mukta/files/mukta-latin-400-normal.woff2?url';
 import baloo from '@fontsource/baloo-2/files/baloo-2-latin-800-normal.woff2?url';
 import { TAB } from '../data/pages/hub';
+import { AREA, LIFE_TABS } from '../data/pages/life';
 import { ABOUT, PARTS, SHARE } from '../data/pages/about';
 import { url } from '../lib/url';
-interface Props { title: string; desc: string; tab?: string; /** link picture in public/og */ pic?: string; /** keep search engines away */ noindex?: boolean; /** the page has its own language buttons */ langs?: boolean }
-const { title, desc, tab, pic = 'home', noindex = false, langs = false } = Astro.props;
+interface Props { title: string; desc: string; tab?: string; /** link picture in public/og */ pic?: string; /** keep search engines away */ noindex?: boolean; /** the page has its own language buttons */ langs?: boolean; /** the subject */ area?: 'health' | 'life' }
+const { title, desc, tab, pic = 'home', noindex = false, langs = false, area = 'health' } = Astro.props;
 const og = new URL(url(`og/${pic}.jpg`), Astro.site);
+const at = area === 'life' ? 'life/' : '';
 const tabs = [
-  { id: 'learn', href: url('learn/'), t: UI.learn, d: 'M12 6C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2v15' },
-  { id: 'try', href: url('try/'), t: TAB.try, d: 'M5 2h14v20l-3-2-4 2-4-2-3 2zM9 7h6M9 11h6M9 15h3' },
-  { id: 'choose', href: url('choose/'), t: TAB.choose, d: 'M12 3v18M5 21h14M12 6L5 8l-3 7h6L5 8M12 6l7 2 3 7h-6l3-7' },
-  { id: 'safe', href: url('safe/'), t: TAB.safe, d: 'M12 2l8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5zM8 12l3 3 5-6' },
-  { id: 'practice', href: url('practice/'), t: UI.practice, d: 'M4 13l5 5L20 6' },
-];
+  { id: 'learn', href: url(`${at}learn/`), t: UI.learn, d: 'M12 6C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2v15' },
+  { id: 'try', href: url(`${at}try/`), t: TAB.try, d: 'M5 2h14v20l-3-2-4 2-4-2-3 2zM9 7h6M9 11h6M9 15h3' },
+  { id: 'choose', href: url(`${at}choose/`), t: TAB.choose, d: 'M12 3v18M5 21h14M12 6L5 8l-3 7h6L5 8M12 6l7 2 3 7h-6l3-7' },
+  { id: 'safe', href: url(`${at}safe/`), t: TAB.safe, d: 'M12 2l8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5zM8 12l3 3 5-6' },
+  { id: 'practice', href: url(`${at}practice/`), t: UI.practice, d: 'M4 13l5 5L20 6' },
+].filter((x) => area === 'health' || LIFE_TABS.includes(x.id));
 ---
 <!doctype html>
 <html lang="en-IN" data-lang="en" data-view="motion" data-speed="normal" data-size="normal" data-layout="steps" data-theme="light">
@@ -53,6 +55,7 @@ const tabs = [
     <button type="button" class="tbtn" popovertarget="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t-device" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18M12 7l6 0M12 12h9M12 17h6" /><path class="t-light" d="M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19" /><path class="t-dark" d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z" /></svg><span class="sr"><T t={UI.theme} /></span></button>
     <button type="button" popovertarget="prefs"><span class="wide"><T t={UI.settings} /></span><span class="narrow"><T t={UI.langShort} /></span></button>
   </header>
+  <nav class="subjects noprint" aria-label="Subject"><a data-i="hospital" href={url('')} aria-current={area === 'health' ? 'true' : undefined}><T t={AREA.health} /></a><a data-i="umbrella" href={url('life/')} aria-current={area === 'life' ? 'true' : undefined}><T t={AREA.life} /></a></nav>
   <Prefs />
   <Theme />
   {!langs && <div class="ask1st noprint" role="group" aria-label="Language">{LANGS.map((l, i) => <button type="button" data-pref="lang" data-v={l} lang={i % 3 ? 'hi' : 'en'}>{LANG_NAMES[i]}</button>)}</div>}
