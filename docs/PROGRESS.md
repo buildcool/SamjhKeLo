@@ -71,7 +71,7 @@ Same look and same rules as health. Pages under `/life/`, switch on top. A new p
 - [x] Choose: same cover less money (prices of paper G worked out in `coverPrice`), money back or own saving, question sheet
 - [x] Stay safe 1: trap finder, claim help for the family, what changed. Shared parts `Traps.astro`, `Claim.astro`, `News.astro`; texts in `src/data/pages/life-safe.ts`. A health rule change that also counts for life gets `both` in `NEWS`
 - [x] Stay safe 2: 8 tricks (`src/content/life-tricks`, pictures `src/visuals/tricks/life.ts`), 15 real cases, own game. Shared parts `TrickPage`, `TrickList`, `CaseYears`, `CaseHabits`, `SpotGame`. Ticks have the key `ltricks`. Link pictures: `node tools/og.mjs l-home l-tricks l-spot l-cases ltrick-<id>`
-- [ ] Stay safe 3: X-ray for a term plan
+- [x] Stay safe 3: X-ray for a term plan (`LIFE_RULES` in `src/lib/xray.ts`, shared part `Xray.astro`; tried on 7 real papers in the private repo)
 - [ ] Locked real term plans (private repo)
 - [ ] Hindi videos and launch texts
 

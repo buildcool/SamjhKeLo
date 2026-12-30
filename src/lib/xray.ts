@@ -23,6 +23,28 @@ export const RULES: Rule[] = [
   { id: 'disclosure', find: /mis-?\s?representation|non-?\s?disclosure/i, best: /void|forfeit|cancel|reject|repudiat/i },
 ];
 
+/** The same search for a term plan. The ids are lessons about life insurance. */
+export const LIFE_RULES: Rule[] = [
+  { id: 'life-cover', find: /sum assured (on|payable on) death|death benefit|basic sum assured/i, best: /highest|higher of|105\s?%|times|₹|\brs\.?\s?\d/i, key: /(highest|higher|maximum) of/i, not: /surrender|suicide|terminal|on maturity|accidental/i },
+  { id: 'not-paid', find: /suicide/i, best: /12 months|twelve|80\s?%/i, key: /within (12|twelve)/i },
+  { id: 'missed-payment', find: /grace period/i, best: /(30|thirty|15|fifteen).{0,12}days/i, key: /(15|fifteen).{0,60}(monthly|days)|(30|thirty).{0,12}days/i },
+  { id: 'revival', find: /\breviv(al|e|ed)\b|reinstate(ment|d)?/i, best: /(5|five).{0,8}years|years from|interest|evidence|good health/i, key: /(within|period of) .{0,60}years/i, not: /in question|suicide|ground of fraud|duplicate/i },
+  { id: 'three-years', find: /section 45|three years from|3 years from|called in question/i, best: /(three|3) years|question/i, key: /no policy .{0,60}in question|after the expiry of (three|3)/i, not: /ground of fraud|penalty/i },
+  { id: 'tell-truth', find: /mis-?\s?statement of age|age .{0,30}(incorrect|misstated|mis-stated)|non-?\s?disclosure|material (fact|information)/i, best: /void|cancel|repudiat|adjust|correct|reduc/i },
+  { id: 'nominee', find: /\bnomin(ee|ation)\b/i, best: /section 39|sec\.? 39|minor|appointee/i, key: /section 39|sec\.? 39/i, not: /name of nominee|assignee|<</i },
+  { id: 'assignment', find: /\bassignment\b/i, best: /section 38|transfer|notice/i, key: /section 38/i, not: /prefer a claim|refusal/i },
+  { id: 'return-days', find: /free[- ]?look/i, best: /(30|thirty).{0,12}days/i, key: /(30|thirty).{0,12}days.{0,160}(return|cancel|receipt)/i, not: /is over/i },
+  { id: 'stop-early', find: /surrender (value|benefit)|unexpired risk|surrender/i, best: /\d\s?%|no .{0,20}(value|benefit)|payable|premiums? paid/i, key: /no surrender|surrender value (shall|will) not|\d\s?%.{0,80}(unexpired|premium)/i, not: /suicide|date of death|nominee|staggered/i },
+  { id: 'smart-exit', find: /(smart|special|zero cost|early) exit|exit (value|option|benefit)|cancel.{0,40}refund of (total )?premium/i, best: /year|premium|refund|return/i, key: /(total|all) premiums? paid/i, not: /free[- ]?look/i },
+  { id: 'return-premium', find: /return of premium|survival benefit|maturity benefit/i, best: /100\s?%|total premiums?|no .{0,30}(payable|benefit)|not payable|premiums? paid/i },
+  { id: 'accident-cover', find: /accidental death|accident benefit|due to (an )?accident/i, best: /additional|within (180|120|90)|exclu|days/i, key: /within .{0,20}(180|120|90) days/i },
+  { id: 'serious-illness', find: /critical illness/i, best: /(90|ninety|180) days|waiting|surviv|first diagnos|list/i, key: /waiting period|surviv/i },
+  { id: 'terminal-illness', find: /terminal(ly)? ill(ness)?/i, best: /(6|six|12|twelve) months|accelerat|payable|paid|advance/i, key: /death within|lead to death|within (6|six|12|twelve) months/i },
+  { id: 'premium-waiver', find: /waiver of (all )?(future )?premium|premiums? .{0,30}waived/i, best: /disab|critical|permanent|accident/i },
+  { id: 'payout', find: /(monthly|level|increasing) income|instal?ments?.{0,40}(death|claim|nominee)|lump ?-?sum/i, best: /death|nominee|claimant|year|month/i, key: /(months|years)/i, not: /premium instal/i },
+  { id: 'family-claim', find: /(intimat|claim).{0,80}(death certificate|within \d+ days)|documents .{0,60}death claim|death certificate/i, best: /within|claimant|original|submitted|required/i, key: /death claim|death certificate/i, not: /assign|refusal|accident|recover|refund|endors/i },
+];
+
 const clean = (s: string) => s.replace(/[\u0000-\u001f\u00a0]+/g, ' ').replace(/\s+/g, ' ').trim();
 /** The sentence around a match, cut at a full stop or a new numbered point, never longer than 340 letters. */
 export const around = (text: string, at: number, len: number): string => {
@@ -32,9 +54,9 @@ export const around = (text: string, at: number, len: number): string => {
   if (e < 0 && after.length === 180) end = after.lastIndexOf(' ');
   return clean(before.slice(s) + text.slice(at, at + len) + after.slice(0, end)).replace(/^[-–•●▪.,;:)\s]+/, '');
 };
-export const scan = (pages: readonly string[]): Found[] => {
+export const scan = (pages: readonly string[], rules: readonly Rule[] = RULES): Found[] => {
   const out: Found[] = [];
-  for (const r of RULES) {
+  for (const r of rules) {
     let top: Found | undefined;
     pages.forEach((raw, i) => {
       const t = clean(raw);

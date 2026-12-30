@@ -2,6 +2,7 @@
 
 ## 30 December 2026: term life insurance
 - Second subject on the site, with a switch on top: Health and Term life.
+- X-ray: open the PDF of your own term plan and see 18 important lines, the page and what to ask.
 - Stay safe: 8 tricks with pictures and answers, 15 real cases with date and source, and an own game with calls, messages and papers.
 - Stay safe: 12 trap lines, step by step claim help for the family with last dates and a letter, and rule changes for life insurance.
 - Choose: real prices for 3 ages and 4 covers, money back against own saving, savings that hurt the family, and a question sheet.

@@ -52,3 +52,7 @@ test('stay safe: all cases are open from the start, filters and links work, and 
   await page.locator('[data-w=stranger]').click(); await expect(li).toHaveCount(3); await page.locator('a[href="#signed-form-2019"]').click(); await expect(page.locator('#signed-form-2019 details')).toHaveAttribute('open', ''); await expect(page.locator('#signed-form-2019 .cpic svg')).toBeVisible();
   await page.locator('#signed-form-2019 a.btn').click(); await expect(page).toHaveURL(/life\/safe\/tricks\/leave-it-out\/$/);
 });
+test('stay safe: X-ray of a term plan shows lines, pages and questions of life insurance', async ({ page }) => {
+  await page.goto('life/safe/xray/'); await page.locator('[data-sample]').click(); await expect(page.locator('[data-n]').first()).not.toHaveText('0'); const row = page.locator('.traps>[data-id=missed-payment]'); await expect(row).toContainText('30 days are allowed'); await expect(row.locator('[data-pg]')).toHaveText('2');
+  await expect(page.locator('.asks>[data-id=serious-illness]')).toBeVisible(); expect(await row.locator('a').getAttribute('href')).toContain('life/learn/missed-payment/');
+});

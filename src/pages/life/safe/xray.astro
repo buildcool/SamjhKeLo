@@ -1,0 +1,11 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Xray from '../../../components/Xray.astro';
+import { LIFE } from '../../../data/life';
+import { XR_LIFE } from '../../../data/pages/xray';
+import { LIFE_RULES } from '../../../lib/xray';
+const items = LIFE_RULES.map((r) => { const l = LIFE.find((x) => x.id === r.id)!; return { id: r.id, v: l.visual, n: l.name, line: l.line, ask: l.ask, go: `life/learn/${l.id}/` }; });
+---
+<Base title="Term plan X-ray: find the important lines in your own policy | SamjhKeLo" desc="Open the PDF of your term plan on your own device. See the important lines, the page number and what to ask. Nothing is uploaded." tab="safe" area="life">
+  <Xray items={items} sub={XR_LIFE} area="life" />
+</Base>

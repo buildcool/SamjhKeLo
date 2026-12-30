@@ -1,13 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { SAMPLE } from '../src/data/pages/xray';
+import { LIFE } from '../src/data/life';
+import { LIFE_SAMPLE, SAMPLE, XR_LIFE } from '../src/data/pages/xray';
 import { TERMS } from '../src/data/terms';
 import { pickVoice, pieces, speakable } from '../src/lib/speak';
-import { around, isScanned, RULES, scan } from '../src/lib/xray';
+import { around, isScanned, LIFE_RULES, RULES, scan } from '../src/lib/xray';
 
 describe('policy X-ray', () => {
   const by = (pages: string[]) => Object.fromEntries(scan(pages).map((f) => [f.id, f]));
   it('finds the lines of the sample with the right page', () => {
     const f = by(SAMPLE); expect(f['room-rent']).toMatchObject({ page: 1 }); expect(f['co-pay']!.line).toMatch(/^Co-payment: A co-payment of 20%/); expect(f['old-illness']!.line).toContain('36 months'); expect(f['small-limits']!.line).toContain('40,000'); expect(f['before-after']!.page).toBe(3); expect(f.late!.page).toBe(4); expect(f.maternity).toBeUndefined();
+  });
+  it('reads a term plan with its own rules', () => {
+    const f = Object.fromEntries(scan(LIFE_SAMPLE, LIFE_RULES).map((x) => [x.id, x])); expect(f['life-cover']!.line).toContain('105%'); expect(f['missed-payment']!.line).toMatch(/^Grace Period: 30 days/); expect(f.revival!.line).toContain('within 5 years'); expect(f['not-paid']).toMatchObject({ page: 3 }); expect(f['not-paid']!.line).toContain('12 months');
+    expect(f['return-days']!.line).toContain('within 30 days'); expect(f['three-years']!.line).toContain('three years'); expect(f['stop-early']!.line).toContain('No surrender value'); expect(f['family-claim']!.page).toBe(4); expect(f['serious-illness']).toBeUndefined();
+    expect(XR_LIFE[0]).toContain(`${LIFE_RULES.length} important`); expect(new Set(LIFE_RULES.map((r) => r.id)).size).toBe(LIFE_RULES.length); for (const r of LIFE_RULES) expect(LIFE.some((t) => t.id === r.id), r.id).toBe(true);
   });
   it('prefers the real condition over a definition and an index', () => {
     const f = by(['Contents: Co-payment ........ 14 Deductible ...... 15', 'Co-payment means a cost sharing requirement under a health insurance policy.', 'The insured shall bear a Co-payment of 20% per Claim.']); expect(f['co-pay']!.page).toBe(3);
