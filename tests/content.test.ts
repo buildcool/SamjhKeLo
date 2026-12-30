@@ -4,6 +4,7 @@ import { LIFE } from '../src/data/life';
 import { VISUALS } from '../src/visuals';
 import * as LIFETRY from '../src/data/pages/life-try';
 import * as LIFEPAGE from '../src/data/pages/life';
+import * as LIFESAVE from '../src/data/pages/life-save';
 import { SOURCES, type T4 } from '../src/data/schema';
 import * as HUB from '../src/data/pages/hub';
 import * as QUESTIONS from '../src/data/pages/questions';
@@ -48,12 +49,12 @@ describe('every lesson', () => {
     for (const q of t.quiz) { expect(q.right).toBeGreaterThanOrEqual(0); expect(q.right).toBeLessThan(q.a.length); }
   });
   it('does not name a company in public (decision D4)', () => {
-    const s = JSON.stringify([TERMS, LIFE, LIFEPAGE, LIFETRY, HUB, QUESTIONS, SAFE, SAVE, XRAY]);
+    const s = JSON.stringify([TERMS, LIFE, LIFEPAGE, LIFETRY, LIFESAVE, HUB, QUESTIONS, SAFE, SAVE, XRAY]);
     expect(s).not.toMatch(/zuno|sompo|\bergo\b|niva|bupa|\bcare (classic|health)|hdfc|star health|icici|tata aig|bajaj|acko|HLIP\d|\blic\b|axis max|sbi life|pnb|metlife|shriram|tata aia|pramerica|\d{3}N\d{3}V/i);
   });
 });
 
-it.each(Object.entries({ HUB, QUESTIONS, SAFE, SAVE, LIFEPAGE, LIFETRY, XRAY: { XR: XRAY.XR } }))('page texts %s: 4 styles, right script, same rupee amounts', (_n, m) => {
+it.each(Object.entries({ HUB, QUESTIONS, SAFE, SAVE, LIFEPAGE, LIFETRY, LIFESAVE, XRAY: { XR: XRAY.XR } }))('page texts %s: 4 styles, right script, same rupee amounts', (_n, m) => {
   const all = texts(m); expect(all.length).toBeGreaterThan(5);
   for (const [path, x] of all) {
     expect(x.every((s) => s.trim().length > 0), path).toBe(true);

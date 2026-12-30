@@ -1,0 +1,9 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Sheet from '../../../components/Sheet.astro';
+import { LGROUPS } from '../../../data/pages/questions';
+import { LIFE } from '../../../data/life';
+---
+<Base title="Question sheet for your term insurance agent | SamjhKeLo" desc="Pick what fits your family, then print the right questions on term life insurance or send them on WhatsApp." tab="choose" area="life">
+  <Sheet groups={LGROUPS} terms={LIFE} />
+</Base>

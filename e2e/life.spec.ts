@@ -19,3 +19,14 @@ test('5 years of one policy', async ({ page }) => {
   await page.locator('[data-way=late]').click(); await m.fill('12'); await expect(page.locator('[data-w=grace]')).toBeVisible(); await expect(yes).toBeVisible();
   await page.locator('[data-way=never]').click(); await m.fill('13'); await expect(no).toBeVisible();
 });
+test('choose: price, money back and the savings that hurt', async ({ page }) => {
+  await page.goto('life/choose/save/'); const y = page.locator('[data-year]');
+  await expect(y).toHaveText('₹9,135'); await page.locator('[data-age="40"]').click(); await expect(y).toHaveText('₹17,889'); await expect(page.locator('[data-nolater]')).toBeVisible();
+  await page.locator('[data-cover="20000000"]').click(); await expect(y).toHaveText('₹33,366');
+  await expect(page.locator('[data-b=self] b')).toHaveText('₹10,05,620'); await page.locator('#bs-back').fill('12000'); await expect(page.locator('[data-m1]')).toBeVisible();
+  await page.locator('[data-h="2"]').click(); await expect(page.locator('[data-hp="2"]')).toBeVisible(); await expect(page.locator('[data-hp="0"]')).toBeHidden();
+});
+test('choose: the question sheet grows with the family', async ({ page }) => {
+  await page.goto('life/choose/questions/'); const n = page.locator('[data-n]'); await expect(n).toHaveText('9');
+  await page.locator('[data-g=loan]').click(); await expect(n).toHaveText('12');
+});

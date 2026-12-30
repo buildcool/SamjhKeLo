@@ -4,7 +4,7 @@ import { expect, test, type Page } from '@playwright/test';
 const IDS = readdirSync('src/content/terms').map((f) => f.replace(/^\d+-|\.ts$/g, ''));
 const PAGES = ['', 'learn/', 'practice/', 'try/', 'try/bill/', 'try/timeline/', 'choose/', 'choose/save/', 'choose/questions/', 'safe/', 'safe/tricks/', 'safe/cases/', 'safe/xray/', 'safe/traps/', 'safe/claim/', 'safe/news/', 'policies/', ...IDS.map((i) => `learn/${i}/`)];
 const LIFE_IDS = readdirSync('src/content/life').flatMap((f) => [...readFileSync(`src/content/life/${f}`, 'utf8').matchAll(/^ {4}id: '([a-z0-9-]+)'/gm)].map((m) => m[1]!));
-PAGES.push('life/', 'life/try/', 'life/try/cover/', 'life/try/family/', 'life/try/months/', 'life/learn/', 'life/practice/', ...LIFE_IDS.map((i) => `life/learn/${i}/`));
+PAGES.push('life/', 'life/try/', 'life/try/cover/', 'life/try/family/', 'life/try/months/', 'life/learn/', 'life/practice/', 'life/choose/', 'life/choose/save/', 'life/choose/questions/', ...LIFE_IDS.map((i) => `life/learn/${i}/`));
 const LANGS = ['en', 'hi', 'bolchaal', 'hinglish'];
 const errors = (p: Page) => { const e: string[] = []; p.on('pageerror', (x) => e.push(x.message)); p.on('response', (r) => { if (r.status() >= 400) e.push(`${r.status()} ${r.url()}`); }); return e; };
 const lang = (p: Page, l: string) => p.evaluate((x) => { document.querySelector<HTMLElement>(`[data-pref=lang][data-v=${x}]`)!.click(); }, l);

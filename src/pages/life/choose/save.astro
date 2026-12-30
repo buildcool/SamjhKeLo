@@ -1,0 +1,60 @@
+---
+import Base from '../../../layouts/Base.astro';
+import T from '../../../components/T.astro';
+import { COVERS, LGOOD, LHURT, LSAVE as S } from '../../../data/pages/life-save';
+import { VISUALS } from '../../../visuals';
+import { coverPrice, PRICE } from '../../../lib/life';
+import { rs } from '../../../lib/engine';
+import { url } from '../../../lib/url';
+const TOP = coverPrice(40, 20000000);
+---
+<Base title="Term life insurance: same cover, less money | SamjhKeLo" desc="Real yearly prices for term life insurance at 20, 30 and 40. Good ways to save, money back or own saving, and savings that hurt the family." tab="choose" area="life">
+  <section class="band"><div class="in" id="price"><h1><T t={S.h} /></h1><p style="margin-top:10px"><T t={S.sub} /></p>
+    <div class="two">
+      <div><div class="ctl" role="group" aria-labelledby="ag"><div class="t" id="ag"><span><T t={S.age} /></span></div><div class="seg four">{Object.keys(PRICE).map((a) => <button type="button" data-age={a} aria-pressed={String(a === '30')}>{a}</button>)}</div></div>
+        <div class="ctl" role="group" aria-labelledby="cv"><div class="t" id="cv"><span><T t={S.cover} /></span></div><div class="seg">{COVERS.map((c) => <button type="button" data-cover={c} aria-pressed={String(c === 10000000)}>{rs(c)}</button>)}</div></div>
+        <div class="ctl" role="group" aria-labelledby="md"><div class="t" id="md"><span><T t={S.mode} /></span></div><div class="seg"><button type="button" data-half="0" aria-pressed="true"><span><T t={S.yr} /></span></button><button type="button" data-half="1" aria-pressed="false"><span><T t={S.hy} /></span></button></div></div></div>
+      <div aria-live="polite"><p class="bignum good"><span data-year></span></p><p><T t={S.perYear} /></p>
+        <h2 class="h3" id="ch"><T t={S.chart} /></h2>
+        <ul class="lbars" aria-labelledby="ch">{COVERS.map((c) => <li data-bar={c}><span>{rs(c)}</span><i style={`--w:${Math.round((coverPrice(30, c) / TOP) * 100)}%`}></i><b></b></li>)}</ul>
+        <dl class="lfacts"><div><dt><T t={S.month} /></dt><dd data-month></dd></div><div><dt><T t={S.all} /></dt><dd data-all></dd></div><div><dt><T t={S.ten} /></dt><dd data-ten></dd></div><div><dt><T t={S.later} /></dt><dd><span data-later></span><span data-nolater hidden><T t={S.laterNo} /></span></dd></div></dl></div></div>
+    <p class="small"><T t={S.src} /></p>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="in"><h2><T t={S.goodT} /></h2>
+    <ol class="words">{LGOOD.map((g) => <li><a href={url(`life/learn/${g.id}/`)}><span class="thumb"><svg class="scene" viewBox="0 0 520 270" aria-hidden="true" data-thumb={g.visual} data-mood="ok"><g set:html={VISUALS[g.visual]!.scene.replace(/(id="|url\(#)([a-z]+\d?)/g, '$1g-$2')} /></svg></span><h3><T t={g.n} /></h3><p><T t={g.d} /></p></a></li>)}</ol>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="in" id="backself"><h2><T t={S.backT} /></h2><p style="margin-top:8px"><T t={S.backSub} /></p>
+    <div class="two"><div>{([['plain', S.plain, 4000, 60000, 1000, 12000], ['back', S.back, 4000, 100000, 1000, 24000], ['years', S.years, 10, 40, 5, 30], ['rate', S.rate, 0, 10, 1, 6]] as const).map(([k, n, min, max, step, v]) => <div class="ctl"><label class="t" for={`bs-${k}`}><span><T t={n} /></span><b data-show={k}></b></label><input type="range" id={`bs-${k}`} data-in={k} min={min} max={max} step={step} value={v} /></div>)}</div>
+      <div aria-live="polite"><ul class="lbars tallb"><li data-b="back"><span><T t={S.get} /></span><i></i><b></b></li><li data-b="self"><span><T t={S.self} /></span><i></i><b></b></li></ul><p class="say" data-msg><span data-m0><T t={S.backNote} /></span><span data-m1 hidden><T t={S.same} /></span></p></div></div>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="in" id="lhurt"><h2><T t={S.hurtT} /></h2><p style="margin-top:8px"><T t={S.hurtSub} /></p>
+    <div class="two"><div class="ctl" role="group" aria-labelledby="hp"><div class="t" id="hp"><span><T t={S.pick} /></span></div><div class="seg">{LHURT.map((h, i) => <button type="button" data-h={i} aria-pressed={String(!i)}><span><T t={h.n} /></span></button>)}</div></div>
+      <div aria-live="polite">{LHURT.map((h, i) => <div data-hp={i} hidden={i > 0}><ul class="lbars tallb"><li><span><T t={S.saved} /></span><i style={`--w:${Math.max(0.6, (h.save / h.loss) * 100)}%`}></i><b>{rs(h.save)}</b></li><li class="bad"><span><T t={S.lost} /></span><i style="--w:100%"></i><b>{rs(h.loss)}</b></li></ul><p class="say"><T t={h.d} /></p><p><a href={url(`life/learn/${h.id}/`)}><T t={h.n} /></a></p></div>)}</div></div>
+  </div></section>
+  <script>
+    import { rs } from '../../../lib/engine';
+    import { backOrSave, coverPrice, type PriceAge } from '../../../lib/life';
+    const box = document.getElementById('price')!; const q = <E extends HTMLElement = HTMLElement>(s: string, r: ParentNode = box) => r.querySelector<E>(s)!;
+    let age: PriceAge = 30, cover = 10000000, half = 0; const TOP = coverPrice(40, 20000000);
+    const press = (r: ParentNode, k: string, v: string) => r.querySelectorAll<HTMLElement>(`[data-${k}]`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[k] === v)));
+    const draw = () => {
+      const p = coverPrice(age, cover, !!half); q('[data-year]').textContent = rs(p); q('[data-month]').textContent = rs(Math.round(p / 12)); q('[data-all]').textContent = rs(p * 20); q('[data-ten]').textContent = rs(Math.round(p / (cover / 1000000)));
+      const next = age < 40; q('[data-later]').textContent = next ? rs(coverPrice((age + 10) as PriceAge, cover, !!half)) : ''; q('[data-nolater]').hidden = next;
+      box.querySelectorAll<HTMLElement>('[data-bar]').forEach((l) => { const c = +l.dataset.bar!, v = coverPrice(age, c, !!half); q('i', l).style.setProperty('--w', `${(v / TOP) * 100}%`); q('b', l).textContent = rs(v); l.classList.toggle('on', c === cover); });
+      press(box, 'age', String(age)); press(box, 'cover', String(cover)); press(box, 'half', String(half));
+    };
+    box.addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLElement>('button'); if (!b) return; if (b.dataset.age) age = +b.dataset.age as PriceAge; if (b.dataset.cover) cover = +b.dataset.cover; if (b.dataset.half) half = +b.dataset.half; draw(); });
+    const bs = document.getElementById('backself')!;
+    const drawB = () => {
+      const v = (k: string) => +q<HTMLInputElement>(`[data-in="${k}"]`, bs).value; const show = (k: string, x: string) => { q(`[data-show="${k}"]`, bs).textContent = x; };
+      show('plain', rs(v('plain'))); show('back', rs(v('back'))); show('years', String(v('years'))); show('rate', `${v('rate')}%`);
+      const r = backOrSave(v('plain'), v('back'), v('years'), v('rate')); const top = Math.max(r.back, r.self, 1);
+      for (const k of ['back', 'self'] as const) { const l = q(`[data-b="${k}"]`, bs); q('i', l).style.setProperty('--w', `${(r[k] / top) * 100}%`); q('b', l).textContent = rs(r[k]); }
+      q('[data-m0]', bs).hidden = !r.extra; q('[data-m1]', bs).hidden = !!r.extra;
+    };
+    bs.addEventListener('input', drawB);
+    const hu = document.getElementById('lhurt')!;
+    hu.addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLElement>('[data-h]'); if (!b) return; press(hu, 'h', b.dataset.h!); hu.querySelectorAll<HTMLElement>('[data-hp]').forEach((x) => { x.hidden = x.dataset.hp !== b.dataset.h; }); });
+    draw(); drawB();
+  </script>
+</Base>

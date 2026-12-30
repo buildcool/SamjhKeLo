@@ -1,0 +1,10 @@
+---
+import Base from '../../../layouts/Base.astro';
+import T from '../../../components/T.astro';
+import Hub from '../../../components/Hub.astro';
+import { HUB } from '../../../data/pages/hub';
+import { LCHOOSE } from '../../../data/pages/life-save';
+---
+<Base title="Choose term life insurance well | SamjhKeLo" desc="Ways to get the same life cover for less money, and a question sheet for your agent." tab="choose" area="life">
+  <section class="band"><div class="in"><h1><T t={HUB.chooseT} /></h1><p style="margin-top:10px"><T t={HUB.chooseSub} /></p><Hub list={LCHOOSE} /></div></section>
+</Base>

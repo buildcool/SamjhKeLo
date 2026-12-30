@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { claimDays, coverNeed, monthly, paidInAll, payState, worthLater, yearsLast, moment, tank, tankYears, instalment, risingCover, earlyPart, taxSaved, BACK, paidBy, earlyMax, smartExit, twoLives, giveBack, restartCost, grow, recordShare, splitCover } from '../src/lib/life';
+import { claimDays, coverNeed, monthly, paidInAll, payState, worthLater, yearsLast, moment, tank, tankYears, instalment, risingCover, earlyPart, taxSaved, BACK, paidBy, earlyMax, smartExit, twoLives, giveBack, restartCost, grow, recordShare, splitCover, backOrSave, coverPrice } from '../src/lib/life';
 it('years the money lasts', () => { expect(yearsLast(10000000, 3000000, 500000)).toBe(14); expect(yearsLast(2500000, 3000000, 500000)).toBe(0); expect(yearsLast(10000000, 0, 500000)).toBe(20); });
 it('paid in all, worked by hand from the price table', () => { expect(paidInAll(30)).toEqual({ yearly: 182700, stop5: 157905, stop10: 135720, once: 100833 }); expect(paidInAll(20).yearly).toBe(140940); expect(paidInAll(40).yearly).toBe(357780); });
 it('missed payment', () => { expect(payState(30)).toBe('grace'); expect(payState(31)).toBe('revive'); expect(payState(16, true)).toBe('revive'); expect(payState(15, true)).toBe('grace'); expect(payState(1826)).toBe('gone'); });
@@ -64,4 +64,17 @@ describe('sums of the expert level', () => {
   it('saving every year', () => { expect(grow(1000, 1, 10)).toBe(1100); expect(grow(1000, 2, 10)).toBe(2310); });
   it('official claim record of all companies', () => { expect(recordShare()).toEqual({ byNumber: 97.82, byAmount: 96.29, paidEach: 333000, refusedEach: 563000 }); });
   it('two policies end at two ages', () => { expect([40, 51, 61].map((a) => splitCover(a, true))).toEqual([10000000, 5000000, 0]); expect(splitCover(51, false)).toBe(10000000); });
+});
+
+describe('same cover, less money', () => {
+  it('gives the printed prices for 1 crore', () => { expect([20, 30, 40].map((a) => coverPrice(a as 20, 10000000))).toEqual([7047, 9135, 17889]); });
+  it('works out other covers with the printed discount', () => {
+    expect(coverPrice(30, 5000000)).toBe(5250); expect(coverPrice(30, 7500000)).toBe(7875);
+    expect(coverPrice(30, 20000000)).toBe(16380); expect(coverPrice(40, 20000000)).toBe(33366);
+  });
+  it('adds 2% of the table price for half-yearly payment', () => { expect(coverPrice(30, 10000000, true)).toBe(9345); });
+  it('compares money back with own saving', () => {
+    expect(backOrSave(12000, 24000, 30, 0)).toEqual({ back: 720000, self: 360000, extra: 12000 });
+    expect(backOrSave(12000, 24000, 30, 6).self).toBe(1005620);
+  });
 });

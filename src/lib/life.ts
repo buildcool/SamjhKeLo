@@ -93,3 +93,12 @@ export const RECORD = { claims: 1034455, paid: 1011880, refused: 17333, claimedC
 export const recordShare = () => ({ byNumber: Math.round((RECORD.paid / RECORD.claims) * 10000) / 100, byAmount: Math.round((RECORD.paidCr / RECORD.claimedCr) * 10000) / 100, paidEach: Math.round((RECORD.paidCr * 1e7) / RECORD.paid / 1000) * 1000, refusedEach: Math.round((RECORD.refusedCr * 1e7) / RECORD.refused / 1000) * 1000 });
 /** Two policies of ₹50 lakh, one until 50 and one until 60, or one of ₹1 crore until 60. Cover at an age. */
 export const splitCover = (age: number, split: boolean): number => (age > 60 ? 0 : split && age > 50 ? 5000000 : 10000000);
+/** Table price of ₹1 crore before the discount for a big cover (paper G, 20 years). 13% off at 20 and 30, 11% off at 40 give exactly the printed prices in PRICE. */
+const TABLE = { 20: 8100, 30: 10500, 40: 20100 } as const;
+/** Yearly price of paper G for another cover, worked out from the table price and the printed discount. Half-yearly payment costs 2% more. */
+export const coverPrice = (age: PriceAge, cover: number, half = false): number => {
+  const young = age <= 30; const off = cover >= 20000000 ? (young ? 22 : 17) : cover >= 10000000 ? (young ? 13 : 11) : 0;
+  return Math.round((TABLE[age] * (cover / 10000000) * (100 - off + (half ? 2 : 0))) / 100);
+};
+/** Money-back plan against a plain plan with your own saving of the difference. Growth in percent. */
+export const backOrSave = (plain: number, back: number, years: number, rate: number) => ({ back: back * years, self: grow(Math.max(0, back - plain), years, rate), extra: Math.max(0, back - plain) });

@@ -68,7 +68,7 @@ Same look and same rules as health. Pages under `/life/`, switch on top. A new p
 - [x] 14 level 2 lessons (money back, ways to pay, payout, extra covers, office, loan, tobacco, smart exit)
 - [x] Level 3 lessons
 - [x] Try: how much cover, the money tank year by year, 5 years of one policy month by month
-- [ ] Choose: same cover less money, question sheet
+- [x] Choose: same cover less money (prices of paper G worked out in `coverPrice`), money back or own saving, question sheet
 - [ ] Stay safe: traps, tricks and cases, claim help, X-ray, news, game
 - [ ] Locked real term plans (private repo)
 - [ ] Hindi videos and launch texts
