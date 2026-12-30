@@ -6,17 +6,17 @@ import { C, label, move, office, person, same, show, text, words, wrap, type Vis
 
 /* Pictures for the level "choose" of term life insurance. */
 const CR = 10000000, LAKH = 100000;
-const bar = (x: number, w: number, p: string, fill: string, h = 170) => `<clipPath id="k${p}"><rect x="${x}" y="${222 - h}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#k${p})"><g data-p="${p}"><rect x="${x + 1.5}" y="${222 - h + 1.5}" width="${w - 3}" height="${h + 10}" rx="5" fill="${fill}"/></g></g>`;
+export const bar = (x: number, w: number, p: string, fill: string, h = 170) => `<clipPath id="k${p}"><rect x="${x}" y="${222 - h}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#k${p})"><g data-p="${p}"><rect x="${x + 1.5}" y="${222 - h + 1.5}" width="${w - 3}" height="${h + 10}" rx="5" fill="${fill}"/></g></g>`;
 /** big enough to read on a phone */
-const big = words.replace('font-size="15"', 'font-size="20"');
-const lift = (e: SVGElement, part: number, h = 170) => move(e, 0, h * (1 - Math.max(0, Math.min(1, part))));
-const num = (x: number, y: number, p: string, size = 22) => `<text x="${x}" y="${y}" ${words} data-p="${p}" style="font-size:${size}px"></text>`;
+export const big = words.replace('font-size="15"', 'font-size="20"');
+export const lift = (e: SVGElement, part: number, h = 170) => move(e, 0, h * (1 - Math.max(0, Math.min(1, part))));
+export const num = (x: number, y: number, p: string, size = 22) => `<text x="${x}" y="${y}" ${words} data-p="${p}" style="font-size:${size}px"></text>`;
 /** 20 or 40 boxes, one for each year */
-const boxes = (n: number, cols: number, x: number, y: number, w: number, h: number, size = 15) => Array.from({ length: n }, (_, i) => {
+export const boxes = (n: number, cols: number, x: number, y: number, w: number, h: number, size = 15) => Array.from({ length: n }, (_, i) => {
   const a = x + (i % cols) * (w + 6), b = y + Math.floor(i / cols) * (h + 7);
   return `<g><rect x="${a}" y="${b}" width="${w}" height="${h}" rx="5" fill="#fff"/><rect data-p="y${i}" x="${a}" y="${b}" width="${w}" height="${h}" rx="5" fill="${C.sun}"/><text x="${a + w / 2}" y="${b + h / 2 + 5}" ${words} style="font-size:${size}px">${i + 1}</text></g>`;
 }).join('');
-const fill = (e: SVGElement, c: string) => { e.style.fill = c; };
+export const fill = (e: SVGElement, c: string) => { e.style.fill = c; };
 
 /** 1. Money back: same notes, less strength */
 const back: Visual = {

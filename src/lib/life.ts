@@ -79,3 +79,17 @@ export const earlyMax = (cover: number, max = 10000000) => { const now = Math.mi
 export const smartExit = (year: number, premium: number, term = 40): number => (term >= 30 && year >= 25 && year <= term - 4 ? premium * year : 0);
 /** One policy with spouse option (paper A) or two policies. Cover ₹1 crore and ₹50 lakh. Money that comes to the family at that moment. */
 export const twoLives = (first: 'him' | 'her' | 'both', own: boolean): number => (first === 'him' ? 10000000 : first === 'her' ? (own ? 5000000 : 0) : own ? 15000000 : 10000000);
+/** Policy given back within 30 days: the premium minus the days of cover used, the stamp duty and the medical test. */
+export const giveBack = (premium: number, days: number, stamp = 2000, medical = 1500): number => (days > 30 ? 0 : Math.max(0, premium - Math.round((premium * days) / 365) - stamp - medical));
+/** Money to restart a stopped yearly policy, `months` after the first unpaid day: every missed premium with 9.5% interest, added half-yearly (paper G, 2024-25). */
+export const restartCost = (premium: number, months: number): number => {
+  let sum = 0; for (let due = 0; due <= months; due += 12) sum += premium * 1.0475 ** ((months - due) / 6);
+  return Math.round(sum);
+};
+/** The same sum saved at the start of each year, with yearly growth in percent. */
+export const grow = (yearly: number, years: number, rate: number): number => { let s = 0; for (let i = 0; i < years; i++) s = (s + yearly) * (1 + rate / 100); return Math.round(s); };
+/** Individual death claims of all life insurers together, 2024-25 (IRDAI Handbook, table 14). All kinds of life policies. Amounts in crore rupees. */
+export const RECORD = { claims: 1034455, paid: 1011880, refused: 17333, claimedCr: 34994.69, paidCr: 33696.84, refusedCr: 976.45 } as const;
+export const recordShare = () => ({ byNumber: Math.round((RECORD.paid / RECORD.claims) * 10000) / 100, byAmount: Math.round((RECORD.paidCr / RECORD.claimedCr) * 10000) / 100, paidEach: Math.round((RECORD.paidCr * 1e7) / RECORD.paid / 1000) * 1000, refusedEach: Math.round((RECORD.refusedCr * 1e7) / RECORD.refused / 1000) * 1000 });
+/** Two policies of ₹50 lakh, one until 50 and one until 60, or one of ₹1 crore until 60. Cover at an age. */
+export const splitCover = (age: number, split: boolean): number => (age > 60 ? 0 : split && age > 50 ? 5000000 : 10000000);

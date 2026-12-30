@@ -66,7 +66,7 @@ Take the first open item. Tick it when it is tested and pushed.
 Same look and same rules as health. Pages under `/life/`, switch on top. A new part goes into `LIFE_TABS` in `src/data/pages/life.ts` when it is ready. Papers and which paper is "life paper A to G": private repo, `docs/LIFE.md`.
 - [x] 12 must-know lessons with moving pictures, a real line, trap, 2 questions, practice test
 - [x] 14 level 2 lessons (money back, ways to pay, payout, extra covers, office, loan, tobacco, smart exit)
-- [ ] Level 3 lessons
+- [x] Level 3 lessons
 - [x] Try: how much cover, the money tank year by year, 5 years of one policy month by month
 - [ ] Choose: same cover less money, question sheet
 - [ ] Stay safe: traps, tricks and cases, claim help, X-ray, news, game

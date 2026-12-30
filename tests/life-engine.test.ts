@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { claimDays, coverNeed, monthly, paidInAll, payState, worthLater, yearsLast, moment, tank, tankYears, instalment, risingCover, earlyPart, taxSaved, BACK, paidBy, earlyMax, smartExit, twoLives } from '../src/lib/life';
+import { claimDays, coverNeed, monthly, paidInAll, payState, worthLater, yearsLast, moment, tank, tankYears, instalment, risingCover, earlyPart, taxSaved, BACK, paidBy, earlyMax, smartExit, twoLives, giveBack, restartCost, grow, recordShare, splitCover } from '../src/lib/life';
 it('years the money lasts', () => { expect(yearsLast(10000000, 3000000, 500000)).toBe(14); expect(yearsLast(2500000, 3000000, 500000)).toBe(0); expect(yearsLast(10000000, 0, 500000)).toBe(20); });
 it('paid in all, worked by hand from the price table', () => { expect(paidInAll(30)).toEqual({ yearly: 182700, stop5: 157905, stop10: 135720, once: 100833 }); expect(paidInAll(20).yearly).toBe(140940); expect(paidInAll(40).yearly).toBe(357780); });
 it('missed payment', () => { expect(payState(30)).toBe('grace'); expect(payState(31)).toBe('revive'); expect(payState(16, true)).toBe('revive'); expect(payState(15, true)).toBe('grace'); expect(payState(1826)).toBe('gone'); });
@@ -56,4 +56,12 @@ describe('sums of the level 2 pictures', () => {
   it('money before death stops at 1 crore', () => { expect(earlyMax(15000000)).toEqual({ now: 10000000, later: 5000000 }); expect(earlyMax(5000000)).toEqual({ now: 5000000, later: 0 }); });
   it('smart exit door', () => { expect([24, 25, 30, 36, 37].map((y) => smartExit(y, 12000))).toEqual([0, 300000, 360000, 432000, 0]); expect(smartExit(25, 12000, 29)).toBe(0); });
   it('two lives', () => { expect([twoLives('him', false), twoLives('her', false), twoLives('both', false), twoLives('her', true), twoLives('both', true)]).toEqual([10000000, 0, 10000000, 5000000, 15000000]); });
+});
+
+describe('sums of the expert level', () => {
+  it('policy given back', () => { expect(giveBack(9135, 10)).toBe(9135 - 250 - 3500); expect(giveBack(9135, 31)).toBe(0); expect(giveBack(9135, 0)).toBe(5635); });
+  it('restart: every missed premium with interest', () => { expect(restartCost(10000, 0)).toBe(10000); expect(restartCost(10000, 6)).toBe(10475); expect(restartCost(10000, 12)).toBe(Math.round(10000 * 1.0475 ** 2) + 10000); });
+  it('saving every year', () => { expect(grow(1000, 1, 10)).toBe(1100); expect(grow(1000, 2, 10)).toBe(2310); });
+  it('official claim record of all companies', () => { expect(recordShare()).toEqual({ byNumber: 97.82, byAmount: 96.29, paidEach: 333000, refusedEach: 563000 }); });
+  it('two policies end at two ages', () => { expect([40, 51, 61].map((a) => splitCover(a, true))).toEqual([10000000, 5000000, 0]); expect(splitCover(51, false)).toBe(10000000); });
 });
