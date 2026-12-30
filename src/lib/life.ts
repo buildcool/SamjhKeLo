@@ -69,3 +69,13 @@ export const taxSaved = (premium: number, rate: number, limit = 150000): number 
 export const BACK = { yearly: 79409, years: 40, total: 3176369 } as const;
 /** Life paper F, 35 to 85, cover 1 crore: without and with 1 crore of accident cover. */
 export const ACCIDENT = { plain: 24359, with: 30581 } as const;
+export type PayWay = 'yearly' | 'stop5' | 'stop10' | 'once';
+const PAY_YEARS: Record<PayWay, number> = { yearly: 20, stop5: 15, stop10: 10, once: 1 };
+/** What a 30-year-old has paid if the death comes in this policy year (20-year plan, price table of paper G). */
+export const paidBy = (way: PayWay, year: number): number => PRICE[30][way] * Math.min(year, PAY_YEARS[way]);
+/** Money before death: paper F pays at most ₹1 crore early, the rest stays for the family. */
+export const earlyMax = (cover: number, max = 10000000) => { const now = Math.min(cover, max); return { now, later: cover - now }; };
+/** Smart exit of paper B on a 40-year policy: open from year 25, closed in the last 4 years. Returns the premiums that come back. */
+export const smartExit = (year: number, premium: number, term = 40): number => (term >= 30 && year >= 25 && year <= term - 4 ? premium * year : 0);
+/** One policy with spouse option (paper A) or two policies. Cover ₹1 crore and ₹50 lakh. Money that comes to the family at that moment. */
+export const twoLives = (first: 'him' | 'her' | 'both', own: boolean): number => (first === 'him' ? 10000000 : first === 'her' ? (own ? 5000000 : 0) : own ? 15000000 : 10000000);

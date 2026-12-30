@@ -2,6 +2,7 @@
 
 ## 30 December 2026: term life insurance
 - Second subject on the site, with a switch on top: Health and Term life.
+- 14 more lessons, "choose better": money back, ways to pay, payout, growing cover, extra covers, two people, office and loan cover, tobacco, smart exit.
 - Three tools under Try: how much cover a family needs, how long the money lasts, and what a missed payment does.
 - 12 must-know lessons on term life with moving pictures, exact lines from real papers and official rules, traps and questions. Own practice test.
 

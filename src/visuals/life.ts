@@ -5,14 +5,14 @@ import { C, label, move, office, person, same, show, text, words, wrap, type Vis
 
 /* Pictures for term life insurance. */
 const CR = 10000000, LAKH = 100000;
-const papa = (x: number, y = 250, s = 1, p = '') => person(x, y, { top: C.blue, s, p });
-const maa = (x: number, y = 250, s = 1, p = '') => person(x, y, { top: C.orange, long: true, s, p });
-const kid = (x: number, y = 250, p = '') => person(x, y, { top: C.leaf, s: 0.66, p });
-const home = (x: number, y: number, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-44" y="-58" width="88" height="58" fill="#fff"/><path d="M-56-56 0-100l56 44z" fill="${C.red}"/><rect x="-11" y="-34" width="22" height="34" fill="${C.sky}"/><rect x="20" y="-44" width="16" height="16" fill="${C.sun}"/></g>`;
-const bag = (x: number, y: number, p: string, s = 1) => `<g data-p="${p}"><g transform="translate(${x} ${y}) scale(${s})"><path d="M-12-52c-24 14-34 34-32 52 1 12 87 12 88 0 2-18-8-38-32-52z" fill="${C.sun}"/><path d="M-14-52l-7-14h42l-7 14z" fill="${C.orange}"/><path d="M-10-34h22M-10-24h22M-10-34c20 0 20 20 0 20l16 14" fill="none" stroke-width="4"/></g></g>`;
-const umbrella = (x: number, y: number, p: string, s = 1) => `<g data-p="${p}"><g transform="translate(${x} ${y}) scale(${s})"><path d="M0-70v104q0 14-14 14" fill="none" stroke-width="5"/><path d="M-120-2C-116-60-60-84 0-84s116 24 120 82q-20-16-40 0-20-16-40 0-20-16-40 0-20-16-40 0-20-16-40 0-20-16-40 0z" fill="${C.sky}"/><path d="M-40-2Q-36-60 0-84 36-60 40-2" fill="none"/></g></g>`;
-const paper = (x: number, y: number, w = 116, h = 150, body = '') => `<g transform="translate(${x} ${y})"><path d="M0 0h${w - 22}l22 22v${h - 22}H0z" fill="#fff"/><path d="M${w - 22} 0v22h22" fill="#e9e4d6"/>${body}</g>`;
-const fade = (e: SVGElement, on: boolean) => { e.style.opacity = on ? '1' : '.16'; };
+export const papa = (x: number, y = 250, s = 1, p = '') => person(x, y, { top: C.blue, s, p });
+export const maa = (x: number, y = 250, s = 1, p = '') => person(x, y, { top: C.orange, long: true, s, p });
+export const kid = (x: number, y = 250, p = '') => person(x, y, { top: C.leaf, s: 0.66, p });
+export const home = (x: number, y: number, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-44" y="-58" width="88" height="58" fill="#fff"/><path d="M-56-56 0-100l56 44z" fill="${C.red}"/><rect x="-11" y="-34" width="22" height="34" fill="${C.sky}"/><rect x="20" y="-44" width="16" height="16" fill="${C.sun}"/></g>`;
+export const bag = (x: number, y: number, p: string, s = 1) => `<g data-p="${p}"><g transform="translate(${x} ${y}) scale(${s})"><path d="M-12-52c-24 14-34 34-32 52 1 12 87 12 88 0 2-18-8-38-32-52z" fill="${C.sun}"/><path d="M-14-52l-7-14h42l-7 14z" fill="${C.orange}"/><path d="M-10-34h22M-10-24h22M-10-34c20 0 20 20 0 20l16 14" fill="none" stroke-width="4"/></g></g>`;
+export const umbrella = (x: number, y: number, p: string, s = 1) => `<g data-p="${p}"><g transform="translate(${x} ${y}) scale(${s})"><path d="M0-70v104q0 14-14 14" fill="none" stroke-width="5"/><path d="M-120-2C-116-60-60-84 0-84s116 24 120 82q-20-16-40 0-20-16-40 0-20-16-40 0-20-16-40 0-20-16-40 0-20-16-40 0z" fill="${C.sky}"/><path d="M-40-2Q-36-60 0-84 36-60 40-2" fill="none"/></g></g>`;
+export const paper = (x: number, y: number, w = 116, h = 150, body = '') => `<g transform="translate(${x} ${y})"><path d="M0 0h${w - 22}l22 22v${h - 22}H0z" fill="#fff"/><path d="M${w - 22} 0v22h22" fill="#e9e4d6"/>${body}</g>`;
+export const fade = (e: SVGElement, on: boolean) => { e.style.opacity = on ? '1' : '.16'; };
 
 /** 1. What a term plan does */
 const plan: Visual = {

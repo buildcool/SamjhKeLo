@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { claimDays, coverNeed, monthly, paidInAll, payState, worthLater, yearsLast, moment, tank, tankYears, instalment, risingCover, earlyPart, taxSaved, BACK } from '../src/lib/life';
+import { claimDays, coverNeed, monthly, paidInAll, payState, worthLater, yearsLast, moment, tank, tankYears, instalment, risingCover, earlyPart, taxSaved, BACK, paidBy, earlyMax, smartExit, twoLives } from '../src/lib/life';
 it('years the money lasts', () => { expect(yearsLast(10000000, 3000000, 500000)).toBe(14); expect(yearsLast(2500000, 3000000, 500000)).toBe(0); expect(yearsLast(10000000, 0, 500000)).toBe(20); });
 it('paid in all, worked by hand from the price table', () => { expect(paidInAll(30)).toEqual({ yearly: 182700, stop5: 157905, stop10: 135720, once: 100833 }); expect(paidInAll(20).yearly).toBe(140940); expect(paidInAll(40).yearly).toBe(357780); });
 it('missed payment', () => { expect(payState(30)).toBe('grace'); expect(payState(31)).toBe('revive'); expect(payState(16, true)).toBe('revive'); expect(payState(15, true)).toBe('grace'); expect(payState(1826)).toBe('gone'); });
@@ -46,4 +46,14 @@ describe('level 2 sums', () => {
   it('early part', () => expect(earlyPart(10000000, 25)).toEqual({ now: 2500000, later: 7500000 }));
   it('tax: 9135 at 30% with 4% cess = 2850.12', () => { expect(taxSaved(9135, 30)).toBe(2850); expect(taxSaved(200000, 30)).toBe(46800); });
   it('money back: 40 payments are the total in the paper, within rounding', () => expect(Math.abs(BACK.yearly * BACK.years - BACK.total)).toBeLessThan(40));
+});
+
+describe('sums of the level 2 pictures', () => {
+  it('what was paid until a death', () => {
+    expect(paidBy('yearly', 2)).toBe(18270); expect(paidBy('yearly', 20)).toBe(182700);
+    expect(paidBy('stop10', 15)).toBe(135720); expect(paidBy('once', 2)).toBe(100833);
+  });
+  it('money before death stops at 1 crore', () => { expect(earlyMax(15000000)).toEqual({ now: 10000000, later: 5000000 }); expect(earlyMax(5000000)).toEqual({ now: 5000000, later: 0 }); });
+  it('smart exit door', () => { expect([24, 25, 30, 36, 37].map((y) => smartExit(y, 12000))).toEqual([0, 300000, 360000, 432000, 0]); expect(smartExit(25, 12000, 29)).toBe(0); });
+  it('two lives', () => { expect([twoLives('him', false), twoLives('her', false), twoLives('both', false), twoLives('her', true), twoLives('both', true)]).toEqual([10000000, 0, 10000000, 5000000, 15000000]); });
 });
