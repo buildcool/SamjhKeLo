@@ -30,3 +30,42 @@ export const coverNeed = (n: Need) => {
 };
 /** A lump sum paid as equal monthly parts, without interest. */
 export const monthly = (sum: number, years: number): number => Math.round(sum / (years * 12));
+
+/** The money tank after a death, year by year. Each year the family takes the living cost of that year, the rest grows. Both in percent. Index 0 = after the loan is paid. */
+export const tank = (cover: number, loan: number, yearly: number, grow: number, rise: number, years = 30): number[] => {
+  const out = [Math.max(0, cover - loan)]; let cost = yearly;
+  for (let y = 1; y <= years; y++) { out.push(Math.max(0, Math.round((out[y - 1]! - cost) * (1 + grow / 100)))); cost *= 1 + rise / 100; }
+  return out;
+};
+/** Full years the tank could pay for. */
+export const tankYears = (cover: number, loan: number, yearly: number, grow: number, rise: number, max = 30): number => {
+  let left = cover - loan, cost = yearly, y = 0;
+  while (y < max && left >= cost) { left = (left - cost) * (1 + grow / 100); cost *= 1 + rise / 100; y++; }
+  return y;
+};
+
+export type Way = 'paid' | 'late' | 'restart' | 'never';
+export interface Moment { cover: boolean; why: 'ok' | 'check' | 'grace' | 'off'; /** months until the company can no longer question the answers in the form */ firmIn: number }
+/** One policy with yearly payment. A payment is due in month 12. late: paid within the 30 days. restart: stopped after the 30 days, started again in month 18. never: not paid again. */
+export const moment = (month: number, way: Way): Moment => {
+  const start = way === 'restart' && month >= 18 ? 18 : 0; const firmIn = Math.max(0, start + 36 - month);
+  if (way !== 'paid' && month === 12) return { cover: true, why: 'grace', firmIn };
+  if ((way === 'never' && month > 12) || (way === 'restart' && month > 12 && month < 18)) return { cover: false, why: 'off', firmIn };
+  return { cover: true, why: firmIn ? 'check' : 'ok', firmIn };
+};
+
+/** A sum paid out in equal yearly parts, the first one at once. rate in percent. The same rule as in life papers A and G: the value of all parts today equals the sum. */
+export const instalment = (sum: number, years: number, rate: number): number => {
+  const i = rate / 100; if (!i) return Math.round(sum / years);
+  return Math.round((sum * i) / (1 - (1 + i) ** -years) / (1 + i));
+};
+/** Rising cover of life paper G: 100% for 5 years, then 10% of the first cover more each year, up to double from year 15. */
+export const risingCover = (base: number, year: number): number => Math.round(base * (1 + Math.min(10, Math.max(0, year - 5)) / 10));
+/** Money of a serious-illness cover that is cut from the life cover (life paper D: 25%). */
+export const earlyPart = (cover: number, percent: number) => { const now = Math.round((cover * percent) / 100); return { now, later: cover - now }; };
+/** Tax saved with the old tax way: the yearly premium counts up to the limit, times the tax rate with 4% cess. */
+export const taxSaved = (premium: number, rate: number, limit = 150000): number => Math.round(Math.min(premium, limit) * (rate / 100) * 1.04);
+/** Life paper F, money-back version: a 45-year-old pays this until 85 and then gets the total back. */
+export const BACK = { yearly: 79409, years: 40, total: 3176369 } as const;
+/** Life paper F, 35 to 85, cover 1 crore: without and with 1 crore of accident cover. */
+export const ACCIDENT = { plain: 24359, with: 30581 } as const;

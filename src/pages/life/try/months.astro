@@ -1,0 +1,37 @@
+---
+import Base from '../../../layouts/Base.astro';
+import T from '../../../components/T.astro';
+import { MONTHS as S } from '../../../data/pages/life-try';
+import { url } from '../../../lib/url';
+import { UI } from '../../../data/ui';
+---
+<Base title="Missed a life insurance premium: is the family covered? | SamjhKeLo" desc="Move through 5 years of one policy. See the extra days, the stop, the restart and the 3-year rule." tab="try" area="life">
+  <section class="band"><div class="in" id="mo"><h1><T t={S.h} /></h1><p style="margin-top:10px"><T t={S.sub} /></p>
+    <div class="ctl" role="group" aria-labelledby="wy"><div class="t" id="wy"><span><T t={S.way} /></span></div><div class="seg">{S.ways.map((w, i) => <button type="button" data-way={w.k} aria-pressed={String(!i)}><span><T t={w.t} /></span></button>)}</div></div>
+    <div class="mgrid" aria-hidden="true">{Array.from({ length: 60 }, (_, i) => <i>{i + 1}</i>)}</div>
+    <ul class="mkey">{S.key.map((k) => <li><i data-s={k.s} aria-hidden="true"></i><T t={k.t} /></li>)}</ul>
+    <div class="ctl"><label class="t" for="m"><span><T t={S.month} /></span><b data-m></b></label><input type="range" id="m" min="1" max="60" step="1" value="6" /></div>
+    <button type="button" data-tplay style="width:100%"><span data-off><T t={S.play} /></span><span data-on hidden><T t={UI.stop} /></span></button>
+    <div aria-live="polite"><p class="bignum" data-c="yes"><T t={S.yes} /></p><p class="bignum you" data-c="no" hidden><T t={S.no} /></p>
+      {Object.entries(S.why).map(([k, x]) => <p class="say" data-w={k} hidden={k !== 'check'}><T t={x} /></p>)}
+      <p data-f><T t={S.firm} />: <b data-fn></b></p></div>
+    <p class="say" data-again hidden style="min-height:0"><T t={S.again} /></p>
+    <p><a href={url('life/learn/missed-payment/')}><T t={S.link} /></a></p>
+  </div></section>
+  <script>
+    import { moment, type Way } from '../../../lib/life';
+    import { getPref } from '../../../lib/prefs';
+    const box = document.getElementById('mo')!; const q = (s: string) => box.querySelector<HTMLElement>(s)!; const m = document.getElementById('m') as HTMLInputElement; const cells = [...box.querySelectorAll<HTMLElement>('.mgrid i')]; let way: Way = 'paid', timer = 0;
+    const draw = () => {
+      const now = +m.value, r = moment(now, way); q('[data-m]').textContent = m.value;
+      cells.forEach((c, i) => { const x = moment(i + 1, way); c.dataset.s = x.why; c.classList.toggle('now', i + 1 === now); });
+      q('[data-c=yes]').hidden = !r.cover; q('[data-c=no]').hidden = r.cover; box.querySelectorAll<HTMLElement>('[data-w]').forEach((p) => { p.hidden = p.dataset.w !== r.why; });
+      q('[data-f]').hidden = !r.cover; q('[data-fn]').textContent = String(r.firmIn); q('[data-again]').hidden = way !== 'restart';
+      box.querySelectorAll<HTMLElement>('[data-way]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.way === way)));
+    };
+    const stop = () => { clearInterval(timer); timer = 0; q('[data-on]').hidden = true; q('[data-off]').hidden = false; };
+    box.addEventListener('input', () => { stop(); draw(); }); box.querySelectorAll<HTMLElement>('[data-way]').forEach((b) => b.addEventListener('click', () => { stop(); way = b.dataset.way as Way; draw(); }));
+    q('[data-tplay]').addEventListener('click', () => { if (timer) return stop(); m.value = '1'; draw(); q('[data-on]').hidden = false; q('[data-off]').hidden = true; timer = window.setInterval(() => { if (+m.value >= 60) return stop(); m.value = String(+m.value + 1); draw(); }, getPref('speed') === 'slow' ? 700 : 350); });
+    draw();
+  </script>
+</Base>

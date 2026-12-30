@@ -2,6 +2,7 @@
 
 ## 30 December 2026: term life insurance
 - Second subject on the site, with a switch on top: Health and Term life.
+- Three tools under Try: how much cover a family needs, how long the money lasts, and what a missed payment does.
 - 12 must-know lessons on term life with moving pictures, exact lines from real papers and official rules, traps and questions. Own practice test.
 
 ## 29 December 2026: ready for everyone

@@ -67,7 +67,7 @@ Same look and same rules as health. Pages under `/life/`, switch on top. A new p
 - [x] 12 must-know lessons with moving pictures, a real line, trap, 2 questions, practice test
 - [ ] Level 2 lessons
 - [ ] Level 3 lessons
-- [ ] Try: how much cover, family timeline
+- [x] Try: how much cover, the money tank year by year, 5 years of one policy month by month
 - [ ] Choose: same cover less money, question sheet
 - [ ] Stay safe: traps, tricks and cases, claim help, X-ray, news, game
 - [ ] Locked real term plans (private repo)

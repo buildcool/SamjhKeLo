@@ -1,0 +1,37 @@
+---
+import Base from '../../../layouts/Base.astro';
+import T from '../../../components/T.astro';
+import { TANK as S } from '../../../data/pages/life-try';
+import { url } from '../../../lib/url';
+import { UI } from '../../../data/ui';
+const f = [{ k: 'c', t: S.cover, min: 1000000, max: 30000000, step: 500000, v: 10000000 }, { k: 'l', t: S.loan, min: 0, max: 20000000, step: 250000, v: 3000000 }, { k: 'y', t: S.year, min: 100000, max: 2400000, step: 20000, v: 500000 }, { k: 'r', t: S.rise, min: 0, max: 10, step: 1, v: 6 }];
+---
+<Base title="How long does the life insurance money last? | SamjhKeLo" desc="Follow the money of a life cover year by year, with loans, rising prices and three places to keep it." tab="try" area="life">
+  <section class="band"><div class="in" id="tank"><h1><T t={S.h} /></h1><p style="margin-top:10px"><T t={S.sub} /></p>
+    <div class="two"><div>{f.map((x) => <div class="ctl"><label class="t" for={x.k}><span><T t={x.t} /></span><b data-o={x.k}></b></label><input type="range" id={x.k} min={x.min} max={x.max} step={x.step} value={x.v} /></div>)}
+      <div class="ctl" role="group" aria-labelledby="wh"><div class="t" id="wh"><span><T t={S.where} /></span></div><div class="seg">{S.opt.map((o) => <button type="button" data-g={o.g} aria-pressed={String(o.g === 6)}><span><T t={o.t} /></span></button>)}</div></div></div>
+      <div class="board" style="margin:0;align-self:start"><p class="bignum" aria-live="polite" style="margin:0"><span data-n></span> <span data-lasts><T t={S.lasts} /></span><span data-max hidden><T t={S.max} /></span></p>
+        <div class="tankbars" aria-hidden="true">{Array.from({ length: 31 }, (_, i) => <i data-y={i}></i>)}</div><div class="tankax" aria-hidden="true"><span><T t={S.y0} /></span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span></div>
+        <button type="button" data-tplay style="width:100%;margin-top:12px"><span data-off><T t={UI.play} /></span><span data-on hidden><T t={UI.stop} /></span></button></div></div>
+    <p class="say" style="min-height:0"><T t={S.tip} /></p><p class="say" style="min-height:0"><T t={S.safe} /></p>
+    <p><a href={url('life/learn/life-cover/')}><T t={UI.learnIt} /></a></p>
+  </div></section>
+  <script>
+    import { rs } from '../../../lib/engine';
+    import { tank, tankYears } from '../../../lib/life';
+    import { getPref } from '../../../lib/prefs';
+    const box = document.getElementById('tank')!; const ins = [...box.querySelectorAll<HTMLInputElement>('input')]; const q = (s: string) => box.querySelector<HTMLElement>(s)!; const bars = [...box.querySelectorAll<HTMLElement>('.tankbars i')];
+    let grow = 6, upTo = 30, timer = 0; const link = new URLSearchParams(location.search); ins.forEach((i) => { const v = link.get(i.id); if (v && /^\d+$/.test(v)) i.value = v; });
+    const draw = () => {
+      const [c, l, y, r] = ins.map((i) => +i.value) as [number, number, number, number]; ins.forEach((i) => { q(`[data-o="${i.id}"]`).textContent = i.id === 'r' ? i.value + '%' : rs(+i.value); });
+      const n = tankYears(c, l, y, grow, r), v = tank(c, l, y, grow, r); const top = Math.max(...v, 1);
+      bars.forEach((b, i) => { b.style.height = i > upTo ? '0' : Math.max(v[i]! ? 2 : 0, (v[i]! / top) * 100) + '%'; b.classList.toggle('dry', i > n); });
+      q('[data-n]').textContent = String(Math.min(n, upTo)); q('[data-max]').hidden = n < 30; q('[data-lasts]').hidden = n >= 30;
+      box.querySelectorAll<HTMLElement>('[data-g]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.g! === grow)));
+    };
+    const stop = () => { clearInterval(timer); timer = 0; upTo = 30; q('[data-on]').hidden = true; q('[data-off]').hidden = false; draw(); };
+    box.addEventListener('input', () => { if (timer) stop(); draw(); }); box.querySelectorAll<HTMLElement>('[data-g]').forEach((b) => b.addEventListener('click', () => { grow = +b.dataset.g!; if (timer) stop(); draw(); }));
+    q('[data-tplay]').addEventListener('click', () => { if (timer) return stop(); upTo = 0; q('[data-on]').hidden = false; q('[data-off]').hidden = true; draw(); timer = window.setInterval(() => { if (upTo >= 30) return stop(); upTo++; draw(); }, getPref('speed') === 'slow' ? 450 : 220); });
+    draw();
+  </script>
+</Base>

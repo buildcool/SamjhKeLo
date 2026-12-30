@@ -1,0 +1,10 @@
+---
+import Base from '../../../layouts/Base.astro';
+import T from '../../../components/T.astro';
+import Hub from '../../../components/Hub.astro';
+import { HUB } from '../../../data/pages/hub';
+import { LT, LTRY } from '../../../data/pages/life-try';
+---
+<Base title="Try it: how much life cover, and how long it lasts | SamjhKeLo" desc="Three small tools for term life insurance: how much cover, how long the money lasts, and what a missed payment does." tab="try" area="life">
+  <section class="band"><div class="in"><h1><T t={LT.h} /></h1><p style="margin-top:10px"><T t={HUB.trySub} /></p><Hub list={LTRY} /></div></section>
+</Base>

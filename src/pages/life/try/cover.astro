@@ -1,0 +1,39 @@
+---
+import Base from '../../../layouts/Base.astro';
+import T from '../../../components/T.astro';
+import { COVER as S } from '../../../data/pages/life-try';
+import { UI } from '../../../data/ui';
+import { url } from '../../../lib/url';
+---
+<Base title="How much life cover does a family need? | SamjhKeLo" desc="Count with your own numbers: monthly costs, loans, children's dreams, savings and the cover you already have." tab="try" area="life">
+  <section class="band"><div class="in" id="need"><h1><T t={S.h} /></h1><p style="margin-top:10px"><T t={S.sub} /></p>
+    <div class="ctl" role="group" aria-labelledby="ex"><div class="t" id="ex"><span><T t={S.start} /></span></div><div class="seg">{S.who.map((w, i) => <button type="button" data-i={["baby", "person", "family"][i]} data-fam={JSON.stringify(w.v)}><span><T t={w.n} /></span></button>)}</div></div>
+    <div class="stay" aria-live="polite"><div class="who"><div class="p"><span><T t={S.have} /></span><b data-have></b></div><div class="y"><span><T t={S.gap} /></span><b data-gap></b></div></div><div class="split"><span></span><span></span></div></div>
+    <div class="two"><div>{S.f.map((x) => <div class="ctl"><label class="t" for={x.k}><span><T t={x.t} /></span><b data-o={x.k}></b></label><input type="range" id={x.k} min={x.min} max={x.max} step={x.step} value={x.v} /></div>)}</div>
+      <div class="board" style="margin:0;align-self:start"><div class="bill-row" style="border:0"><span><T t={S.need} /></span><b data-need></b><span class="track"><i style="width:100%"></i></span></div>
+        {S.rows.map((r) => <div class="bill-row" data-row><span><T t={r} /></span><b></b><span class="track"><i></i></span></div>)}
+        <p class="say" data-none hidden style="min-height:0"><T t={S.none} /></p>
+        <p style="margin:14px 0 0"><a data-next href={url('life/try/family/')}><T t={S.next} /></a></p></div></div>
+    <p class="say" style="min-height:0"><T t={S.note} /></p>
+    <p><a href={url('life/learn/life-cover/')}><T t={UI.learnIt} /></a></p>
+  </div></section>
+  <script>
+    import { rs } from '../../../lib/engine';
+    import { coverNeed } from '../../../lib/life';
+    const box = document.getElementById('need')!; const ins = [...box.querySelectorAll<HTMLInputElement>('input')]; const q = (s: string) => box.querySelector<HTMLElement>(s)!;
+    const next = q('[data-next]') as HTMLAnchorElement; const base = next.getAttribute('href')!;
+    const draw = () => {
+      const [month, years, loan, goals, savings, cover] = ins.map((i) => +i.value) as [number, number, number, number, number, number];
+      ins.forEach((i) => { q(`[data-o="${i.id}"]`).textContent = i.id === 'years' ? i.value : rs(+i.value); });
+      const r = coverNeed({ yearly: month * 12, years, loan, goals, savings, cover });
+      q('[data-need]').textContent = rs(r.need); q('[data-have]').textContent = rs(r.have); q('[data-gap]').textContent = rs(r.gap);
+      box.querySelectorAll<HTMLElement>('[data-row]').forEach((e, i) => { const v = [r.living, loan, goals][i]!; e.querySelector('b')!.textContent = rs(v); e.querySelector('i')!.style.width = (v / r.need) * 100 + '%'; e.classList.toggle('zero', !v); });
+      const [a, b] = box.querySelectorAll<HTMLElement>('.split span'); const p = Math.min(100, (r.have / r.need) * 100); a!.style.width = p + '%'; b!.style.width = 100 - p + '%';
+      q('[data-none]').hidden = r.gap > 0; next.href = `${base}?c=${Math.min(30000000, Math.max(1000000, r.gap + cover))}&l=${loan}&y=${month * 12}`;
+      box.querySelectorAll<HTMLElement>('[data-fam]').forEach((e) => e.setAttribute('aria-pressed', String((JSON.parse(e.dataset.fam!) as number[]).every((v, i) => v === +ins[i]!.value))));
+    };
+    box.addEventListener('input', draw);
+    box.querySelectorAll<HTMLElement>('[data-fam]').forEach((b) => b.addEventListener('click', () => { (JSON.parse(b.dataset.fam!) as number[]).forEach((v, i) => { ins[i]!.value = String(v); }); draw(); }));
+    draw();
+  </script>
+</Base>

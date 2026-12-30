@@ -47,7 +47,6 @@
 --i-baby:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 8h6l2 4v9H7v-9zM10 8V5.5a2 2 0 0 1 4 0V8M7 15h5"/></svg>');
 --i-office:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 21V3h14v18zM9 7h.01M15 7h.01M9 11h.01M15 11h.01M10 21v-5h4v5"/></svg>');
 --i-hospital:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V5h16v16M9 21v-5h6v5M12 7v6M9 10h6"/></svg>');
---i-umbrella:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 2v2M3 13a9 9 0 0 1 18 0zM12 13v6a2 2 0 0 1-4 0"/></svg>');
 --i-shield:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 2l8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5zM8 12l3 3 5-6"/></svg>');
 --i-info:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5h.01"/></svg>');
 --i-flag:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 21V4h13l-3 4 3 4H5"/></svg>');
@@ -111,6 +110,9 @@ button[data-age]{--i:var(--i-person);--i-on:""}
 [data-i=info]{--i:var(--i-info);--i-on:""}
 [data-i=hospital]{--i:var(--i-hospital);--i-on:""}
 [data-i=umbrella]{--i:var(--i-umbrella);--i-on:""}
+[data-i=family]{--i:var(--i-family);--i-on:""}
+[data-i=person]{--i:var(--i-person);--i-on:""}
+[data-i=book]{--i:var(--i-book);--i-on:""}
 [data-i=shield]{--i:var(--i-shield);--i-on:""}
 [data-i=flag]{--i:var(--i-flag);--i-on:""}
 [data-i=unlock]{--i:var(--i-unlock);--i-on:""}
