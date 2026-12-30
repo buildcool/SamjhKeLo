@@ -28,3 +28,8 @@ test('the code and styles of the room run, and it may use our lessons and drawin
   await enter(page); await expect(page.locator('.val')).toHaveCSS('letter-spacing', '7px'); await expect(page.locator('[data-room] a')).toHaveAttribute('href', /learn\/room-rent\/$/); await expect(page.locator('[data-pic] svg')).toBeVisible();
 });
 test('says so when the file does not load', async ({ page }) => { await page.route('**/locked/policies.json', (r) => r.fulfill({ status: 404, body: '' })); await enter(page); await expect(page.locator('[data-net]')).toBeVisible(); });
+test('the locked term plans use their own file, the life lessons and their drawings', async ({ page }) => {
+  const salt = b64(random(16)), body = JSON.stringify(await lock({ html: '<section><p data-pic="payout"></p><a data-l href="#">l</a></section>', css: '', js: "var SKLROOM={start(box,d,site){site.draw(box.querySelector('[data-pic]'),'payout',0);box.querySelector('a').href=site.lesson('payout')}}", data: {} }, [await person('asha', 'mango tree river', salt, 1000)], salt, 1000, '2026-12-30'));
+  await page.unroute('**/locked/policies.json'); await page.route('**/locked/life-policies.json', (r) => r.fulfill({ contentType: 'application/json', body })); await page.goto('life/policies/');
+  await enter(page); await expect(page.locator('[data-room] a')).toHaveAttribute('href', /life\/learn\/payout\/$/); await expect(page.locator('[data-pic] svg')).toBeVisible(); expect(await page.locator('meta[name=robots]').getAttribute('content')).toBe('noindex');
+});

@@ -1,0 +1,9 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Locked from '../../../components/Locked.astro';
+import { LOCKED as S } from '../../../data/pages/locked';
+import { LIFE } from '../../../data/life';
+---
+<Base title="Real term plans (locked) | SamjhKeLo" desc="Real term life plans in plain words. Locked for now, only for invited people." tab="choose" area="life" noindex>
+  <Locked file="life-policies" learn="life/learn/" lessons={Object.fromEntries(LIFE.map((x) => [x.id, x.visual]))} h={S.lifeH} sub={S.lifeSub} />
+</Base>

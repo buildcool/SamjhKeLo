@@ -1,5 +1,6 @@
 import type { T4 } from '../schema';
 import type { Tool } from './hub';
+import { LOCKED } from './locked';
 import { coverPrice, PRICE } from '../../lib/life';
 const t = (...x: [string, string, string, string]): T4 => x;
 const CR = 10000000;
@@ -7,6 +8,7 @@ export const COVERS = [5000000, 7500000, 10000000, 20000000] as const;
 export const LCHOOSE: Tool[] = [
   { href: 'life/choose/save/', visual: 'lAge', n: t('Same cover, less money', 'वही राशि, कम प्रीमियम', 'कवर वही, पैसे कम', 'Cover wahi, paise kam'), d: t('Real prices for 3 ages and 4 covers. Good ways to save, and savings that hurt the family.', '3 आयु और 4 राशियों के वास्तविक मूल्य। बचत के अच्छे तरीक़े, और वे बचतें जो परिवार को भारी पड़ती हैं।', '3 उम्र और 4 कवर के असली दाम। बचत के अच्छे तरीके, और वो बचत जो घरवालों को भारी पड़ती है।', '3 umar aur 4 cover ke asli daam. Bachat ke achhe tareeke, aur woh bachat jo gharwalon ko bhaari padti hai.') },
   { href: 'life/choose/questions/', visual: 'lTruth', n: t('Question sheet for your agent', 'एजेंट के लिए प्रश्न पत्र', 'एजेंट के लिए सवालों की लिस्ट', 'Agent ke liye sawaalon ki list'), d: t('Tell us about your family. Print the right questions or send them on WhatsApp.', 'अपने परिवार के बारे में बताइए। सही प्रश्न छापिए या व्हाट्सऐप पर भेजिए।', 'अपने घर के बारे में बताओ। सही सवाल प्रिंट करो या व्हाट्सऐप पर भेजो।', 'Apne ghar ke baare mein batao. Sahi sawaal print karo ya WhatsApp par bhejo.') },
+  { href: 'life/policies/', visual: 'lRecord', n: LOCKED.lifeH, d: LOCKED.why },
 ];
 /** "Savings" that take the money away from the family. save: per year, loss: what is missing one day. Age 30, 20 years. */
 export const LHURT: { id: string; save: number; loss: number; n: T4; d: T4 }[] = [
