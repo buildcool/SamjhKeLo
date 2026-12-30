@@ -1,6 +1,6 @@
 # SamjhKeLo
 
-**Pehle samjho, phir lo.** Health insurance explained in English, Hindi, everyday Hindi and Hinglish, with pictures you can move, real policy lines and questions.
+**Pehle samjho, phir lo.** Health insurance and term life insurance explained in English, Hindi, everyday Hindi and Hinglish, with pictures you can move, real policy lines and questions.
 
 Live site: https://buildcool.github.io/SamjhKeLo/
 

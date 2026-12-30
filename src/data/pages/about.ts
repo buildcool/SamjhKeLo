@@ -11,12 +11,21 @@ export const WANTS: { href: string; pic: string; n: T4; d: T4 }[] = [
   { href: 'safe/claim/', pic: 'M4 21V5h16v16M9 21v-5h6v5M12 7v6M9 10h6', n: t('Someone is in hospital', 'कोई अस्पताल में है', 'कोई हॉस्पिटल में है', 'Koi hospital mein hai'), d: t('What to do, step by step', 'क्या करना है, एक-एक क़दम', 'क्या करना है, स्टेप बाय स्टेप', 'Kya karna hai, step by step') },
   { href: 'safe/help/', pic: 'M12 3l10 18H2zM12 10v5M12 17.5v.5', n: t('Something is wrong', 'कुछ गड़बड़ है', 'कुछ गड़बड़ लग रही है', 'Kuch gadbad lag rahi hai'), d: t('Money gone, a strange call, a claim refused', 'पैसा गया, अजीब फ़ोन आया, दावा अस्वीकार हुआ', 'पैसे गए, अजीब फोन आया, क्लेम मना हुआ', 'Paise gaye, ajeeb phone aaya, claim mana hua') },
 ];
+/** The same on the term life home page. */
+export const LIFE_WANTS: typeof WANTS = [
+  { href: 'life/learn/', pic: 'M12 6C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2v15', n: t('I want to understand it', 'मुझे समझना है', 'मुझे समझना है', 'Mujhe samajhna hai'), d: t('36 words, one at a time', '36 शब्द, एक-एक करके', '36 शब्द, एक-एक करके', '36 shabd, ek-ek karke') },
+  { href: 'life/choose/questions/', pic: 'M5 3h14v18H5zM9 8h6M9 12h6M9 16h3', n: t('I am going to buy', 'मुझे टर्म प्लान लेना है', 'मुझे टर्म प्लान लेना है', 'Mujhe term plan lena hai'), d: t('Questions to ask your agent', 'एजेंट से पूछने के प्रश्न', 'एजेंट से पूछने वाले सवाल', 'Agent se poochhne wale sawaal') },
+  { href: 'life/safe/xray/', pic: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 9h8M8 12h8M8 15h5', n: t('I already have a term plan', 'मेरे पास टर्म प्लान है', 'मेरे पास टर्म प्लान है', 'Mere paas term plan hai'), d: t('Find the important lines in your PDF', 'अपनी PDF की ज़रूरी पंक्तियाँ देखिए', 'अपनी PDF की ज़रूरी लाइनें देखो', 'Apni PDF ki zaroori lines dekho') },
+  { href: 'life/safe/claim/', pic: 'M12 20C5 15 3 11 3 8a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 3-2 7-9 12z', n: t('Someone in the family has died', 'परिवार में किसी का निधन हुआ है', 'घर में किसी की मौत हो गई है', 'Ghar mein kisi ki maut ho gayi hai'), d: t('How to claim, step by step', 'दावा कैसे करें, एक-एक क़दम', 'क्लेम कैसे करना है, स्टेप बाय स्टेप', 'Claim kaise karna hai, step by step') },
+  { href: 'safe/help/', pic: 'M12 3l10 18H2zM12 10v5M12 17.5v.5', n: t('Something is wrong', 'कुछ गड़बड़ है', 'कुछ गड़बड़ लग रही है', 'Kuch gadbad lag rahi hai'), d: t('Money gone, a strange call, a claim refused', 'पैसा गया, अजीब फ़ोन आया, दावा अस्वीकार हुआ', 'पैसे गए, अजीब फोन आया, क्लेम मना हुआ', 'Paise gaye, ajeeb phone aaya, claim mana hua') },
+];
 export const SHARE = {
   h: t('Help one more family', 'एक और परिवार की मदद कीजिए', 'एक और फैमिली की मदद करो', 'Ek aur family ki madad karo'),
   p: t('Send this to someone who has a policy, or wants one.', 'यह उन्हें भेजिए जिनके पास पॉलिसी है या जो लेना चाहते हैं।', 'ये उन्हें भेजो जिनके पास पॉलिसी है या जो लेने वाले हैं।', 'Ye unhe bhejo jinke paas policy hai ya jo lene wale hain.'),
   b: t('Send to a friend', 'मित्र को भेजें', 'दोस्त को भेजो', 'Dost ko bhejo'),
   add: t('Keep it as an app', 'ऐप की तरह रखें', 'ऐप की तरह रखो', 'App ki tarah rakho'),
   msg: t('Health insurance in simple words, with pictures. It sells nothing:', 'स्वास्थ्य बीमा सरल शब्दों में, चित्रों के साथ। यह कुछ बेचता नहीं:', 'हेल्थ इंश्योरेंस आसान शब्दों में, फोटो के साथ। ये कुछ बेचता नहीं:', 'Health insurance aasaan shabdon mein, photo ke saath. Ye kuch bechta nahi:'),
+  lifeMsg: t('Term life insurance in simple words, with pictures. It sells nothing:', 'टर्म जीवन बीमा सरल शब्दों में, चित्रों के साथ। यह कुछ बेचता नहीं:', 'टर्म लाइफ इंश्योरेंस आसान शब्दों में, फोटो के साथ। ये कुछ बेचता नहीं:', 'Term life insurance aasaan shabdon mein, photo ke saath. Ye kuch bechta nahi:'),
 };
 export const LOST = {
   h: t('This page is not here', 'यह पेज यहाँ नहीं है', 'ये पेज यहाँ नहीं है', 'Ye page yahan nahi hai'),
@@ -24,7 +33,7 @@ export const LOST = {
 };
 export const ABOUT = {
   h: t('About SamjhKeLo', 'SamjhKeLo के बारे में', 'SamjhKeLo के बारे में', 'SamjhKeLo ke baare mein'),
-  sub: t('A free place to understand health insurance before you spend money on it.', 'स्वास्थ्य बीमा पर पैसा ख़र्च करने से पहले उसे समझने की निःशुल्क जगह।', 'हेल्थ इंश्योरेंस पर पैसे खर्च करने से पहले उसे समझने की फ्री जगह।', 'Health insurance par paise kharch karne se pehle use samajhne ki free jagah.'),
+  sub: t('A free place to understand health and term life insurance before you spend money on it.', 'स्वास्थ्य बीमा और टर्म जीवन बीमा पर पैसा ख़र्च करने से पहले उन्हें समझने की निःशुल्क जगह।', 'हेल्थ और टर्म लाइफ इंश्योरेंस पर पैसे खर्च करने से पहले उन्हें समझने की फ्री जगह।', 'Health aur term life insurance par paise kharch karne se pehle unhe samajhne ki free jagah.'),
 };
 /** Each part: address on the page, heading, sentences. */
 export const PARTS: { id: string; h: T4; p: T4[] }[] = [

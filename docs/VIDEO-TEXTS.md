@@ -3,7 +3,7 @@
 For YouTube Shorts, Instagram Reels and the WhatsApp channel. The files are in `public/video/`.
 Each one: the file, a title, and a text to paste. Made by `tools/video-texts.py`.
 
-## Words
+## Health: words
 
 **ayush.mp4**
 ```text
@@ -522,7 +522,7 @@ Sirf seekhne ke liye. Hum koi policy nahi bechte.
 #HealthInsurance #Hindi #SamjhKeLo
 ```
 
-## Tricks and scams
+## Health: tricks and scams
 
 **trick-bill-grows.mp4**
 ```text
@@ -873,4 +873,476 @@ Cashless: pehle haan, phir na | Cashless: first yes, then no
 Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/safe/tricks/yes-then-no/
 Sirf seekhne ke liye. Hum koi policy nahi bechte.
 #HealthInsurance #Hindi #SamjhKeLo
+```
+
+## Term life: words
+
+**accident-cover.mp4**
+```text
+Accident cover
+
+Haadse mein maut ho, toh extra paisa. Main plan toh haadse mein bhi deta hi hai.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/accident-cover/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**age-price.mp4**
+```text
+Daam aur aapki umar | Price and your age
+
+Daam lene wale din hi tay ho jaata hai. Jitni der, utna mehnga.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/age-price/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**assignment.mp4**
+```text
+Policy bank ke naam karna (assignment) | Giving the policy to a bank (assignment)
+
+Aap paise ka haq de dete ho. Loan chukte hi use wapas le lo.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/assignment/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**claim-records.mp4**
+```text
+Claim ka record kaise padhein | How to read claim records
+
+Do number dekho: kitne claim, aur kitna paisa.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/claim-records/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**family-claim.mp4**
+```text
+Gharwalon ko paisa kaise milta hai | How the family gets the money
+
+Company ke paas 15 din hain. Jaanch ho, toh 45.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/family-claim/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**how-much-allowed.mp4**
+```text
+Company kitna cover degi? | How much cover will they give me?
+
+Aapki kamaai se upar ki limit tay hoti hai. Saboot taiyaar rakho.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/how-much-allowed/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**life-cover.mp4**
+```text
+Life cover (sum assured)
+
+Wo rakam jo gharwalon ko milti hai.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/life-cover/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**life-stage.mp4**
+```text
+Bade mauke par cover badhana (life stage) | More cover after a big day (life stage)
+
+Shaadi, bachcha ya home loan ke baad bina naye medical test ke cover badha sakte ho.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/life-stage/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**life-tax.mp4**
+```text
+Tax aur life insurance | Tax and life insurance
+
+Maut par mila paisa tax-free hai. Premium par tax ki chhoot chhoti si hai.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/life-tax/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**loan-cover.mp4**
+```text
+Bank wala loan insurance | Loan insurance from the bank
+
+Ye loan chukata hai. Apna term plan ye bhi kar sakta hai aur isse zyada bhi.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/loan-cover/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**medical-test.mp4**
+```text
+Medical test
+
+Policy shuru hone se pehle ka checkup. Ye aapke bhi kaam ka hai.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/medical-test/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**missed-payment.mp4**
+```text
+Premium chhoot gaya (lapse) | Missed payment (lapse)
+
+Time par nahi bhara, toh cover band.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/missed-payment/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**nominee.mp4**
+```text
+Nominee
+
+Wo insaan jise paisa milta hai.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/nominee/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**not-paid.mp4**
+```text
+Kab paisa nahi milta | When it does not pay
+
+Term plan mein "na" wale case bahut kam hain. Inhe jaan lo.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/not-paid/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**office-cover.mp4**
+```text
+Office wala life cover | Life cover from the office
+
+Achha gift hai, par naukri gayi toh ye bhi gaya.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/office-cover/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**pay-short.mp4**
+```text
+Poore saal, kam saal ya ek hi baar bharna | Pay for all years, fewer years or once
+
+Cover wahi, paise bharne ke chaar tareeke.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/pay-short/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**payout.mp4**
+```text
+Ek saath ya kiston mein | Once or in parts (payout)
+
+Gharwalon ko paisa kaise milega.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/payout/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**premium-waiver.mp4**
+```text
+Premium maaf (waiver) | No more premiums (waiver)
+
+Agar aap phir kabhi kaam na kar paayein, toh premium maaf aur cover chaalu.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/premium-waiver/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**return-days.mp4**
+```text
+Wapas karne ke 30 din (free look) | 30 days to give it back (free look)
+
+Nayi policy 30 din ke andar kisi bhi wajah se wapas kar sakte ho.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/return-days/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**return-premium.mp4**
+```text
+Paise wapas wala term plan | Money-back term plan (return of premium)
+
+Aakhir mein premium wapas, par har saal bahut zyada bharna padta hai.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/return-premium/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**revival.mp4**
+```text
+Band policy phir se chaalu karna (revival) | Restart a stopped policy (revival)
+
+Kuch saal tak ho sakta hai, par company mana bhi kar sakti hai.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/revival/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**rising-cover.mp4**
+```text
+Badhne wala cover | Cover that grows
+
+Rakam badhti hai, taaki mehngaai use na khaaye. Par daam zyada hai.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/rising-cover/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**serious-illness.mp4**
+```text
+Gambhir bimari wala cover | Serious illness cover
+
+List ki koi bimari nikle, toh jeete ji paisa.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/serious-illness/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**smart-exit.mp4**
+```text
+Der se niklo aur paise wapas (smart exit) | Leave late and get the money back (smart exit)
+
+Kuch lambe plan sahi saalon mein band karo, toh saare premium wapas kar dete hain.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/smart-exit/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**smoker-price.mp4**
+```text
+Tambaaku aur daam | Tobacco and the price
+
+Cigarette, bidi, gutkha, vape: sab tambaaku mein gine jaate hain.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/smoker-price/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**split-policies.mp4**
+```text
+Ek badi policy ya do | One big policy or two
+
+Do policy alag alag umar par khatam ho sakti hain, jaise jaise zaroorat ghatti hai.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/split-policies/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**spouse-cover.mp4**
+```text
+Pati-patni dono ka cover | Cover for husband and wife
+
+Do logon ki ek policy, ya do policy? Zyadatar do alag aasaan rehti hain.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/spouse-cover/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**stop-early.mp4**
+```text
+Jaldi band kiya, toh kya milega? (surrender) | Stop early: what comes back? (surrender)
+
+Har saal bharne wala saada term plan kuch wapas nahi deta.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/stop-early/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**tell-truth.mp4**
+```text
+Sab sach batana (disclosure) | Tell everything (disclosure)
+
+Form mein poora sach likho, chahe daam badh jaye.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/tell-truth/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**term-or-saving.mp4**
+```text
+Ek hi policy mein insurance aur saving? | Insurance and saving in one policy?
+
+Mix wali policy zyada paise mein kam cover deti hai. Dono hisse alag alag dekho.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/term-or-saving/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**term-plan.mp4**
+```text
+Term plan
+
+Tay saalon ke andar aap na rahein, toh gharwalon ko badi rakam.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/term-plan/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**terminal-illness.mp4**
+```text
+Jeete ji paisa (terminal illness) | Money before death (terminal illness)
+
+Doctor bol dein ki ilaaj nahi hai, toh cover pehle mil sakta hai.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/terminal-illness/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**three-years.mp4**
+```text
+3 saal wala rule | The 3-year rule
+
+3 saal baad company aapki policy par sawaal nahi utha sakti.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/three-years/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**till-when.mp4**
+```text
+Policy kitne saal ki | Policy term
+
+Jitne saal cover chalta hai.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/till-when/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**who-needs.mp4**
+```text
+Kisko chahiye? | Who needs it?
+
+Agar aapke bina kisi ko paison ki tangi hogi, toh aapko chahiye.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/who-needs/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**wife-protection.mp4**
+```text
+Paisa sirf patni aur bachchon ka (MWP Act) | Money only for wife and children (MWP Act)
+
+Form mein ek tick se paisa patni aur bachchon ke liye lock ho sakta hai.
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/learn/wife-protection/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+## Term life: tricks
+
+**trick-claim-helper.mp4**
+```text
+"Mujhe paise do, claim pass karwa dunga" | "Pay me, and your claim will pass"
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/safe/tricks/claim-helper/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**trick-hidden-fact.mp4**
+```text
+"Kuch chhupaya tha", par saboot nahi dikhate | "Something was hidden", but no proof is shown
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/safe/tricks/hidden-fact/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**trick-leave-it-out.mp4**
+```text
+"Mat likho, chhoti baat hai" | "Leave it out, it is a small thing"
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/safe/tricks/leave-it-out/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**trick-not-term.mp4**
+```text
+Term maanga, saving plan pakda diya | You ask for term, you get a saving plan
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/safe/tricks/not-term/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**trick-old-policy-money.mp4**
+```text
+"Aapki band policy mein paisa atka hai" | "Your closed policy has money waiting"
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/safe/tricks/old-policy-money/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**trick-pay-once.mp4**
+```text
+"Bas ek baar bharo", aur agle saal phir maangte hain | "Pay only once", and next year they ask again
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/safe/tricks/pay-once/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**trick-secret-policy.mp4**
+```text
+Bimar insaan ke naam policy, jo gharwalon ko pata hi nahi | A policy on a sick person that the family does not know
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/safe/tricks/secret-policy/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
+```
+
+**trick-swap-policy.mp4**
+```text
+"Purana term plan chhodo, naya le lo" | "Stop the old term plan, take a new one"
+
+Poora samjho, photo aur example ke saath: https://buildcool.github.io/SamjhKeLo/life/safe/tricks/swap-policy/
+Sirf seekhne ke liye. Hum koi policy nahi bechte.
+#TermInsurance #Hindi #SamjhKeLo
 ```

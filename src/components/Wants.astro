@@ -2,5 +2,7 @@
 import T from './T.astro';
 import { WANTS } from '../data/pages/about';
 import { url } from '../lib/url';
+interface Props { list?: typeof WANTS }
+const { list = WANTS } = Astro.props;
 ---
-<ul class="needrow">{WANTS.map((w) => <li><a href={url(w.href)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={w.pic} /></svg><span><b><T t={w.n} /></b><small><T t={w.d} /></small></span></a></li>)}</ul>
+<ul class="needrow">{list.map((w) => <li><a href={url(w.href)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={w.pic} /></svg><span><b><T t={w.n} /></b><small><T t={w.d} /></small></span></a></li>)}</ul>

@@ -1,4 +1,4 @@
-// Makes the short lesson and trick videos from the moving pictures on the site. A trick is called trick-<id>; "tricks" means all of them.
+// Makes the short lesson and trick videos from the moving pictures on the site. A trick is called trick-<id>; "tricks" means all of them, "life" all term life ones.
 // 1) node tools/video/make.mjs lines <work> [lesson ids]  2) python tools/video/voice.py <model> <work>   3) node tools/video/make.mjs film <work> [lesson ids]
 // Needs: npm run build, node tools/serve.mjs 4392, ffmpeg.
 import { execFileSync } from 'node:child_process';
@@ -14,12 +14,20 @@ const ALL = {
   'claim-ratio': [0, 1, 3], 'money-ratio': [0, 1, 2], tpa: [0, 1, 2], 'five-year-rule': [1, 2, 3], loading: [0, 1], underwriting: [0, 1, 2, 3], 'fixed-or-bill': [0, 1, 2], 'fair-charges': [0, 2],
   'needed-treatment': [0, 1, 2], 'new-treatments': [0, 1, 2], 'two-policies': [0, 1, 3], 'change-plan': [0, 1], complain: [0, 1, 2, 3], 'summary-sheet': [0, 2, 3, 4], tax: [0, 1, 2], 'health-check': [0, 1, 2],
 };
+// Term life lessons.
+const LIFE = {
+  'term-plan': [0, 1], 'who-needs': [0, 1, 2, 3], 'life-cover': [0, 3], 'age-price': [0], 'till-when': [0, 1, 3], nominee: [0, 1, 2, 3], 'tell-truth': [0, 1], 'three-years': [0, 1, 3], 'medical-test': [0, 1, 2], 'missed-payment': [0, 3], 'not-paid': [0, 1, 2, 3], 'family-claim': [0, 3, 4],
+  'return-premium': [0, 2], 'pay-short': [0, 1, 2], payout: [0, 1], 'rising-cover': [0, 2, 3], 'life-stage': [0, 1], 'accident-cover': [0, 1, 2], 'serious-illness': [0, 1, 2], 'terminal-illness': [0, 3], 'premium-waiver': [0, 1], 'spouse-cover': [0, 1, 2], 'office-cover': [0, 1, 2], 'loan-cover': [0, 2], 'smoker-price': [0, 1, 2, 3], 'smart-exit': [0, 1, 4],
+  'wife-protection': [0, 1, 2], assignment: [0, 1, 2, 3], 'claim-records': [0, 1, 2], 'return-days': [0, 3], 'life-tax': [0, 2], revival: [0, 1, 3, 4], 'split-policies': [0, 1, 2], 'stop-early': [0, 2], 'how-much-allowed': [0], 'term-or-saving': [0, 1, 2],
+};
+Object.assign(ALL, LIFE); const lifeTricks = readdirSync('dist/life/safe/tricks', { withFileTypes: true }).filter((x) => x.isDirectory()).map((x) => x.name); for (const id of lifeTricks) ALL[`trick-${id}`] = [0, 1, 2];
+const isLife = (id) => id in LIFE || lifeTricks.includes(id.slice(6));
 for (const id of readdirSync('dist/safe/tricks', { withFileTypes: true })) if (id.isDirectory()) ALL[`trick-${id.name}`] = [0, 1, 2];
 const isTrick = (id) => id.startsWith('trick-');
 /** These pictures are only clear with the slider's day or month on screen. */
 const LABEL = ['before-after', 'waiting-period', 'premium', 'renewal'];
 const [, , mode, work, ...only] = process.argv;
-const FILMS = Object.fromEntries(Object.entries(ALL).filter(([id]) => !only.length || only.includes(id) || (only.includes('tricks') && isTrick(id))));
+const FILMS = Object.fromEntries(Object.entries(ALL).filter(([id]) => !only.length || only.includes(id) || (only.includes('tricks') && isTrick(id)) || (only.includes('life') && isLife(id))));
 mkdirSync(work, { recursive: true });
 const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 const TRICK = `body>*:not(main),article>section~section,.from,[data-aloud],.askit,.seg,[data-next],.film,.tx>div:not(.on){display:none!important}
@@ -28,7 +36,7 @@ const TRICK = `body>*:not(main),article>section~section,.from,[data-aloud],.aski
 const open = async (id) => {
   const p = await b.newPage({ viewport: { width: 720, height: 900 }, colorScheme: 'light' });
   await p.addInitScript(() => localStorage.setItem('skl-prefs', '{"lang":"bolchaal"}'));
-  await p.goto(`${process.env.SITE ?? 'http://localhost:4392/SamjhKeLo/'}${isTrick(id) ? `safe/tricks/${id.slice(6)}` : `learn/${id}`}/`);
+  await p.goto(`${process.env.SITE ?? 'http://localhost:4392/SamjhKeLo/'}${isLife(id) ? 'life/' : ''}${isTrick(id) ? `safe/tricks/${id.slice(6)}` : `learn/${id}`}/`);
   await p.addStyleTag({ content: isTrick(id) ? TRICK : `body>*:not(main),.lesson section:not(.on),.bar,.film,.ctl,.viz>button,.lesson1>div:first-child p:not(.lead),[data-aloud]{display:none!important}
     body{background:#ffd02e;padding:0}main{height:900px;display:flex;align-items:center}.lesson{width:720px;padding:0 24px!important}.lesson section{padding:0}.two{display:block!important}
     h1{font-size:54px;color:#211800}.lead{font-size:27px!important;color:#211800;margin:8px 0 14px!important}.viz .say{font-size:29px;line-height:1.4;min-height:186px;margin-bottom:0}.who span{font-size:22px}.who b{font-size:44px}.split{height:34px}

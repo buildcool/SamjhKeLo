@@ -2,6 +2,9 @@
 
 ## 30 December 2026: term life insurance
 - Second subject on the site, with a switch on top: Health and Term life.
+- 44 short Hindi videos, one for each lesson and trick, with English and Hinglish captions.
+- Term life home page: "What do you need today?" with 5 choices, and a WhatsApp message to share.
+- Behind the login: 3 more real plans (10 now), and "My policy" with your own dates, a calendar file and what starts again with a new plan.
 - Real term plans (behind the login): one question for all plans, what happens in 6 situations, stopping early, prices, own quotes, compare, claim records and real cases.
 - X-ray: open the PDF of your own term plan and see 18 important lines, the page and what to ask.
 - Stay safe: 8 tricks with pictures and answers, 15 real cases with date and source, and an own game with calls, messages and papers.

@@ -3,7 +3,13 @@ import Base from '../../layouts/Base.astro';
 import T from '../../components/T.astro';
 import Viz from '../../components/Viz.astro';
 import Words from '../../components/Words.astro';
-import { SHARE } from '../../data/pages/about';
+import Hub from '../../components/Hub.astro';
+import Wants from '../../components/Wants.astro';
+import { LSAFE } from '../../data/pages/life-safe';
+import { LCHOOSE } from '../../data/pages/life-save';
+import { LTRY } from '../../data/pages/life-try';
+import { HUB } from '../../data/pages/hub';
+import { LIFE_WANTS, SHARE, WANT_H } from '../../data/pages/about';
 import { LH } from '../../data/pages/life';
 import { LIFE } from '../../data/life';
 import { UI } from '../../data/ui';
@@ -15,6 +21,8 @@ import { url } from '../../lib/url';
       <div class="row"><a class="btn main" href={url(`life/learn/${LIFE[0]!.id}/`)} data-continue={JSON.stringify(LIFE.map((t) => t.id))} data-root={url('life/learn/')}><span data-first><T t={UI.start} /></span><span data-more hidden><T t={UI.goOn} /></span></a></div></div>
     <div class="board"><h2 style="font-size:1.35rem;margin-bottom:10px"><T t={LH.try} /></h2><Viz k="lCover" /><p style="margin:12px 0 0"><a href={url('life/learn/life-cover/')}><T t={UI.whyThis} /></a></p></div>
   </div></section>
-  <section class="band"><div class="in"><h2><T t={LH.must} /></h2><p><T t={UI.mustSub} /></p><Words list={LIFE} root="life/learn/" /></div></section>
-  <section class="band" style="padding-top:0"><div class="in askit"><h2><T t={SHARE.h} /></h2><p style="margin-top:8px"><T t={SHARE.p} /></p><div class="row"><a class="btn main" data-tell={JSON.stringify(SHARE.msg)} data-home={new URL(url('life/'), Astro.site)} href="https://wa.me/" target="_blank" rel="noopener"><T t={SHARE.b} /></a></div></div></section>
+  <section class="band"><div class="in"><h2><T t={WANT_H} /></h2><Wants list={LIFE_WANTS} /></div></section>
+  <section class="band" style="padding-top:0"><div class="in"><h2><T t={LH.must} /></h2><p><T t={UI.mustSub} /></p><Words list={LIFE} root="life/learn/" /></div></section>
+  <section class="band" style="padding-top:0"><div class="in"><h2><T t={HUB.more} /></h2><Hub list={[...LSAFE, ...LTRY, ...LCHOOSE.filter((x) => x.href !== 'life/policies/')]} h="h3" /></div></section>
+  <section class="band" style="padding-top:0"><div class="in askit"><h2><T t={SHARE.h} /></h2><p style="margin-top:8px"><T t={SHARE.p} /></p><div class="row"><a class="btn main" data-tell={JSON.stringify(SHARE.lifeMsg)} data-home={new URL(url('life/'), Astro.site)} href="https://wa.me/" target="_blank" rel="noopener"><T t={SHARE.b} /></a></div></div></section>
 </Base>

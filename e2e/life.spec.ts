@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 // Term life tools
 test('how much cover: numbers, ready families and the way to the tank', async ({ page }) => {
@@ -55,4 +56,15 @@ test('stay safe: all cases are open from the start, filters and links work, and 
 test('stay safe: X-ray of a term plan shows lines, pages and questions of life insurance', async ({ page }) => {
   await page.goto('life/safe/xray/'); await page.locator('[data-sample]').click(); await expect(page.locator('[data-n]').first()).not.toHaveText('0'); const row = page.locator('.traps>[data-id=missed-payment]'); await expect(row).toContainText('30 days are allowed'); await expect(row.locator('[data-pg]')).toHaveText('2');
   await expect(page.locator('.asks>[data-id=serious-illness]')).toBeVisible(); expect(await row.locator('a').getAttribute('href')).toContain('life/learn/missed-payment/');
+});
+test('every term life lesson and trick has a Hindi video with captions', async ({ page }) => {
+  const dirs = (d: string) => readdirSync(d, { withFileTypes: true }).filter((x) => x.isDirectory()).map((x) => x.name); const all = [...dirs('dist/life/learn').map((x) => `life/learn/${x}/`), ...dirs('dist/life/safe/tricks').map((x) => `life/safe/tricks/${x}/`)]; expect(all.length).toBe(44);
+  for (const p of all) {
+    const html = await (await page.request.get(p)).text(); const files = [...new Set([...html.matchAll(/\/video\/[a-z0-9-]+\.(?:mp4|jpg|en\.vtt|hinglish\.vtt)/g)].map((m) => m[0].slice(1)))]; expect(files, p).toHaveLength(4);
+    for (const f of files) expect((await page.request.head(f)).status(), f).toBe(200);
+  }
+  await page.goto('life/learn/nominee/'); await expect(page.locator('video')).toBeVisible();
+});
+test('the term life home page: 5 choices, all tools, no locked page', async ({ page }) => {
+  await page.goto('life/'); await expect(page.locator('.needrow li')).toHaveCount(5); await expect(page.locator('main a[href$="/policies/"]')).toHaveCount(0); for (const h of await page.locator('.needrow a').evaluateAll((a) => a.map((x) => (x as HTMLAnchorElement).href))) expect((await page.request.head(h)).status(), h).toBe(200);
 });

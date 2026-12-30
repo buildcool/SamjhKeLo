@@ -27,14 +27,20 @@ Hospital jaane se pehle ye dekh lo: 39 chaalein aur unse kaise bachein. Hospital
 https://buildcool.github.io/SamjhKeLo/safe/tricks/
 ```
 
+```text
+Ghar mein ek hi kamane wala hai? Dekho kitna term cover chahiye, claim kyun atakta hai, aur nominee kaise likhna hai. Photo aur asaan Hindi mein. Free hai, koi policy nahi bechte.
+https://buildcool.github.io/SamjhKeLo/life/
+```
+
 A **WhatsApp channel** (Updates > Channels > Create channel) is good for one short video every 2 days. Followers do not see your phone number.
 
 ## Weeks 1 to 8: videos
-There are 86 Hindi videos in `public/video/`. A title and a text for each one are in [VIDEO-TEXTS.md](VIDEO-TEXTS.md).
+There are 130 Hindi videos (86 on health, 44 on term life) in `public/video/`. A title and a text for each one are in [VIDEO-TEXTS.md](VIDEO-TEXTS.md).
 - Make one YouTube channel and one Instagram page with the name SamjhKeLo.
 - Post one video a day, for example at 8 in the evening. Listen to each one first.
 - Say "yes" when YouTube asks about AI content, if its question fits. The voice is a computer voice.
 - Start with these 10: room-rent, trick-bill-grows, waiting-period, co-pay, trick-yes-then-no, disclosure, cashless, super-top-up, trick-wrong-selling, bonus.
+- Then term life, also 5 first: term-plan, tell-truth, nominee, missed-payment, trick-pay-once.
 - Answer questions about words. Never answer "which policy should I buy".
 
 ## Places where people already ask
