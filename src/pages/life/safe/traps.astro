@@ -1,0 +1,11 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Traps from '../../../components/Traps.astro';
+import { SOURCES } from '../../../data/schema';
+import { LIFE } from '../../../data/life';
+import { LTRAPS, LTRAP_GROUPS, LTRAP_SUB } from '../../../data/pages/life-safe';
+const items = LTRAPS.map((x) => { const l = LIFE.find((t) => t.id === x.id)!; return { ...x, v: l.visual, clause: l.clause, src: SOURCES[l.clause.source], trap: l.trap, ask: l.ask, go: `life/learn/${l.id}/` }; });
+---
+<Base title="Find the traps in your term life policy | SamjhKeLo" desc="12 real lines that can stop a claim or cost your family money, with the plain meaning and the question to ask." tab="safe" area="life">
+  <Traps items={items} groups={LTRAP_GROUPS} sub={LTRAP_SUB} keep="ltraps" />
+</Base>

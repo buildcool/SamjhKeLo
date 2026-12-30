@@ -69,7 +69,8 @@ Same look and same rules as health. Pages under `/life/`, switch on top. A new p
 - [x] Level 3 lessons
 - [x] Try: how much cover, the money tank year by year, 5 years of one policy month by month
 - [x] Choose: same cover less money (prices of paper G worked out in `coverPrice`), money back or own saving, question sheet
-- [ ] Stay safe: traps, tricks and cases, claim help, X-ray, news, game
+- [x] Stay safe 1: trap finder, claim help for the family, what changed. Shared parts `Traps.astro`, `Claim.astro`, `News.astro`; texts in `src/data/pages/life-safe.ts`. A health rule change that also counts for life gets `both` in `NEWS`
+- [ ] Stay safe 2: tricks, real cases, game, X-ray
 - [ ] Locked real term plans (private repo)
 - [ ] Hindi videos and launch texts
 

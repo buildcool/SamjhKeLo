@@ -1,0 +1,12 @@
+---
+import Base from '../../../layouts/Base.astro';
+import T from '../../../components/T.astro';
+import Claim from '../../../components/Claim.astro';
+import { LCLAIM, LDATES, LLADDER, LLETTER, LPLANS, LREASONS } from '../../../data/pages/life-safe';
+import { SOURCES } from '../../../data/schema';
+---
+<Base title="Life insurance claim help for the family | SamjhKeLo" desc="What to do after a death, step by step, by when the money must come, whom to ask next, and a letter." tab="safe" area="life">
+  <Claim s={LCLAIM} plans={LPLANS} ladder={LLADDER} reasons={LREASONS} letter={LLETTER} dates={LDATES} keep="lclaim" learn="life/learn/family-claim/">
+    <a href={SOURCES.protect2024.url}><T t={SOURCES.protect2024.label} /></a>; <a href={SOURCES.ombudsman.url}><T t={SOURCES.ombudsman.label} /></a>; <a href="https://policyholder.gov.in/consumer-complaints">policyholder.gov.in</a>.
+  </Claim>
+</Base>

@@ -1,0 +1,61 @@
+---
+import T from './T.astro';
+import Thumb from './Thumb.astro';
+import type { T4 } from '../data/schema';
+import { CLAIM, type Reason, type Rung, type Step } from '../data/pages/safe';
+import { UI } from '../data/ui';
+import { url } from '../lib/url';
+/** Claim help: steps with ticks, last dates, whom to ask next, and a letter. The slot holds the links to the sources. */
+interface Props {
+  s: typeof CLAIM; plans: { k: string; n: T4; steps: Step[] }[]; ladder: Rung[]; reasons: Reason[];
+  letter: { en: readonly string[]; hi: readonly string[] }; dates: { id: string; n: T4; out: { k: string; n: T4; days: number }[] }[]; keep: 'claim' | 'lclaim'; learn: string;
+}
+const { s: S, plans, ladder, reasons, letter, dates, keep, learn } = Astro.props;
+---
+<section class="band"><div class="in" id="claim" data-keep={keep}><h1><T t={S.h} /></h1><p style="margin-top:10px"><T t={S.sub} /></p>
+  <div class="ctl" role="group" aria-labelledby="wh"><div class="t" id="wh"><span><T t={S.which} /></span></div><div class="seg">{plans.map((p, i) => <button type="button" data-plan={p.k} aria-pressed={String(!i)}><span><T t={p.n} /></span></button>)}</div></div>
+  {plans.map((p, i) => <ol class="steps" data-panel={p.k} hidden={i > 0}>{p.steps.map((s, n) => <li>
+    <label><input type="checkbox" data-k={`${p.k}${n}`} /><span><small><T t={s.when} /></small><b><T t={s.what} /></b></span></label>
+    <Thumb v={s.v} k={`${p.k}${n}`} /><p><T t={s.how} /> {s.go && <a href={url(s.go)}><T t={S.more} /></a>}</p></li>)}</ol>)}
+  <div class="row act"><span class="cnt" aria-live="polite"><b data-n>0/6</b> <T t={S.done} /></span><button type="button" data-clear><span><T t={S.clear} /></span></button></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="in" id="dates"><h2><T t={S.dates} /></h2>
+  <div class="two">{dates.map((d) => <div><label class="fld"><span><T t={d.n} /></span><input type="date" id={d.id} /></label><p class="res" aria-live="polite">{d.out.map((o) => <><T t={o.n} /><b data-o={o.k} data-from={d.id} data-days={o.days}></b></>)}</p></div>)}</div>
+  <p class="small"><T t={S.dNote} /></p></div></section>
+<section class="band" style="padding-top:0"><div class="in"><h2><T t={S.no} /></h2><p style="margin-top:8px"><T t={S.noSub} /></p>
+  <ol class="ladder">{ladder.map((l) => <li><h3><T t={l.n} /></h3><p><T t={l.d} /></p>{l.href && <p><a href={l.href}><T t={l.link!} /></a></p>}</li>)}</ol>
+  <p class="small"><T t={UI.source} />: <slot /> <a href={url(learn)}><T t={S.more} /></a></p></div></section>
+<section class="band" style="padding-top:0"><div class="in" id="letter" data-json={JSON.stringify({ reasons: reasons.map(({ k, en, hi }) => ({ k, en, hi })), letter })}><h2><T t={S.letter} /></h2><p style="margin-top:8px"><T t={S.lSub} /></p>
+  <div class="two"><div>
+    <div class="ctl" role="group" aria-labelledby="wy"><div class="t" id="wy"><span><T t={S.why} /></span></div><div class="seg">{reasons.map((r, i) => <button type="button" data-why={r.k} aria-pressed={String(!i)}><span><T t={r.n} /></span></button>)}</div></div>
+    <div class="ctl" role="group" aria-labelledby="ll"><div class="t" id="ll"><span><T t={S.lLang} /></span></div><div class="seg"><button type="button" data-ll="en" aria-pressed="true"><span>English</span></button><button type="button" data-ll="hi" aria-pressed="false"><span lang="hi">हिंदी</span></button></div></div>
+    {([['pol', S.fPol], ['cl', S.fClaim], ['nm', S.fName]] as const).map(([k, l]) => <label class="fld"><span><T t={l} /></span><input type="text" data-f={k} autocomplete="off" maxlength="60" /></label>)}</div>
+    <div><pre data-letter tabindex="0" aria-live="polite"></pre><div class="row"><button type="button" class="main" data-copy><span data-c0><T t={S.copy} /></span><span data-c1 hidden><T t={S.copied} /></span></button><a class="btn" data-mail href="mailto:"><T t={S.mail} /></a><a class="btn" data-wa2 href="https://wa.me/" target="_blank" rel="noopener"><T t={UI.share} /></a></div></div></div>
+</div></section>
+<script>
+  import { addDays, day4 } from '../lib/dates';
+  import { getPref, getTicks, setTicks } from '../lib/prefs';
+  import { LANGS } from '../data/schema';
+  const $ = <E extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<E>(s)!; const $$ = <E extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<E>(s)];
+  const press = (all: HTMLElement[], on: HTMLElement) => all.forEach((b) => b.setAttribute('aria-pressed', String(b === on)));
+  const box = $('#claim'); const key = box.dataset.keep!; let plan = $('[data-plan]', box).dataset.plan!; const ticks = $$<HTMLInputElement>('input[data-k]', box); const saved = getTicks(key);
+  ticks.forEach((t) => { t.checked = saved.includes(t.dataset.k!); });
+  const count = () => { const p = ticks.filter((t) => t.dataset.k!.startsWith(plan)); $('[data-n]', box).textContent = `${p.filter((t) => t.checked).length}/${p.length}`; $$('[data-panel]', box).forEach((o) => { o.hidden = o.dataset.panel !== plan; }); };
+  const keep = () => { setTicks(key, ticks.filter((t) => t.checked).map((t) => t.dataset.k!)); count(); };
+  box.addEventListener('change', keep); $$('[data-plan]', box).forEach((b) => b.addEventListener('click', () => { plan = b.dataset.plan!; press($$('[data-plan]', box), b); count(); }));
+  $('[data-clear]', box).addEventListener('click', () => { ticks.forEach((t) => { if (t.dataset.k!.startsWith(plan)) t.checked = false; }); keep(); });
+  const now = new Date(); const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10); $$<HTMLInputElement>('#dates input').forEach((i) => { i.value = today; });
+  const dates = () => { const l = LANGS.indexOf(getPref('lang') as (typeof LANGS)[number]); $$('#dates [data-o]').forEach((o) => { const v = addDays($<HTMLInputElement>(`#${o.dataset.from}`).value, +o.dataset.days!); o.textContent = v ? day4(v)[l]! : '...'; }); };
+  $('#dates').addEventListener('input', dates); document.addEventListener('skl:pref', dates);
+  const lt = $('#letter'); const { reasons: REASONS, letter: LETTER } = JSON.parse(lt.dataset.json!) as { reasons: { k: string; en: string; hi: string }[]; letter: Record<'en' | 'hi', string[]> }; let why = REASONS[0]!, ll: 'en' | 'hi' = getPref('lang') === 'hi' || getPref('lang') === 'bolchaal' ? 'hi' : 'en';
+  const draw = () => {
+    const f = (k: string) => $<HTMLInputElement>(`[data-f="${k}"]`, lt).value.trim() || '__________'; const x = LETTER[ll];
+    const body = [x[0], x[1], '', x[2]! + f('pol'), x[3]! + f('cl'), x[4]! + day4(today)[ll === 'en' ? 0 : 1], '', x[5], '', why[ll], '', x[6], '', x[7], f('nm')].join('\n');
+    const p = $('[data-letter]', lt); p.textContent = body; p.lang = ll; $$('[data-ll]', lt).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ll === ll)));
+    $<HTMLAnchorElement>('[data-mail]', lt).href = `mailto:?subject=${encodeURIComponent(x[1]!.replace(/^[^:]+: /, ''))}&body=${encodeURIComponent(body)}`; $<HTMLAnchorElement>('[data-wa2]', lt).href = 'https://wa.me/?text=' + encodeURIComponent(body);
+  };
+  lt.addEventListener('input', draw); $$('[data-ll]', lt).forEach((b) => b.addEventListener('click', () => { ll = b.dataset.ll as 'en' | 'hi'; draw(); }));
+  $$('[data-why]', lt).forEach((b) => b.addEventListener('click', () => { why = REASONS.find((r) => r.k === b.dataset.why)!; press($$('[data-why]', lt), b); draw(); }));
+  $('[data-copy]', lt).addEventListener('click', async () => { try { await navigator.clipboard.writeText($('[data-letter]', lt).textContent!); } catch { return; } $('[data-c0]', lt).hidden = true; $('[data-c1]', lt).hidden = false; setTimeout(() => { $('[data-c0]', lt).hidden = false; $('[data-c1]', lt).hidden = true; }, 2000); });
+  count(); dates(); draw();
+</script>

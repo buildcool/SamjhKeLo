@@ -30,3 +30,20 @@ test('choose: the question sheet grows with the family', async ({ page }) => {
   await page.goto('life/choose/questions/'); const n = page.locator('[data-n]'); await expect(n).toHaveText('9');
   await page.locator('[data-g=loan]').click(); await expect(n).toHaveText('12');
 });
+test('stay safe: traps are ticked and kept apart from the health ones', async ({ page }) => {
+  await page.goto('life/safe/traps/'); const box = page.locator('#traps input[type=checkbox]'); await expect(box).toHaveCount(12);
+  await page.locator('#traps label:has(input[type=checkbox])').first().click(); await page.reload(); await expect(box.first()).toBeChecked();
+  await page.goto('safe/traps/'); await expect(page.locator('#traps input[type=checkbox]:checked')).toHaveCount(0);
+});
+test('stay safe: claim help for the family, dates and letter', async ({ page }) => {
+  await page.goto('life/safe/claim/'); await expect(page.locator('#claim [data-n]')).toHaveText('0/6');
+  await page.locator('[data-plan=acc]').click(); await expect(page.locator('[data-panel=acc] label:visible')).toHaveCount(7); await page.locator('[data-panel=acc] label').first().click(); await expect(page.locator('#claim [data-n]')).toHaveText('1/7');
+  await page.fill('#d1', '2026-12-30'); await expect(page.locator('[data-o=pay]')).toHaveText('14 January 2027'); await expect(page.locator('[data-o=check]')).toHaveText('13 February 2027');
+  await page.fill('#d2', '2026-12-30'); await expect(page.locator('[data-o=reply]')).toHaveText('13 January 2027'); await expect(page.locator('[data-o=open]')).toHaveText('30 January 2027');
+  const out: string[] = []; page.on('request', (r) => out.push(r.url() + (r.postData() ?? '')));
+  await page.fill('[data-f=pol]', 'LP-4455'); await page.locator('[data-why=no]').click(); const l = page.locator('[data-letter]'); await expect(l).toContainText('LP-4455'); await expect(l).toContainText('exact ground in writing');
+  await page.locator('[data-ll=hi]').click(); await expect(l).toContainText('जीवन बीमा'); expect(out.filter((u) => u.includes('LP-4455'))).toEqual([]);
+});
+test('stay safe: only filters that have an entry are shown', async ({ page }) => {
+  await page.goto('life/safe/news/'); await expect(page.locator('#news [data-s=talk]')).toHaveCount(0); await page.locator('#news [data-s=next]').click(); await expect(page.locator('.news li:visible')).toHaveCount(1);
+});

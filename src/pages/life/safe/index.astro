@@ -1,0 +1,10 @@
+---
+import Base from '../../../layouts/Base.astro';
+import T from '../../../components/T.astro';
+import Hub from '../../../components/Hub.astro';
+import { SAFE_T } from '../../../data/pages/safe';
+import { LSAFE, LSAFE_T } from '../../../data/pages/life-safe';
+---
+<Base title="Stay safe with term life insurance | SamjhKeLo" desc="Find the lines that can cost your family money, know what to do after a death, and see which rules changed." tab="safe" area="life">
+  <section class="band"><div class="in"><h1><T t={SAFE_T.h} /></h1><p style="margin-top:10px"><T t={LSAFE_T.sub} /></p><Hub list={LSAFE} /></div></section>
+</Base>

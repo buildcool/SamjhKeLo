@@ -2,6 +2,7 @@
 
 ## 30 December 2026: term life insurance
 - Second subject on the site, with a switch on top: Health and Term life.
+- Stay safe: 12 trap lines, step by step claim help for the family with last dates and a letter, and rule changes for life insurance.
 - Choose: real prices for 3 ages and 4 covers, money back against own saving, savings that hurt the family, and a question sheet.
 - 10 expert lessons: money only for wife and children, policy in the name of a bank, claim records, 30 days to return, tax, restart, one or two policies, stopping early, income limit, term or saving.
 - 14 more lessons, "choose better": money back, ways to pay, payout, growing cover, extra covers, two people, office and loan cover, tobacco, smart exit.

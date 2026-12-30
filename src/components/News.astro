@@ -1,0 +1,20 @@
+---
+import T from './T.astro';
+import type { T4 } from '../data/schema';
+import { NEWSUI as S, type News } from '../data/pages/safe';
+import { UI } from '../data/ui';
+import { day4, when4 } from '../lib/dates';
+import { url } from '../lib/url';
+/** Rule changes, newest first, with a filter. */
+interface Props { h: T4; list: News[]; checked: string }
+const { h, list, checked } = Astro.props;
+---
+<section class="band"><div class="in" id="news"><h1><T t={h} /></h1><p style="margin-top:10px"><T t={S.sub} /> <T t={UI.checked} /> <time datetime={checked}><T t={day4(checked)} /></time>.</p>
+  <div class="ctl" role="group" aria-labelledby="sh"><div class="t" id="sh"><span><T t={S.show} /></span></div><div class="seg"><button type="button" data-s="" aria-pressed="true"><span><T t={S.all} /></span></button>{(['on', 'next', 'talk'] as const).filter((k) => list.some((x) => x.s === k)).map((k) => <button type="button" data-s={k} aria-pressed="false"><span><T t={S[k]} /></span></button>)}</div></div>
+  <ol class="news">{list.map((x) => <li data-in={x.s}><p class="when"><time datetime={x.d}><T t={when4(x.d)} /></time> <span class={`chip ${x.s}`}><T t={S[x.s]} /></span></p>
+    <h2><T t={x.h} /></h2><p><b><T t={S.me} />:</b> <T t={x.me} /></p><p class="small">{x.go && <><a href={url(x.go)}><T t={x.go.includes('learn/') ? S.learn : S.safe} /></a> &nbsp; </>}<a href={x.url}><T t={S.src} />: {x.src}</a></p></li>)}</ol>
+</div></section>
+<script>
+  const box = document.getElementById('news')!; const bs = [...box.querySelectorAll<HTMLElement>('[data-s]')];
+  bs.forEach((b) => b.addEventListener('click', () => { bs.forEach((o) => o.setAttribute('aria-pressed', String(o === b))); box.querySelectorAll<HTMLElement>('.news li').forEach((l) => { l.hidden = !!b.dataset.s && l.dataset.in !== b.dataset.s; }); }));
+</script>
