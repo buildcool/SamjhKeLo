@@ -1,5 +1,10 @@
 # Changelog
 
+## 2 January 2027: monthly check
+- What changed: two bank rules started on 1 January 2027 (no policy tied to a loan; part of the money back after a small online fraud). New: the seller's name on each policy moved to 1 April 2027, and the IRDAI plan for simpler policies and live claim tracking. Newer facts for Bima Sugam, the two study groups, the 10% co-pay idea and the plan for sellers' pay.
+- Real cases: loan customers paid up to 70% extra (IRDAI order of 11 December 2026).
+- All outside links opened again. Three official sites do not answer automatic checks (RBI complaints, cyber crime, income tax).
+
 ## 30 December 2026: term life insurance
 - Second subject on the site, with a switch on top: Health and Term life.
 - 44 short Hindi videos, one for each lesson and trick, with English and Hinglish captions.

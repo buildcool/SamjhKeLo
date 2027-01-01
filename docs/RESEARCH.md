@@ -39,4 +39,13 @@ Saving page prices (read 23 December 2026 from two companies' own price lists, o
 - Senior price brake: circular IRDAI/HLT/CIR/MISC/27/1/2025, 30 January 2025, read on TaxGuru.
 - New insurance law: started 5 February 2026 except section 25 (Gazette S.O. 490(E)); the Gazette file itself did not open here, read through law-firm notes.
 - Products regulation 2024 (read in the original, IRDAI document 4590475, Schedule III): old illness means 36 months before the policy (1.6), named-illness wait up to 36 months (1.7), plans for all age groups (6.1), 60-month rule with a new count for added cover (8), 36 months for a new health check on migration. In force from 1 April 2024.
-- Study groups on claims: announced 24 November 2026, report due 26 December 2026. Not a rule. Check in January.
+- Study groups on claims: announced 24 November 2026, report due 26 December 2026. Not a rule. Not on the IRDAI site on 2 January 2027. Look again in February.
+
+## Monthly check, 2 January 2027 (read in the original on irdai.gov.in, unless another source is named)
+- Press release, 1 January 2027: the 139th meeting (29 December 2026) approved a consultation paper and/or exposure draft on products, claims and complaints. Only a plan. Look for the draft itself next month.
+- Circular IRDAI/INT/CIR/MISC/182/12/2026, 31 December 2026: tagging of policies with the seller's details starts on 1 April 2027 (corporate agents, brokers, marketing firms, web aggregators, service centres).
+- Press release, 31 December 2026: the expert committee on distribution reforms has time until 31 January 2027.
+- Order of 11 December 2026 (document 10125984): premium 70% above the filed rates for gold and personal loan customers, 20% for security loans; fine of ₹1 crore for this and ₹1 crore for hidden commission; extra premium since 2017-18 to be paid back within 6 months.
+- RBI rules on forced insurance and on small frauds: in force since 1 January 2027; no delay found (search results only, the RBI text was not opened).
+- Bima Sugam: health by the end of January 2027, term life by mid-March 2027 (chairman on 22 December 2026, read on Elets BFSI).
+- No change found for GST, section 126, or the 10% co-pay idea. Next: the Budget on or around 1 February 2027.
