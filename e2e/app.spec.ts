@@ -192,5 +192,9 @@ test('claim help counts steps, works out dates and writes the letter on the devi
 });
 
 test('rule changes can be filtered by status', async ({ page }) => {
-  await page.goto('safe/news/'); await page.locator('[data-s=talk]').click(); await expect(page.locator('.news li:visible')).toHaveCount(4); await page.locator('[data-s=next]').click(); await expect(page.locator('.news li:visible')).toHaveCount(2);
+  await page.goto('safe/news/'); for (const k of ['on', 'next', 'talk']) {
+    const n = await page.locator(`.news li[data-in=${k}]`).count(), b = page.locator(`#news [data-s=${k}]`); await expect(b).toHaveCount(n ? 1 : 0); if (!n) continue;
+    await b.click(); await expect(page.locator('.news li:visible')).toHaveCount(n); await expect(page.locator(`.news li[data-in=${k}]:visible`)).toHaveCount(n);
+  }
+  await page.locator('#news [data-s=""]').click(); await expect(page.locator('.news li:visible')).toHaveCount(await page.locator('.news li').count());
 });

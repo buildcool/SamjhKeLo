@@ -46,7 +46,11 @@ test('stay safe: claim help for the family, dates and letter', async ({ page }) 
   await page.locator('[data-ll=hi]').click(); await expect(l).toContainText('जीवन बीमा'); expect(out.filter((u) => u.includes('LP-4455'))).toEqual([]);
 });
 test('stay safe: only filters that have an entry are shown', async ({ page }) => {
-  await page.goto('life/safe/news/'); await expect(page.locator('#news [data-s=talk]')).toHaveCount(0); await page.locator('#news [data-s=next]').click(); await expect(page.locator('.news li:visible')).toHaveCount(1);
+  await page.goto('life/safe/news/'); for (const k of ['on', 'next', 'talk']) {
+    const n = await page.locator(`.news li[data-in=${k}]`).count(), b = page.locator(`#news [data-s=${k}]`); await expect(b).toHaveCount(n ? 1 : 0); if (!n) continue;
+    await b.click(); await expect(page.locator('.news li:visible')).toHaveCount(n); await expect(page.locator(`.news li[data-in=${k}]:visible`)).toHaveCount(n);
+  }
+  await page.locator('#news [data-s=""]').click(); await expect(page.locator('.news li:visible')).toHaveCount(await page.locator('.news li').count());
 });
 test('stay safe: all cases are open from the start, filters and links work, and pictures come', async ({ page }) => {
   await page.goto('life/safe/cases/'); const li = page.locator('.yr li:visible'); const n = await li.count(); expect(n).toBeGreaterThan(13); await expect(page.locator('#cases [data-n]')).toHaveText(String(n));
